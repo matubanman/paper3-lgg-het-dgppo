@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Generated extension outputs
+paper3/minimal_sim/outputs/
+paper3/minimal_sim/outputs_pure/
+paper3/het_los_dgppo/**/__pycache__/
+paper3/het_los_dgppo/**/*.py[cod]
+paper3/het_los_dgppo/eval_outputs/*_demo.gif
+paper3/het_los_dgppo/lgg_eval_outputs/*_demo.gif
+paper3/het_los_dgppo/lgg_stress_outputs/*_demo.gif
+paper3/het_los_dgppo/stress_outputs/*_demo.gif
+paper3/het_los_dgppo/scaleup_outputs/*_demo.gif
+paper3/het_los_dgppo/dense_scaleup_outputs/*_demo.gif
+paper3/paper/*.aux
+paper3/paper/*.fdb_latexmk
+paper3/paper/*.fls
+paper3/paper/*.log
+paper3/paper/*.xdv
