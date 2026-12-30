@@ -1,0 +1,130 @@
+{
+  "0.0": {
+    "return_physical_connectivity_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_los_clearance": {
+      "mean": 0.5,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_robot_clearance": {
+      "mean": 0.16783939563447656,
+      "std": 0.0,
+      "n": 5
+    },
+    "qp_feasible_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "max_qp_violation": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "mean_observer_velocity_rmse": {
+      "mean": 0.10566448680568512,
+      "std": 0.0,
+      "n": 5
+    }
+  },
+  "1.0": {
+    "return_physical_connectivity_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_los_clearance": {
+      "mean": 0.5,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_robot_clearance": {
+      "mean": 0.17254943769085204,
+      "std": 0.003303108229608079,
+      "n": 5
+    },
+    "qp_feasible_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "max_qp_violation": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "mean_observer_velocity_rmse": {
+      "mean": 0.09852276830391479,
+      "std": 0.0018823321865576066,
+      "n": 5
+    }
+  },
+  "2.0": {
+    "return_physical_connectivity_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_los_clearance": {
+      "mean": 0.5,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_robot_clearance": {
+      "mean": 0.16727228405739028,
+      "std": 0.01443250036272513,
+      "n": 5
+    },
+    "qp_feasible_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "max_qp_violation": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "mean_observer_velocity_rmse": {
+      "mean": 0.10987468490760653,
+      "std": 0.001375424616711932,
+      "n": 5
+    }
+  },
+  "3.0": {
+    "return_physical_connectivity_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_los_clearance": {
+      "mean": 0.5,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_robot_clearance": {
+      "mean": 0.1664375540741726,
+      "std": 0.00932752061481404,
+      "n": 5
+    },
+    "qp_feasible_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "max_qp_violation": {
+      "mean": 5.551115123125783e-18,
+      "std": 1.2412670766236365e-17,
+      "n": 5
+    },
+    "mean_observer_velocity_rmse": {
+      "mean": 0.12495072299176467,
+      "std": 0.0013576765373563792,
+      "n": 5
+    }
+  }
+}

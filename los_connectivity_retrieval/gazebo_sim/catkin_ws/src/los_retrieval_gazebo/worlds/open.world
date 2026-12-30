@@ -1,0 +1,60 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="los_open_world">
+    <gui>
+      <camera name="user_camera">
+        <pose>-0.1 0.0 12.0 0 1.570796 1.570796</pose>
+      </camera>
+    </gui>
+    <scene>
+      <ambient>0.70 0.70 0.70 1</ambient>
+      <background>0.78 0.80 0.84 1</background>
+      <shadows>0</shadows>
+    </scene>
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <physics name="ode_physics" default="true" type="ode">
+      <max_step_size>0.005</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>200</real_time_update_rate>
+    </physics>
+
+    <!-- Enclosing workspace boundary matching bounds=(-3.4, 3.2, -3.0, 3.0) -->
+    <model name="workspace_boundary">
+      <static>true</static>
+      <link name="wall_west">
+        <pose>-3.46 0.0 0.30 0 0 0</pose>
+        <collision name="col"><geometry><box><size>0.12 6.24 0.60</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.12 6.24 0.60</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+        </visual>
+      </link>
+      <link name="wall_east">
+        <pose>3.26 0.0 0.30 0 0 0</pose>
+        <collision name="col"><geometry><box><size>0.12 6.24 0.60</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.12 6.24 0.60</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+        </visual>
+      </link>
+      <link name="wall_south">
+        <pose>-0.10 -3.06 0.30 0 0 0</pose>
+        <collision name="col"><geometry><box><size>6.84 0.12 0.60</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>6.84 0.12 0.60</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+        </visual>
+      </link>
+      <link name="wall_north">
+        <pose>-0.10 3.06 0.30 0 0 0</pose>
+        <collision name="col"><geometry><box><size>6.84 0.12 0.60</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>6.84 0.12 0.60</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

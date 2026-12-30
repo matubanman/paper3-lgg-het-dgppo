@@ -1,0 +1,266 @@
+{
+  "schema": "academic-figure/RenderAudit@2",
+  "figure_id": "fig1_classic_technical",
+  "render_revision": "r2",
+  "image_path": "C:\\Users\\86132\\Desktop\\paper2\\paper3\\from_scratch\\figure_specs\\fig1_classic_technical_r2.png",
+  "image_sha256": "0d72a7de3ed77cf816ad1950cfb1e12dc5377af60f56d9818fec1609a086b288",
+  "spec_sha256": "cf478479b2363187b03fbf499035e245f82dec941ce7d267b110115667bf03cc",
+  "spec_validation": {
+    "status": "pass"
+  },
+  "image_inspection": {
+    "status": "pass",
+    "evidence": "Opened and visually inspected metadata-cleaned fig1_classic_technical_r2.png at full 3200x1800 original pixel resolution across Zone (a) Leader Mission Layer, the crimson Strict Radio-Silent Boundary, Zone (b) Map-Free Follower Local Closed Loop, Zone (c) Physical LOS Workspace & Doorway Corner Mechanism, Signal & Edge Legend, and all outer orthogonal gutters."
+  },
+  "nodes": [
+    {
+      "id": "static_occupancy_map",
+      "status": "pass",
+      "evidence": "Zone (a) column 1 (x=54..218, y=52..174): crisp amber-outlined white card with 'Static Map M' header, 2-D occupancy grid & patrol path thumbnail, and '30 m × 22 m Grid' subtitle."
+    },
+    {
+      "id": "leader_offline_planner",
+      "status": "pass",
+      "evidence": "Zone (a) column 2 (x=246..482, y=52..174): amber-outlined card with 'Clearance-Monotone Planner', 'Bottleneck-First 0.52–0.70 m', solid/dashed dual-phase arrow icon, and true italic-subscript pill 'Patrol Γ_c · Return Γ_r'."
+    },
+    {
+      "id": "leader_tangential_pacing",
+      "status": "pass",
+      "evidence": "Zone (a) column 3 (x=510..772, y=52..174): amber-outlined card with 'Path-Locked Tangential CBF', printed formula 'ω_0 = ω_path · v_0^* ∈ [0, v_{0,nom}]', 1-D speed headroom gauge bar, and 'Headroom v̄_0 ≤ 0.72 v_max'."
+    },
+    {
+      "id": "leader_unicycle",
+      "status": "pass",
+      "evidence": "Zone (a) column 4 (x=800..992, y=52..174): amber-outlined card with 'Leader Unicycle', amber diamond leader vehicle on dashed path tangent, and overdot kinematics pill 'ṗ_0 = v_0^* t_0, θ̇_0 = ω_0'."
+    },
+    {
+      "id": "local_los_lidar_sensing",
+      "status": "pass",
+      "evidence": "Zone (b) column 1 top (x=58..268, y=344..534): deep-blue-outlined card with 'Local LOS & C^∞ LSE Scan', 'Range-Bearing (ρ̂_ij, β̂_ij)', 7-bar soft-min quadrature schematic, and 'Soft-Min c̃_ij (Δs = 0.04 m)'."
+    },
+    {
+      "id": "ured_velocity_observer",
+      "status": "pass",
+      "evidence": "Zone (b) column 1 bottom (x=58..268, y=568..764): deep-blue-outlined card with '1. Noise-Matched URED', 'Semi-Implicit Symplectic', 'ε_reg = 0.022 m > 3σ_m', damped linear-band innovation waveform, and 'Est. (r̂_ij, ŝ_ij)'."
+    },
+    {
+      "id": "smooth_lgg_reconstruction",
+      "status": "pass",
+      "evidence": "Zone (b) column 2 hero card (x=298..512, y=344..740): emerald-outlined card with '2. Smooth LoS-Gabriel', 'Scale-Invariant Stress s_ij', 3-bar stress comparison schematic, 'Two-Hop Bridge s_{imj}^{br}', C^1 Hermite smoothstep decay plot, and 'Stateless Weight w_ij ∈ [0, 1]'."
+    },
+    {
+      "id": "visibility_pivot_transport",
+      "status": "pass",
+      "evidence": "Zone (b) column 3 card (x=542..760, y=344..740): deep-blue-outlined card with '3. Visibility-Pivot Law', 'Protrusion Δc_{ij}^{ncvx} > δ_ncvx', grazing-LOS doorway corner normal-tangent vector decomposition schematic, 'Pivot p_{ij}^{vis} = q_{ij}^c + r_piv n_{ij}^c + r_tan t_{ij}^c', and 'Nominal Velocity u_i^{nom}'."
+    },
+    {
+      "id": "diffeomorphic_cbf_qp",
+      "status": "pass",
+      "evidence": "Zone (b) column 4 hero card (x=790..992, y=344..740): purple-outlined card with '4. 2-D Offset-Point CBF-QP', 'Look-Ahead q_i = p_i + ℓt_i', 'Full-Rank det M(θ_i) = ℓ > 0', 2-D convex feasible velocity polygon projection schematic, 'ḣ_{ij}^a + γ_a h_{ij}^a ≥ −M_a(1 − w_{ij})', and 'Certified (v_i^*, ω_i^*)'."
+    },
+    {
+      "id": "physical_los_workspace",
+      "status": "pass",
+      "evidence": "Zone (c) geometric frame (x=1124..1560, y=54..644): hatched '90° Nonconvex Wall', corner tip 'Occlusion q_{ij}^c', grazing crimson dashed 'Relaxed Chord (w_{ij} → 0)', outward normal/tangent vectors to 'Visibility Pivot p_{ij}^{vis}', emerald two-hop 'Retained Bridges (w_{im} = w_{mj} = 1)' via 'Two-Hop Witness m' (zero line-text contact), 'Active Target j', 'Waiting Follower q (Set D_q)' with 16px right inner margin, and 'Follower p_i' with purple look-ahead 'Offset q_i = p_i + ℓt_i'."
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_map_to_planner",
+      "from": "static_occupancy_map",
+      "to": "leader_offline_planner",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Crisp solid dark-slate horizontal arrow from Static Map M right center (218, 113) to Clearance-Monotone Planner left center (244, 113)."
+    },
+    {
+      "id": "edge_planner_to_pacing",
+      "from": "leader_offline_planner",
+      "to": "leader_tangential_pacing",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Crisp solid dark-slate horizontal arrow from Clearance-Monotone Planner right center (482, 113) to Path-Locked Tangential CBF left center (508, 113)."
+    },
+    {
+      "id": "edge_pacing_to_leader",
+      "from": "leader_tangential_pacing",
+      "to": "leader_unicycle",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Crisp solid dark-slate horizontal arrow from Path-Locked Tangential CBF right center (772, 113) to Leader Unicycle left center (798, 113)."
+    },
+    {
+      "id": "edge_leader_to_workspace",
+      "from": "leader_unicycle",
+      "to": "physical_los_workspace",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "Paced Leader",
+      "status": "pass",
+      "evidence": "Solid horizontal arrow from Leader Unicycle right edge (992, 118) to Physical LOS Workspace left border (1122, 118), with 'Paced Leader' badge cleanly centered inside the 98px white inter-zone gutter."
+    },
+    {
+      "id": "edge_workspace_to_pacing",
+      "from": "physical_los_workspace",
+      "to": "leader_tangential_pacing",
+      "kind": "feedback",
+      "direction": "forward",
+      "line": "dashed",
+      "label": "Trailing LOS",
+      "status": "pass",
+      "evidence": "Orthogonal dashed slate feedback arrow from Physical LOS Workspace left border (1124, 194) to (641, 194) and upward into Path-Locked Tangential CBF bottom center (641, 176), carrying 'Trailing LOS' badge cleanly above the crimson boundary."
+    },
+    {
+      "id": "edge_workspace_to_scan",
+      "from": "physical_los_workspace",
+      "to": "local_los_lidar_sensing",
+      "kind": "feedback",
+      "direction": "forward",
+      "line": "dashed",
+      "label": "Physical LOS Rays & Local Range Scan (≤ Rs + rprobe)",
+      "status": "pass",
+      "evidence": "Orthogonal dashed feedback bus exits Physical LOS Workspace bottom border (1144, 644), runs down the dedicated x=1144 gutter left of the legend box to y=864, left across the pure white bottom margin with 'Physical LOS Rays & Local Range Scan (≤ R_s + r_probe)', up the outer-left white margin x=16, and right into Local LOS & C^∞ LSE Scan left center (56, 439)."
+    },
+    {
+      "id": "edge_scan_to_ured",
+      "from": "local_los_lidar_sensing",
+      "to": "ured_velocity_observer",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Vertical downward solid arrow from Local LOS & C^∞ LSE Scan bottom center (163, 534) to 1. Noise-Matched URED top center (163, 566)."
+    },
+    {
+      "id": "edge_scan_to_lgg",
+      "from": "local_los_lidar_sensing",
+      "to": "smooth_lgg_reconstruction",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Horizontal solid arrow from Local LOS & C^∞ LSE Scan right center (268, 439) to 2. Smooth LoS-Gabriel upper-left border (296, 439)."
+    },
+    {
+      "id": "edge_ured_to_lgg",
+      "from": "ured_velocity_observer",
+      "to": "smooth_lgg_reconstruction",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Horizontal solid arrow from 1. Noise-Matched URED right center (268, 666) to 2. Smooth LoS-Gabriel lower-left border (296, 666)."
+    },
+    {
+      "id": "edge_ured_to_pivot",
+      "from": "ured_velocity_observer",
+      "to": "visibility_pivot_transport",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Non-crossing inner bottom orthogonal bus from 1. Noise-Matched URED bottom edge (214, 764) via y=790 into 3. Visibility-Pivot Law bottom center (651, 742)."
+    },
+    {
+      "id": "edge_ured_to_qp",
+      "from": "ured_velocity_observer",
+      "to": "diffeomorphic_cbf_qp",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Non-crossing outer-inner bottom orthogonal bus from 1. Noise-Matched URED bottom center (163, 764) via y=812 into 4. 2-D Offset-Point CBF-QP bottom center (891, 742)."
+    },
+    {
+      "id": "edge_lgg_to_pivot",
+      "from": "smooth_lgg_reconstruction",
+      "to": "visibility_pivot_transport",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Horizontal solid arrow from 2. Smooth LoS-Gabriel right center (512, 542) to 3. Visibility-Pivot Law left center (540, 542)."
+    },
+    {
+      "id": "edge_lgg_to_qp",
+      "from": "smooth_lgg_reconstruction",
+      "to": "diffeomorphic_cbf_qp",
+      "kind": "advisory",
+      "direction": "forward",
+      "line": "dashed",
+      "label": "Witness Relaxation (1 − wᵢⱼ)",
+      "status": "pass",
+      "evidence": "Emerald dashed orthogonal top bus from 2. Smooth LoS-Gabriel top center (405, 344) via y=310 into 4. 2-D Offset-Point CBF-QP top center (891, 342) with centered 'Witness Relaxation (1 − w_ij)' badge."
+    },
+    {
+      "id": "edge_pivot_to_qp",
+      "from": "visibility_pivot_transport",
+      "to": "diffeomorphic_cbf_qp",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Horizontal solid arrow from 3. Visibility-Pivot Law right center (760, 542) to 4. 2-D Offset-Point CBF-QP left center (788, 542)."
+    },
+    {
+      "id": "edge_qp_to_workspace",
+      "from": "diffeomorphic_cbf_qp",
+      "to": "physical_los_workspace",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Horizontal solid arrow from 4. 2-D Offset-Point CBF-QP right center (992, 542) into Physical LOS Workspace left border (1122, 542)."
+    }
+  ],
+  "checks": {
+    "semantic_topology": {
+      "status": "pass",
+      "evidence": "First-pass ledger check confirmed all 10 declared components and all 15 directed connections with exact endpoints, directions, and solid/dashed semantic line styles. Second-pass full-canvas scan confirmed zero invented modules, zero extra arrows, and zero forbidden shortcuts across the red dashed 'STRICT RADIO-SILENT BOUNDARY · Zero Wireless Packets · Followers Map-Free' divider."
+    },
+    "visible_text": {
+      "status": "pass",
+      "evidence": "Character-by-character inspection verified all 52 approved visible_text strings in their exact assigned regions with authentic printed mathematical italics, tightened overdots/hats/tildes/bars, and true HTML subscripts/superscripts/stacked scripts. Zero raw LaTeX backslashes, zero underscores, zero baseline-jammed scripts, zero hex codes, and zero watermarks."
+    },
+    "background": {
+      "status": "pass",
+      "evidence": "3200x1800 RGB opaque PNG (exact 16:9 aspect ratio, 446.9 effective DPI at 181.9 mm IEEE double-column width) with pure #FFFFFF outer canvas and inter-zone gutters; provenance metadata stripped via clean_image_metadata.py."
+    },
+    "layout": {
+      "status": "pass",
+      "evidence": "Clear layered-boundary reading flow: Zone (a) top-left, crimson authority divider, Zone (b) 4-column hero closed loop bottom-left, and Zone (c) geometric doorway inset + legend on the right. Every badge, arrow, micro-schematic, and inset label has generous whitespace and zero border or stroke collisions."
+    },
+    "style_fidelity": {
+      "status": "pass",
+      "evidence": "Faithfully implements confirmed '现代前沿技术框线风' (classic-technical): pure white canvas without top title banner, flat white module cards with low-saturation semantic header tints, crisp 1.5px-1.8px borders, strict 90-degree orthogonal connectors, vector technical micro-schematics, and miniature arrow swatches in the legend."
+    },
+    "accessibility": {
+      "status": "pass",
+      "evidence": "palette_audit.py verified colorblind-safe Okabe-Ito / ML TopConf stroke contrast ratios 3.19:1 to 8.40:1 against #FFFFFF (0 WCAG graphical review failures) and body/title text contrast >=7.2:1, reinforced by redundant solid/dashed line encodings, hatching on the 90-degree wall, and distinct circle/diamond/square robot markers."
+    }
+  },
+  "pass": true,
+  "defects": [],
+  "targeted_edit": null,
+  "semantic_edits_used": 2,
+  "semantic_edits_remaining": 0,
+  "residual_risks": []
+}

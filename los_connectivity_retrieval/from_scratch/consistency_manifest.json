@@ -1,0 +1,647 @@
+{
+  "methods": [
+    {
+      "analysis_intent": "descriptive",
+      "method_id": "M001",
+      "name": "Twenty-seed open-region differential-drive opportunistic retrieval benchmark comparing complete witness-relaxed controller against transport-only comparator",
+      "outcome_ids": [
+        "O001",
+        "O002",
+        "O003",
+        "O004"
+      ],
+      "protocol_status": "prespecified"
+    },
+    {
+      "analysis_intent": "descriptive",
+      "method_id": "M002",
+      "name": "Twenty-seed sparse nonconvex obstacle stress benchmark evaluating physical connectivity, wall body clearance, pairwise separation, and 2-D offset-point CBF-QP feasibility",
+      "outcome_ids": [
+        "O005",
+        "O006",
+        "O007"
+      ],
+      "protocol_status": "prespecified"
+    },
+    {
+      "analysis_intent": "descriptive",
+      "method_id": "M003",
+      "name": "Ten-seed full-scale 30m x 22m mapped office multi-hop retrieval benchmark comparing complete four-module controller against unconstrained transport-only baseline under asymmetric map boundary",
+      "outcome_ids": [
+        "O008",
+        "O009",
+        "O010",
+        "O011"
+      ],
+      "protocol_status": "prespecified"
+    },
+    {
+      "analysis_intent": "exploratory",
+      "method_id": "M004",
+      "name": "Local-observation noise sweep (4 scales x 5 seeds), team-size sweep (5 sizes x 5 seeds), topology-switching ablation (2 rules x 5 seeds), and 10-seed redundant-edge dropout diagnostic",
+      "outcome_ids": [
+        "O012",
+        "O013",
+        "O014"
+      ],
+      "protocol_status": "prespecified"
+    }
+  ],
+  "numeric_facts": [
+    {
+      "analysis_set": "open_20seeds_complete",
+      "concept": "episode_full_discovery_rate",
+      "denominator": 20,
+      "evidence_ids": [
+        "E103"
+      ],
+      "fact_id": "N001",
+      "numerator": 20,
+      "sample_size": 20,
+      "section": "abstract",
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "analysis_set": "open_20seeds_complete",
+      "concept": "episode_full_discovery_rate",
+      "denominator": 20,
+      "evidence_ids": [
+        "E103"
+      ],
+      "fact_id": "N002",
+      "numerator": 20,
+      "sample_size": 20,
+      "section": "results",
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "analysis_set": "open_20seeds_complete",
+      "concept": "return_physical_connectivity_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E103"
+      ],
+      "fact_id": "N003",
+      "numerator": null,
+      "sample_size": 20,
+      "section": "results",
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "analysis_set": "open_20seeds_complete",
+      "concept": "return_physical_connectivity_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E103"
+      ],
+      "fact_id": "N004",
+      "numerator": null,
+      "sample_size": 20,
+      "section": "table_1",
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "analysis_set": "open_20seeds_complete",
+      "concept": "qp_feasible_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E103"
+      ],
+      "fact_id": "N005",
+      "numerator": null,
+      "sample_size": 20,
+      "section": "abstract",
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "analysis_set": "open_20seeds_complete",
+      "concept": "qp_feasible_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E103"
+      ],
+      "fact_id": "N006",
+      "numerator": null,
+      "sample_size": 20,
+      "section": "table_1",
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "analysis_set": "open_20seeds_complete",
+      "concept": "final_recovery_radius_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E103"
+      ],
+      "fact_id": "N007",
+      "numerator": null,
+      "sample_size": 20,
+      "section": "results",
+      "unit": "m",
+      "value": 3.819
+    },
+    {
+      "analysis_set": "open_20seeds_complete",
+      "concept": "final_recovery_radius_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E103"
+      ],
+      "fact_id": "N008",
+      "numerator": null,
+      "sample_size": 20,
+      "section": "table_1",
+      "unit": "m",
+      "value": 3.819
+    },
+    {
+      "analysis_set": "obstacles_20seeds_complete",
+      "concept": "min_body_clearance_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E104"
+      ],
+      "fact_id": "N009",
+      "numerator": null,
+      "sample_size": 20,
+      "section": "results",
+      "unit": "m",
+      "value": 0.0631
+    },
+    {
+      "analysis_set": "obstacles_20seeds_complete",
+      "concept": "min_body_clearance_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E104"
+      ],
+      "fact_id": "N010",
+      "numerator": null,
+      "sample_size": 20,
+      "section": "table_1",
+      "unit": "m",
+      "value": 0.0631
+    },
+    {
+      "analysis_set": "obstacles_20seeds_complete",
+      "concept": "qp_feasible_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E104"
+      ],
+      "fact_id": "N011",
+      "numerator": null,
+      "sample_size": 20,
+      "section": "abstract",
+      "unit": "percent",
+      "value": 98.97
+    },
+    {
+      "analysis_set": "obstacles_20seeds_complete",
+      "concept": "qp_feasible_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E104"
+      ],
+      "fact_id": "N012",
+      "numerator": null,
+      "sample_size": 20,
+      "section": "results",
+      "unit": "percent",
+      "value": 98.97
+    },
+    {
+      "analysis_set": "obstacles_20seeds_complete",
+      "concept": "qp_feasible_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E104"
+      ],
+      "fact_id": "N013",
+      "numerator": null,
+      "sample_size": 20,
+      "section": "table_1",
+      "unit": "percent",
+      "value": 98.97
+    },
+    {
+      "analysis_set": "office_10seeds_complete",
+      "concept": "episode_full_discovery_rate",
+      "denominator": 10,
+      "evidence_ids": [
+        "E105"
+      ],
+      "fact_id": "N014",
+      "numerator": 10,
+      "sample_size": 10,
+      "section": "abstract",
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "analysis_set": "office_10seeds_complete",
+      "concept": "episode_full_discovery_rate",
+      "denominator": 10,
+      "evidence_ids": [
+        "E105"
+      ],
+      "fact_id": "N015",
+      "numerator": 10,
+      "sample_size": 10,
+      "section": "results",
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "analysis_set": "office_10seeds_complete",
+      "concept": "return_physical_connectivity_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E105"
+      ],
+      "fact_id": "N016",
+      "numerator": null,
+      "sample_size": 10,
+      "section": "abstract",
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "analysis_set": "office_10seeds_complete",
+      "concept": "return_physical_connectivity_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E105"
+      ],
+      "fact_id": "N017",
+      "numerator": null,
+      "sample_size": 10,
+      "section": "table_1",
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "analysis_set": "office_10seeds_complete",
+      "concept": "min_body_clearance_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E105"
+      ],
+      "fact_id": "N018",
+      "numerator": null,
+      "sample_size": 10,
+      "section": "results",
+      "unit": "m",
+      "value": 0.0496
+    },
+    {
+      "analysis_set": "office_10seeds_complete",
+      "concept": "min_body_clearance_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E105"
+      ],
+      "fact_id": "N019",
+      "numerator": null,
+      "sample_size": 10,
+      "section": "table_1",
+      "unit": "m",
+      "value": 0.0496
+    },
+    {
+      "analysis_set": "office_10seeds_complete",
+      "concept": "qp_feasible_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E105"
+      ],
+      "fact_id": "N020",
+      "numerator": null,
+      "sample_size": 10,
+      "section": "abstract",
+      "unit": "percent",
+      "value": 86.04
+    },
+    {
+      "analysis_set": "office_10seeds_complete",
+      "concept": "qp_feasible_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E105"
+      ],
+      "fact_id": "N021",
+      "numerator": null,
+      "sample_size": 10,
+      "section": "results",
+      "unit": "percent",
+      "value": 86.04
+    },
+    {
+      "analysis_set": "office_10seeds_complete",
+      "concept": "qp_feasible_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E105"
+      ],
+      "fact_id": "N022",
+      "numerator": null,
+      "sample_size": 10,
+      "section": "table_1",
+      "unit": "percent",
+      "value": 86.04
+    },
+    {
+      "analysis_set": "office_10seeds_complete",
+      "concept": "final_recovery_radius_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E105"
+      ],
+      "fact_id": "N023",
+      "numerator": null,
+      "sample_size": 10,
+      "section": "results",
+      "unit": "m",
+      "value": 4.767
+    },
+    {
+      "analysis_set": "office_10seeds_complete",
+      "concept": "final_recovery_radius_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E105"
+      ],
+      "fact_id": "N024",
+      "numerator": null,
+      "sample_size": 10,
+      "section": "table_1",
+      "unit": "m",
+      "value": 4.767
+    },
+    {
+      "analysis_set": "office_10seeds_transport_only",
+      "concept": "return_physical_connectivity_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E105"
+      ],
+      "fact_id": "N025",
+      "numerator": null,
+      "sample_size": 10,
+      "section": "results",
+      "unit": "percent",
+      "value": 0.0
+    },
+    {
+      "analysis_set": "office_10seeds_transport_only",
+      "concept": "return_physical_connectivity_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E105"
+      ],
+      "fact_id": "N026",
+      "numerator": null,
+      "sample_size": 10,
+      "section": "table_1",
+      "unit": "percent",
+      "value": 0.0
+    },
+    {
+      "analysis_set": "office_10seeds_transport_only",
+      "concept": "final_recovery_radius_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E105"
+      ],
+      "fact_id": "N027",
+      "numerator": null,
+      "sample_size": 10,
+      "section": "results",
+      "unit": "m",
+      "value": 23.495
+    },
+    {
+      "analysis_set": "office_10seeds_transport_only",
+      "concept": "final_recovery_radius_mean",
+      "denominator": null,
+      "evidence_ids": [
+        "E105"
+      ],
+      "fact_id": "N028",
+      "numerator": null,
+      "sample_size": 10,
+      "section": "table_1",
+      "unit": "m",
+      "value": 23.495
+    }
+  ],
+  "results": [
+    {
+      "analysis_intent": "descriptive",
+      "evidence_ids": [
+        "E103"
+      ],
+      "method_id": "M001",
+      "outcome_id": "O001",
+      "reported_sections": [
+        "abstract",
+        "results",
+        "table_1"
+      ],
+      "result_id": "R001",
+      "sample_size": 20
+    },
+    {
+      "analysis_intent": "descriptive",
+      "evidence_ids": [
+        "E103"
+      ],
+      "method_id": "M001",
+      "outcome_id": "O002",
+      "reported_sections": [
+        "results",
+        "table_1"
+      ],
+      "result_id": "R002",
+      "sample_size": 20
+    },
+    {
+      "analysis_intent": "descriptive",
+      "evidence_ids": [
+        "E103"
+      ],
+      "method_id": "M001",
+      "outcome_id": "O003",
+      "reported_sections": [
+        "results",
+        "table_1"
+      ],
+      "result_id": "R003",
+      "sample_size": 20
+    },
+    {
+      "analysis_intent": "descriptive",
+      "evidence_ids": [
+        "E103"
+      ],
+      "method_id": "M001",
+      "outcome_id": "O004",
+      "reported_sections": [
+        "abstract",
+        "results",
+        "table_1"
+      ],
+      "result_id": "R004",
+      "sample_size": 20
+    },
+    {
+      "analysis_intent": "descriptive",
+      "evidence_ids": [
+        "E104"
+      ],
+      "method_id": "M002",
+      "outcome_id": "O005",
+      "reported_sections": [
+        "results",
+        "table_1"
+      ],
+      "result_id": "R005",
+      "sample_size": 20
+    },
+    {
+      "analysis_intent": "descriptive",
+      "evidence_ids": [
+        "E104"
+      ],
+      "method_id": "M002",
+      "outcome_id": "O006",
+      "reported_sections": [
+        "results",
+        "table_1"
+      ],
+      "result_id": "R006",
+      "sample_size": 20
+    },
+    {
+      "analysis_intent": "descriptive",
+      "evidence_ids": [
+        "E104"
+      ],
+      "method_id": "M002",
+      "outcome_id": "O007",
+      "reported_sections": [
+        "abstract",
+        "results",
+        "table_1"
+      ],
+      "result_id": "R007",
+      "sample_size": 20
+    },
+    {
+      "analysis_intent": "descriptive",
+      "evidence_ids": [
+        "E105"
+      ],
+      "method_id": "M003",
+      "outcome_id": "O008",
+      "reported_sections": [
+        "abstract",
+        "results",
+        "table_1"
+      ],
+      "result_id": "R008",
+      "sample_size": 10
+    },
+    {
+      "analysis_intent": "descriptive",
+      "evidence_ids": [
+        "E105"
+      ],
+      "method_id": "M003",
+      "outcome_id": "O009",
+      "reported_sections": [
+        "abstract",
+        "results",
+        "table_1"
+      ],
+      "result_id": "R009",
+      "sample_size": 10
+    },
+    {
+      "analysis_intent": "descriptive",
+      "evidence_ids": [
+        "E105"
+      ],
+      "method_id": "M003",
+      "outcome_id": "O010",
+      "reported_sections": [
+        "results",
+        "table_1"
+      ],
+      "result_id": "R010",
+      "sample_size": 10
+    },
+    {
+      "analysis_intent": "descriptive",
+      "evidence_ids": [
+        "E105"
+      ],
+      "method_id": "M003",
+      "outcome_id": "O011",
+      "reported_sections": [
+        "abstract",
+        "results",
+        "table_1"
+      ],
+      "result_id": "R011",
+      "sample_size": 10
+    },
+    {
+      "analysis_intent": "exploratory",
+      "evidence_ids": [
+        "E106"
+      ],
+      "method_id": "M004",
+      "outcome_id": "O012",
+      "reported_sections": [
+        "results"
+      ],
+      "result_id": "R012",
+      "sample_size": 20
+    },
+    {
+      "analysis_intent": "exploratory",
+      "evidence_ids": [
+        "E106"
+      ],
+      "method_id": "M004",
+      "outcome_id": "O013",
+      "reported_sections": [
+        "results"
+      ],
+      "result_id": "R013",
+      "sample_size": 25
+    },
+    {
+      "analysis_intent": "exploratory",
+      "evidence_ids": [
+        "E106"
+      ],
+      "method_id": "M004",
+      "outcome_id": "O014",
+      "reported_sections": [
+        "results",
+        "table_2"
+      ],
+      "result_id": "R014",
+      "sample_size": 10
+    }
+  ],
+  "schema_version": "1.0"
+}

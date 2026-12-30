@@ -1,0 +1,360 @@
+{
+  "schema": "academic-figure/FigureSpec@1",
+  "figure_id": "fig1_overall_framework",
+  "plan_revision": "plan-v1",
+  "sources": [
+    {
+      "kind": "paper",
+      "uri_or_path": "from_scratch/manuscript_en_draft.md",
+      "revision_or_page": "Sections III--V",
+      "evidence": "Asymmetric map boundary and four-module traditional LOS retrieval architecture"
+    },
+    {
+      "kind": "repository",
+      "uri_or_path": "from_scratch/src/connectivity_retrieval_sim.py",
+      "revision_or_page": "lines 282--980",
+      "evidence": "update_relative_observer, compute_lgg_weights, nominal_transport_velocity, solve_offset_unicycle_cbf_qp, leader_command"
+    }
+  ],
+  "prompt": "Pending style confirmation: horizontal layered-boundary scientific architecture diagram on an opaque white canvas showing an upper amber-outlined Leader Mission Layer (Offline Static Map M feeding Clearance-Monotone Planner, feeding Path-Locked Tangential CBF Pacing to Leader Unicycle) separated by a red dashed Strict Radio-Silent Information Boundary from a lower navy-outlined Map-Free Follower Local Closed Loop containing four sequential modules (1. Local LOS & Noise-Matched URED, 2. Stateless Smooth LoS-Gabriel Graph, 3. Protrusion-Gated Visibility-Pivot Law, 4. Witness-Relaxed 2-D Offset-Point CBF-QP) closing through the Physical LOS Workspace, paired on the right with a clean 2-D geometric inset of a 90-degree doorway corner showing relaxed direct chord, retained two-hop witness relay m, doorway visibility pivot, and look-ahead offset point.",
+  "aspect_ratio": "21:9",
+  "final_width_mm": 181.9,
+  "visible_text": [
+    "Leader Mission Layer (Offline Map Only)",
+    "Static Map M",
+    "Clearance-Monotone Planner",
+    "Path-Locked Tangential CBF",
+    "Leader Unicycle",
+    "STRICT RADIO-SILENT BOUNDARY (Physical LOS Geometry Only)",
+    "Map-Free Follower Local Closed Loop",
+    "1. Local LOS & URED",
+    "2. Smooth LoS-Gabriel",
+    "3. Visibility-Pivot Law",
+    "4. 2-D Offset-Point CBF-QP",
+    "Physical LOS Workspace & Opportunistic Activation",
+    "Doorway Corner Mechanism",
+    "Relaxed Chord",
+    "Two-Hop Witness m",
+    "Visibility Pivot"
+  ],
+  "layout": {
+    "composition": "layered_boundary",
+    "hero": "follower_closed_loop",
+    "reading_order": [
+      "static_occupancy_map",
+      "leader_offline_planner",
+      "leader_tangential_pacing",
+      "physical_los_workspace",
+      "local_los_lidar_sensing",
+      "ured_velocity_observer",
+      "smooth_lgg_reconstruction",
+      "visibility_pivot_transport",
+      "diffeomorphic_cbf_qp"
+    ],
+    "group_regions": {
+      "leader_layer": "top-left 66% width, upper 28% height",
+      "follower_closed_loop": "bottom-left 66% width, lower 64% height",
+      "corner_inset": "right 32% width, full height geometric mechanism inset"
+    },
+    "nesting_depth": 1,
+    "whitespace": "balanced",
+    "routing_notes": [
+      "Only physical LOS feedback crosses between Physical LOS Workspace and the Leader/Follower layers; zero direct arrow from Static Map M or Leader Planner to Follower modules."
+    ]
+  },
+  "topology": {
+    "components": [
+      {
+        "id": "static_occupancy_map",
+        "label": "Static Map M",
+        "role": "source",
+        "group_id": "leader_layer",
+        "importance": "secondary",
+        "visible_text": ["Static Map M"],
+        "visual_anchor": "2D occupancy floorplan thumbnail",
+        "evidence": ["from_scratch/src/mission_scene.py:office_retrieval_scene"]
+      },
+      {
+        "id": "leader_offline_planner",
+        "label": "Clearance-Monotone Planner",
+        "role": "scheduler",
+        "group_id": "leader_layer",
+        "importance": "primary",
+        "visible_text": ["Clearance-Monotone Planner"],
+        "visual_anchor": "medial-axis patrol and return route card",
+        "evidence": ["from_scratch/src/connectivity_retrieval_sim.py:leader_global_plan"]
+      },
+      {
+        "id": "leader_tangential_pacing",
+        "label": "Path-Locked Tangential CBF",
+        "role": "deterministic_execution",
+        "group_id": "leader_layer",
+        "importance": "primary",
+        "visible_text": ["Path-Locked Tangential CBF", "Leader Unicycle"],
+        "visual_anchor": "speed-pacing gate card feeding leader unicycle",
+        "evidence": ["from_scratch/src/connectivity_retrieval_sim.py:leader_command"]
+      },
+      {
+        "id": "local_los_lidar_sensing",
+        "label": "Local LOS & Range Scan",
+        "role": "observation",
+        "group_id": "follower_closed_loop",
+        "importance": "primary",
+        "visible_text": ["1. Local LOS & URED"],
+        "visual_anchor": "range-bearing ray and C-infinity soft-min clearance card",
+        "evidence": ["from_scratch/src/los_scene_sim.py:smooth_segment_geometry"]
+      },
+      {
+        "id": "ured_velocity_observer",
+        "label": "Noise-Matched Edge-Local URED",
+        "role": "processor",
+        "group_id": "follower_closed_loop",
+        "importance": "primary",
+        "visible_text": ["1. Local LOS & URED"],
+        "visual_anchor": "semi-implicit velocity differentiator block",
+        "evidence": ["from_scratch/src/connectivity_retrieval_sim.py:update_relative_observer"]
+      },
+      {
+        "id": "smooth_lgg_reconstruction",
+        "label": "2. Smooth LoS-Gabriel",
+        "role": "decision",
+        "group_id": "follower_closed_loop",
+        "importance": "hero",
+        "visible_text": ["2. Smooth LoS-Gabriel"],
+        "visual_anchor": "two-hop witness stress-comparison subgraph card",
+        "evidence": ["from_scratch/src/connectivity_retrieval_sim.py:compute_lgg_weights"]
+      },
+      {
+        "id": "visibility_pivot_transport",
+        "label": "3. Visibility-Pivot Law",
+        "role": "processor",
+        "group_id": "follower_closed_loop",
+        "importance": "primary",
+        "visible_text": ["3. Visibility-Pivot Law"],
+        "visual_anchor": "protrusion-gated doorway tangent pivot card",
+        "evidence": ["from_scratch/src/connectivity_retrieval_sim.py:nominal_transport_velocity"]
+      },
+      {
+        "id": "diffeomorphic_cbf_qp",
+        "label": "4. 2-D Offset-Point CBF-QP",
+        "role": "deterministic_execution",
+        "group_id": "follower_closed_loop",
+        "importance": "hero",
+        "visible_text": ["4. 2-D Offset-Point CBF-QP"],
+        "visual_anchor": "2D convex half-space intersection and offset-point unicycle card",
+        "evidence": ["from_scratch/src/connectivity_retrieval_sim.py:solve_offset_unicycle_cbf_qp"]
+      },
+      {
+        "id": "physical_los_workspace",
+        "label": "Physical LOS Workspace & Opportunistic Activation",
+        "role": "output",
+        "group_id": "corner_inset",
+        "importance": "primary",
+        "visible_text": [
+          "Physical LOS Workspace & Opportunistic Activation",
+          "Doorway Corner Mechanism",
+          "Relaxed Chord",
+          "Two-Hop Witness m",
+          "Visibility Pivot"
+        ],
+        "visual_anchor": "2D doorway corner schematic showing wall, relaxed red dashed chord, emerald two-hop relay, orange pivot target, and blue unicycle with look-ahead point",
+        "evidence": ["from_scratch/src/connectivity_retrieval_sim.py:run_episode"]
+      }
+    ],
+    "connections": [
+      {
+        "id": "edge_map_to_planner",
+        "from": "static_occupancy_map",
+        "to": "leader_offline_planner",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": ["from_scratch/src/connectivity_retrieval_sim.py:leader_global_plan"]
+      },
+      {
+        "id": "edge_planner_to_pacing",
+        "from": "leader_offline_planner",
+        "to": "leader_tangential_pacing",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": ["from_scratch/src/connectivity_retrieval_sim.py:leader_command"]
+      },
+      {
+        "id": "edge_leader_to_workspace",
+        "from": "leader_tangential_pacing",
+        "to": "physical_los_workspace",
+        "kind": "executed",
+        "direction": "bidirectional",
+        "line": "dashed",
+        "label": "",
+        "evidence": ["from_scratch/src/connectivity_retrieval_sim.py:run_episode"]
+      },
+      {
+        "id": "edge_workspace_to_sensing",
+        "from": "physical_los_workspace",
+        "to": "local_los_lidar_sensing",
+        "kind": "feedback",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": ["from_scratch/src/los_scene_sim.py:information_graph"]
+      },
+      {
+        "id": "edge_sensing_to_ured",
+        "from": "local_los_lidar_sensing",
+        "to": "ured_velocity_observer",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": ["from_scratch/src/connectivity_retrieval_sim.py:update_relative_observer"]
+      },
+      {
+        "id": "edge_ured_to_lgg",
+        "from": "ured_velocity_observer",
+        "to": "smooth_lgg_reconstruction",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": ["from_scratch/src/connectivity_retrieval_sim.py:compute_lgg_weights"]
+      },
+      {
+        "id": "edge_lgg_to_pivot",
+        "from": "smooth_lgg_reconstruction",
+        "to": "visibility_pivot_transport",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": ["from_scratch/src/connectivity_retrieval_sim.py:nominal_transport_velocity"]
+      },
+      {
+        "id": "edge_lgg_to_qp",
+        "from": "smooth_lgg_reconstruction",
+        "to": "diffeomorphic_cbf_qp",
+        "kind": "advisory",
+        "direction": "forward",
+        "line": "dashed",
+        "label": "Witness Relaxation",
+        "evidence": ["from_scratch/src/connectivity_retrieval_sim.py:solve_offset_unicycle_cbf_qp"]
+      },
+      {
+        "id": "edge_pivot_to_qp",
+        "from": "visibility_pivot_transport",
+        "to": "diffeomorphic_cbf_qp",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": ["from_scratch/src/connectivity_retrieval_sim.py:follower_control_step"]
+      },
+      {
+        "id": "edge_qp_to_workspace",
+        "from": "diffeomorphic_cbf_qp",
+        "to": "physical_los_workspace",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": ["from_scratch/src/connectivity_retrieval_sim.py:run_episode"]
+      }
+    ],
+    "groups": [
+      {
+        "id": "leader_layer",
+        "label": "Leader Mission Layer (Offline Map Only)",
+        "component_ids": [
+          "static_occupancy_map",
+          "leader_offline_planner",
+          "leader_tangential_pacing"
+        ]
+      },
+      {
+        "id": "follower_closed_loop",
+        "label": "Map-Free Follower Local Closed Loop",
+        "component_ids": [
+          "local_los_lidar_sensing",
+          "ured_velocity_observer",
+          "smooth_lgg_reconstruction",
+          "visibility_pivot_transport",
+          "diffeomorphic_cbf_qp"
+        ]
+      },
+      {
+        "id": "corner_inset",
+        "label": "Physical LOS Workspace & Doorway Corner Mechanism",
+        "component_ids": [
+          "physical_los_workspace"
+        ]
+      }
+    ],
+    "authority_boundaries": [
+      "STRICT RADIO-SILENT BOUNDARY: Zero wireless packets or map data cross from Leader Mission Layer to Map-Free Follower Local Closed Loop."
+    ]
+  },
+  "style_profile": "classic-technical",
+  "style_preset": null,
+  "style_source": "user",
+  "style_selection": "pending",
+  "style_grammar": {
+    "canvas": "opaque pure white #FFFFFF",
+    "strokes": "orthogonal crisp vector strokes with distinct solid executed vs dashed advisory/boundary lines",
+    "typography": "clean upright publication sans-serif",
+    "density": "balanced"
+  },
+  "semantic_color_roles": {
+    "leader_mission": {
+      "fill": "#FFFBEB",
+      "outline": "#B45309",
+      "title": "#92400E"
+    },
+    "follower_sensing_transport": {
+      "fill": "#EFF6FF",
+      "outline": "#1D4ED8",
+      "title": "#1E3A8A"
+    },
+    "stateless_lgg_witness": {
+      "fill": "#ECFDF5",
+      "outline": "#047857",
+      "title": "#065F46"
+    },
+    "diffeomorphic_safety_qp": {
+      "fill": "#FAF5FF",
+      "outline": "#6D28D9",
+      "title": "#5B21B6"
+    },
+    "authority_boundary": {
+      "fill": "#FEF2F2",
+      "outline": "#B91C1C",
+      "title": "#991B1B"
+    }
+  },
+  "reference_images": [],
+  "must_not_claim": [
+    "wireless packet transmission",
+    "follower occupancy map access",
+    "reinforcement learning policy",
+    "hardware robot experiment"
+  ],
+  "forbidden_connections": [
+    "static_occupancy_map -> local_los_lidar_sensing",
+    "static_occupancy_map -> visibility_pivot_transport",
+    "leader_offline_planner -> diffeomorphic_cbf_qp"
+  ],
+  "negative_constraints": [
+    "opaque white canvas",
+    "no global top title banner",
+    "no raw LaTeX backslash commands or underscore variable names",
+    "no extra unverified modules or engineering config classes"
+  ],
+  "prompt_review": "waived",
+  "workspace_root": "C:\\Users\\86132\\Desktop\\paper2\\paper3",
+  "output_path": "C:\\Users\\86132\\Desktop\\paper2\\paper3\\from_scratch\\results\\fig1_overall_framework_r0.png",
+  "caption_notes": [
+    "Detailed mathematical definitions of smooth log-sum-exp clearance, Smooth LGG stress, protrusion depth, and 2-D offset-point CBF-QP are provided in Sections III--V."
+  ]
+}

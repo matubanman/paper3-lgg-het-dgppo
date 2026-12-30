@@ -1,0 +1,10 @@
+{
+  "n": 3,
+  "dt": 0.04,
+  "all_discovered_count": 3,
+  "return_root_pct_mean": 100.0,
+  "return_lgg_pct_mean": 100.0,
+  "min_robot_clearance_min": 0.17602464955135552,
+  "qp_feasible_pct_mean": 100.0,
+  "qp_feasible_pct_sd": 0.0
+}

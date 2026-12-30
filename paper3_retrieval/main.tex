@@ -1,0 +1,1620 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[journal]{IEEEtran}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\setcounter{secnumdepth}{-\maxdimen} % headings carry explicit IEEE labels
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% IEEEtran natively selects Adobe Times Roman (ptm) for journal body text
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}[?#1]\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Radio-Silent Multi-Robot Discovery and Retrieval Under Asymmetric Information via Witness-Relaxed Line-of-Sight Control}
+\author{Manuscript Draft --- Prepared for Technical Peer Review}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Discovering and retrieving scattered mobile robots in radio-denied
+indoor facilities requires a single patrolling leader to activate
+dormant teammates upon visual contact and escort the growing multi-hop
+team back to an extraction zone using local line-of-sight (LOS)
+measurements alone. Existing LOS connectivity and mapless navigation
+controllers presuppose initially connected teams that exchange wireless
+graph states or visible-region polygons, maintain discrete spanning
+trees, or enforce rigid formations and first-order point velocities
+incompatible with radio-silent differential-drive retrieval. This paper
+addresses asymmetric-information, radio-silent follower discovery and
+retrieval in which only the leader plans patrol and return routes
+offline on a static occupancy map, whereas all followers operate without
+maps, wireless communication, prescribed formations, or stored parent
+pointers. Imposing strict radio silence and follower map denial along a
+growing nonholonomic chain creates a sequential closed-loop coupling
+from intermittent range-bearing sensing to actuator execution. Each
+active follower therefore recovers unbroadcast neighbor velocities
+locally through an origin- and noise-regularized uniform robust exact
+differentiator (URED), feeds the resulting bounded-residual edge states
+and \(C^\infty\) log-sum-exp (LSE) clearance scans into a stateless
+\(C^1\) two-hop witness law that smoothly relaxes corner-occluded
+chords, and couples the un-normalized witness weights with LSE
+doorway-pivot guidance inside a full-rank look-ahead offset-point
+two-dimensional control barrier function quadratic program (2-D CBF-QP)
+paced by the leader. Under explicit standing assumptions A1--A8, our
+analysis establishes bounded relative-motion and stress residuals, exact
+connected-component equivalence between the physical LOS graph and the
+stateless Smooth LoS-Gabriel (LGG) subgraph, conditional forward
+invariance of critical LOS bridges and collision margins on zero-slack
+feasible intervals, finite-time opportunistic activation, and
+common-Lyapunov switching-Laplacian input-to-state stability (ISS) into
+a compact recovery neighborhood. Multi-seed differential-drive
+simulations across an open workspace (\(n=20\) seeds, 6 followers), a
+nonconvex obstacle stress scene (\(n=20\) seeds, 6 followers), and a
+full-scale \(30\,\mathrm{m}\times 22\,\mathrm{m}\) mapped multi-room
+office (\(n=10\) seeds, 7 followers) achieve 100.0\% follower discovery,
+100.0\% return-phase physical and Smooth LGG connectivity, and strictly
+positive robot-wall and inter-robot safety margins across all 50 primary
+benchmark episodes. Zero-slack 2-D CBF-QP feasibility averages 100.0\%,
+98.97\%, and 86.04\% across the three scenes, whereas a classical
+all-edge artificial-potential-field LOS baseline (\texttt{APF-LOS})
+suffers multi-chord return drag, \(17/20\) incomplete obstacle-scene
+discovery, and doorway clique jamming, and both \texttt{APF-LOS} and an
+unconstrained transport-only comparator lose 100.0\% of full-team
+return-phase connectivity in the mapped office, with conditional
+soft-slack doorway recovery and hardware transfer boundaries reported
+explicitly.
+
+\end{abstract}
+\begin{IEEEkeywords}
+
+Radio-silent multi-robot systems, asymmetric information, line-of-sight
+connectivity, stateless topology relaxation, control barrier functions,
+nonholonomic mobile robots, opportunistic retrieval.
+
+\end{IEEEkeywords}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figure/connectivity_architecture.pdf}
+\caption{Sequential closed-loop signal chain for radio-silent
+multi-robot discovery and retrieval under asymmetric information. Leader
+\(0\) plans patrol and return polylines offline on a static map and
+paces tangential speed online (a), whereas map-free, radio-silent
+followers \(1,\dots,N_f\) propagate intermittent LOS rays through one
+causal local pipeline (b)--(c): noise-regularized URED motion recovery
+(Section III) \(\to\) stateless two-hop witness chord relaxation
+(Section IV) \(\to\) LSE corner-pivoted look-ahead 2-D CBF-QP execution
+(Section V).}
+\end{figure*}
+
+\section{I. Introduction}\label{i.-introduction}
+
+\IEEEPARstart{S}{earch}, inspection, and asset-recovery missions in subterranean tunnels,
+multi-room buildings, and electromagnetically contested facilities
+frequently confront simultaneous wireless denial and sharp information
+asymmetry. A single mission-capable leader robot may load an offline
+floorplan prior to deployment to sweep a building and return to an
+extraction zone, whereas dormant or stranded follower robots scattered
+at unknown interior locations carry neither radio transceivers nor
+environmental maps. Under strict radio silence, a follower detects and
+coordinates with nearby teammates solely when an unobstructed optical or
+range-bearing line-of-sight (LOS) ray connects them. The central control
+problem is therefore not general mapless exploration for an already
+networked team, but \emph{task-level discovery and multi-hop retrieval
+under asymmetric local information}: how a patrolling leader can
+activate initially stationary, map-free differential-drive followers
+upon visual contact and guide the growing multi-hop LOS chain safely
+around \(90^\circ\) doorway corners back to base without inter-robot
+packet transmission.
+
+\subsection{A. Related Literature and Problem
+Positioning}\label{a.-related-literature-and-problem-positioning}
+
+Distributed network connectivity maintenance has been widely
+investigated through algebraic connectivity (\(\lambda_2\)) gradient
+laws {[}1{]}, {[}2{]}, navigation-function and potential-field barriers
+{[}3{]}, {[}4{]}, {[}5{]}, {[}6{]}, intermittently connected or
+mobile-access-point scheduling {[}7{]}, {[}8{]}, event-triggered
+surface-vessel formations {[}9{]}, mixed multi-task graph control
+{[}10{]}, induced-subgraph integrity preservation {[}11{]}, and
+uncertainty-aware maintenance {[}12{]}. While foundational, distributed
+\(\lambda_2\) estimators and discrete spanning-tree protocols rely on
+multi-hop wireless message passing or lock an initial edge set that
+over-constrains nonconvex corner turns.
+
+\begin{table*}[!t]
+\centering
+\caption{Problem Positioning and Structural Comparison With Representative Multi-Robot Connectivity and LOS Control Paradigms}
+\label{tab:literature_gap}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Paradigm / Representative Works & Radio-Silent & Follower Map-Free & Dormant Discovery & Stateless (No Tree/MST) & Deformable LOS Chain & Full-Rank Nonhol. CBF \\
+\midrule
+Algebraic / potential connectivity {[}1{]}, {[}3{]}, {[}4{]}, {[}5{]}, {[}2{]} & No & Yes & No & Yes & Partial (no LOS) & No \\
+Tree / intermittent scheduling {[}7{]}, {[}8{]}, {[}11{]}, {[}9{]} & No & Partial & No & No & Partial (no LOS) & No \\
+Mapped LOS relay deployment {[}13{]}, {[}14{]}, {[}15{]}, {[}16{]} & No & No & Partial & No & Yes & No \\
+Visible-region + MST navigation {[}17{]}, {[}18{]} & No & Yes$^\dagger$ & No & No & Yes & No \\
+Rigid visibility formation + URED {[}19{]}, {[}20{]}, {[}21{]} & Yes & Yes & No & No & No (rigid) & No \\
+Reactive / CBF collision avoidance {[}23{]}, {[}26{]}, {[}30{]}, {[}32{]}, {[}33{]}, {[}34{]} & Partial & Yes & No & Yes & No (unlinked) & Partial \\
+\textbf{Proposed Retrieval Framework} & \textbf{Yes} & \textbf{Yes}$^\ddagger$ & \textbf{Yes} & \textbf{Yes} & \textbf{Yes ($C^\infty$ LSE)} & \textbf{Yes ($\det M=\ell>0$)} \\
+\bottomrule
+\multicolumn{7}{@{}p{0.97\textwidth}@{}}{\scriptsize $^\dagger$Fully mapless team navigation enabled by inter-robot wireless sharing of polygonal visible regions, distributed MST masking, and first-order holonomic velocity blending. $^\ddagger$Asymmetric map boundary: only leader $0$ plans patrol/return routes offline on a static map, while all followers $1,\dots,N_f$ operate strictly map-free and radio-silent.}
+\end{tabular}%
+}
+\end{table*}
+
+Obstacle-aware visual connectivity has been studied in mapped LOS relay
+deployment (RELINK) {[}13{]}, LOS bi-connectivity control {[}14{]},
+expedition relay chains (CARA) {[}15{]}, and simultaneous deployment and
+tracking {[}16{]}, all of which share occupancy maps and assign explicit
+relay roles over wireless links. To remove prior map requirements during
+navigation of an initially connected team, recent visible-region
+frameworks construct egocentric star-convex or polygonal visible regions
+from real-time LiDAR scans, share these polygons across communicating
+neighbors to evaluate conservative LOS distances, and prune redundant
+edges via Kruskal or distributed minimum-spanning-tree (MST) Laplacian
+masking {[}17{]}, {[}18{]}. Although effective for communication-enabled
+holonomic navigation, wireless polygon exchange, multi-hop MST/Fiedler
+consensus, and linear weighting of first-order point velocities cannot
+execute under strict radio silence, nor do they address opportunistic
+recruitment of dormant followers or nonholonomic corner realization.
+Conversely, radio-silent visibility controllers based on bearing or
+distance rigidity {[}19{]}, {[}20{]}, {[}21{]} eliminate wireless
+packets via local URED differentiators {[}22{]}, yet lock agents into
+prescribed geometric formations that cannot compress into single-file
+chains through \(0.52\text{--}0.70\,\mathrm{m}\) doorways. Local
+relative-sensing collision avoidance {[}23{]}, {[}24{]}, {[}25{]},
+{[}26{]}, {[}27{]}, {[}28{]}, {[}29{]}, {[}30{]}, {[}31{]} and
+distributed or learning-augmented control barrier functions (CBFs)
+{[}32{]}, {[}33{]}, {[}34{]}, {[}35{]}, {[}36{]}, {[}37{]}, {[}38{]},
+{[}39{]}, {[}40{]}, {[}41{]} enforce local safety filters without
+preserving a growing leader-rooted multi-hop LOS network across unseen
+floorplans (Table I).
+
+\subsection{B. Cascading Closed-Loop Bottlenecks and Unified
+Contributions}\label{b.-cascading-closed-loop-bottlenecks-and-unified-contributions}
+
+Attempting to discover and retrieve map-free differential-drive
+followers under strict radio silence triggers one sequential chain of
+four coupled control failures along the sensor-to-actuator loop:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{Measurement-to-kinematics gap on intermittent LOS rays:} Radio
+  silence deprives followers of neighbor velocity broadcasts needed for
+  consensus damping and barrier Lie derivatives, whereas unregularized
+  sliding-mode differentiators {[}22{]} amplify discrete-time
+  range-bearing noise into high-frequency chattering whenever
+  innovations sit inside the sensor noise floor.
+\item
+  \emph{Kinematics-to-topology chord lock-in around corners:} As newly
+  activated followers lengthen the relay chain around pillars or
+  \(90^\circ\) partitions, imposing hard range and visibility barriers
+  on every active link {[}1{]}, {[}3{]}, {[}4{]}, {[}5{]}, {[}19{]},
+  {[}21{]} traps diagonal chords across corners, while wireless
+  visible-polygon sharing and discrete MST switching {[}7{]}, {[}8{]},
+  {[}17{]}, {[}18{]} are unavailable without radio communication and
+  inject discontinuous edge-weight jumps.
+\item
+  \emph{Topology-to-guidance trapping at protruding doorways:} Even
+  after an occluded diagonal chord releases onto a two-hop corner relay,
+  pure Euclidean attraction pulls map-free followers straight across
+  \(90^\circ\) doorway tips, pinning them inside wall pockets while the
+  leader advances.
+\item
+  \emph{Guidance-to-actuation singularity on differential-drive axles:}
+  Projecting spatial safety and LOS-clearance barriers onto an axle
+  center \(\dot p_i = v_i[\cos\theta_i,\sin\theta_i]^{\mathsf T}\)
+  collapses instantaneous control authority onto a 1-D ray; whenever a
+  wall or occlusion gradient turns orthogonal to \(\theta_i\),
+  \((\nabla_{p_i} h)^{\mathsf T} t_i \to 0\), inducing artificial QP
+  infeasibility and abrupt braking even though angular steering
+  \(\omega_i\) can immediately rotate the robot clear.
+\end{enumerate}
+
+Rather than assembling disconnected heuristics, this paper resolves that
+causal chain through one sequential, purely analytical local closed loop
+(Fig. 1). Each stage supplies the exact mathematical signal required by
+the next: intermittent noisy LOS rays and local \(C^\infty\) log-sum-exp
+(LSE) clearance scans feed an origin- and noise-regularized URED
+observer to recover relative neighbor motion with a certified
+stress-residual bound \(\bar\sigma_s\) (Section III); those filtered
+states drive a stateless \(C^1\) Smooth LoS-Gabriel (LGG) two-hop
+witness weight \(w_{ij}\in[0,1]\) whose hysteresis exceeds
+\(2\bar\sigma_s\) to release corner-occluded chords smoothly without
+tree memory (Section IV); and both the LSE occlusion normal and the
+un-normalized witness weight \(w_{ij}\) couple directly into
+protrusion-gated doorway pivoting and a full-rank look-ahead
+offset-point 2-D CBF-QP (\(\det M(\theta_i)=\ell>0\)) paired with
+path-locked leader speed pacing (Section V). Within this unified
+retrieval framework, the main contributions are threefold:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{Asymmetric radio-silent discovery and retrieval formulation:} We
+  formulate leader-guided opportunistic activation, deformable multi-hop
+  corner transit, and extraction-zone recovery for differential-drive
+  followers under strict follower-side map and wireless denial over a
+  local-disk \(C^\infty\) LSE segment-clearance field (Section II,
+  Proposition 1).
+\item
+  \emph{Observer-coupled stateless witness chord relaxation:} We couple
+  a noise-regularized semi-implicit edge-local URED observer with a
+  scale-invariant \(C^1\) two-hop witness weighting rule, establishing
+  uniform finite-time velocity and edge-stress error bounds (Section
+  III, Proposition 2), continuous minimum-stress link retention without
+  \texttt{argmin} switching (Section IV, Lemma 1), and exact
+  connected-component equivalence between the physical LOS network and
+  the stateless Smooth LGG subgraph without wireless polygon or MST
+  exchange (Theorem 1).
+\item
+  \emph{Corner-pivoted full-rank 2-D CBF-QP realization and conditional
+  recovery audit:} By coupling LSE corner pivots and un-normalized
+  witness weights into \(\ell\)-buffered barriers at a look-ahead offset
+  point (\(\det M(\theta_i)=\ell>0\), Lemma 2) alongside path-locked
+  leader pacing, we establish conditional LOS/collision invariance on
+  zero-slack feasible intervals (Theorem 2) and common-Lyapunov
+  switching-Laplacian ISS recovery (Theorem 3) under assumptions A1--A8,
+  audited across 50 multi-seed differential-drive runs and
+  sensitivity/ablation suites with explicit conditional feasibility
+  boundaries (Sections V--VI).
+\end{enumerate}
+
+The remainder of this paper follows the signal order of Fig. 1(b).
+Section II introduces the buffered LOS witness geometry, then defines the
+vehicle model, smooth physical clearance field, and assumptions A1--A8.
+Section III develops the edge-local URED observer, whose stress-error
+bound feeds Section IV's stateless Smooth LGG witness construction.
+Section V realizes the same certificate with the corner-pivoted 2-D
+CBF-QP and collects the detailed lemmas into the mission-level Theorem 4.
+Section VI retains the complete multi-seed benchmarks, figures, tables,
+sensitivity sweeps, and feasibility boundaries, and Section VII concludes
+the paper.
+
+\section{II. Buffered LOS Witness Geometry and Problem
+Formulation}\label{ii.-modeling-and-problem-formulation}
+
+
+\subsection{A. Central Buffered LOS Witness Geometry}
+\label{a.-central-buffered-los-witness-geometry}
+
+The entire method is organized around one local geometric object rather
+than a collection of independent edge rules. At time \(t\), define the
+\emph{buffered LOS witness geometry}
+\[
+\mathfrak G_W(t) = \Bigl(\mathcal V_a(t),
+\mathcal E_{\rm LOS}(t),
+\{\mathcal W_{ij}(t)\}_{(i,j)},
+\{\bar w_{ij}(t)\}_{(i,j)}\Bigr),
+\tag{0}
+\]
+where \(\mathcal V_a(t)\) is the active robot set, \(\mathcal E_{\rm LOS}(t)\) is the buffered physical LOS edge set defined in (5), \(\mathcal W_{ij}(t)\) is the set of locally certified two-hop witnesses for candidate edge \(ij\), and \(\bar w_{ij}=(w_{ij}+w_{ji})/2\) is its symmetrized Smooth LoS-Gabriel support. A witness \(m\in\mathcal W_{ij}(t)\) is admitted only when both local segments \(im\) and \(mj\) satisfy the range and clearance buffers and their bridge stress is lower than the direct-edge stress by the certified hysteresis margin. The stress, witness test, and smooth weights are given explicitly in (9)--(10).
+
+This object separates the three statements that are used later. The physical set \(\mathcal E_{\rm LOS}\) records the measured geometric feasibility of a ray. The witness family records when a direct chord can be released without disconnecting its endpoints. The support \(\bar w_{ij}\) is the continuous quantity passed to the transport controller and to the mission-level proof. Section II-C constructs the smooth clearance field, Section III supplies the bounded relative-motion estimates required by the witness test, Section IV proves component equivalence, and Section V realizes the certified geometry with the nonholonomic controller. Thus every controller signal has one corresponding geometric role in \(\mathfrak G_W(t)\).
+
+\subsection{B. Robot Model and Information
+Boundary}\label{a.-nonholonomic-kinematics-and-information-boundary}
+
+Consider a finite robot team \(\mathcal V = \{0,1,\dots,N_f\}\)
+comprising one leader (\(i=0\)) and \(N_f < \infty\) initially
+stationary followers in a planar workspace
+\(\mathcal W\subset\mathbb R^2\) populated by static closed obstacles
+\(\mathcal O\subset\mathcal W\). Each robot \(i\in\mathcal V\) is a
+circular differential-drive vehicle of physical radius
+\(r_{\mathrm{body}}>0\) with axle-center position
+\(p_i=[x_i,y_i]^{\mathsf T}\in\mathbb R^2\), heading
+\(\theta_i\in\mathbb S^1\), forward speed \(v_i\), and angular velocity
+\(\omega_i\): \[
+\begin{aligned}
+\dot p_i &= v_i t_i(\theta_i) + d_{p,i}(t), \qquad \dot\theta_i = \omega_i,\\
+t_i(\theta_i) &= [\cos\theta_i,\sin\theta_i]^{\mathsf T}, \qquad n_i(\theta_i) = [-\sin\theta_i,\cos\theta_i]^{\mathsf T},
+\end{aligned}
+\tag{1}
+\] subject to actuator box limits \(v_i\in[v_{\min},v_{\max}]\)
+(\(v_{\min}<0<v_{\max}\)), \(|\omega_i|\le\omega_{\max}\), and matched
+planar perturbation \(\|d_{p,i}(t)\|_2\le\bar d_p\). Right and left
+wheel angular rates \((\omega_{R,i},\omega_{L,i})\) map bijectively from
+\((v_i,\omega_i)\) through wheel radius \(r_w\) and axle track \(b\): \[
+\omega_{R,i} = \frac{2v_i + b\omega_i}{2r_w}, \qquad \omega_{L,i} = \frac{2v_i - b\omega_i}{2r_w}.
+\tag{2}
+\]
+
+\textbf{Asymmetric Map and Zero-Communication Boundary:} No wireless
+channel exists among robots, and no robot transmits poses, velocities,
+edge weights, or tree pointers. Leader \(0\) accesses a static occupancy
+grid offline prior to mission execution to compute an obstacle-feasible
+patrol polyline \(\Gamma_c\) and return polyline \(\Gamma_r\) ending
+inside a recovery zone
+\(\mathcal R_{\mathrm{rec}}\subset\mathcal W\setminus\mathcal O\).
+Followers \(1,\dots,N_f\) have zero access to the map, \(\Gamma_c\), or
+\(\Gamma_r\), relying solely on onboard odometry, local obstacle range
+scans within radius \(R_s + r_{\mathrm{probe}}\), and noisy relative LOS
+measurements to visible teammates.
+
+\subsection{\texorpdfstring{C. Buffered Physical LOS Geometry and
+Sensing
+Graph}{B. Smooth C\^{}\textbackslash infty LOS Geometry and Sensing Graph}}\label{b.-smooth-cinfty-los-geometry-and-sensing-graph}
+
+Let \(d_{\mathrm{obs}}(x)\) denote the signed Euclidean distance from
+\(x\in\mathbb R^2\) to obstacle boundaries \(\partial\mathcal O\). For
+any endpoint pair \((a,b)\in\mathbb R^2\times\mathbb R^2\), the exact
+ray clearance
+\(c^{\mathrm{phys}}(a,b)=\min_{\tau\in[0,1]} d_{\mathrm{obs}}((1-\tau)a+\tau b)\)
+is nonsmooth whenever multiple obstacle corners compete, while coarse
+ray sampling can tunnel through thin indoor partitions. Robot \(i\)
+therefore evaluates \(K_c = \max(16,\lceil\|b-a\|_2/\Delta s\rceil)\)
+interior quadrature points \(s_k = (1-\tau_k)a + \tau_k b\)
+(\(\tau_k = \frac{k}{K_c+1}\), \(\Delta s = 0.04\,\mathrm{m}\)) within
+its local scan disk \(\mathcal B_{R_s+r_{\mathrm{probe}}}(p_i)\) via the
+log-sum-exp smooth minimum with sharpness \(\beta_c>0\): \[
+\tilde c(a,b) = -\frac{1}{\beta_c}\ln\sum_{k=1}^{K_c}\exp\bigl(-\beta_c\,d_{\mathrm{obs}}(s_k)\bigr).
+\tag{3}
+\] With softmin weights
+\(\sigma_k = \exp(-\beta_c d_{\mathrm{obs}}(s_k))/\sum_{r=1}^{K_c}\exp(-\beta_c d_{\mathrm{obs}}(s_r))\),
+the endpoint Jacobians are same-sign convex combinations of local
+obstacle normals: \[
+\begin{aligned}
+\nabla_a \tilde c(a,b) &= \sum_{k=1}^{K_c}\sigma_k(1-\tau_k)\nabla d_{\mathrm{obs}}(s_k),\\
+\nabla_b \tilde c(a,b) &= \sum_{k=1}^{K_c}\sigma_k\tau_k\nabla d_{\mathrm{obs}}(s_k),
+\end{aligned}
+\tag{4}
+\] yielding the soft obstacle-boundary occlusion point
+\(q^c(a,b)=\sum_{k=1}^{K_c}\sigma_k(s_k - d_{\mathrm{obs}}(s_k)\nabla d_{\mathrm{obs}}(s_k))\),
+soft occlusion coordinate
+\(\tau^*(a,b)=\sum_{k=1}^{K_c}\sigma_k\tau_k\), and outward unit normal
+\(n^c(a,b)=\operatorname{unit}(\sum_{k=1}^{K_c}\sigma_k\nabla d_{\mathrm{obs}}(s_k))\).
+
+\textbf{Proposition 1 (\(C^\infty\) Soft-Min Sandwich Bound).} \emph{For
+any segment \((a,b)\) with \(K_c\) interior quadrature samples \(s_k\),
+\(\tilde c(a,b)\) in (3) is \(C^\infty\) on regularized obstacle
+distance fields, admits exact endpoint Jacobians (4), and satisfies} \[
+\min_{1\le k\le K_c} d_{\mathrm{obs}}(s_k) - \frac{\ln K_c}{\beta_c} \le \tilde c(a,b) \le \min_{1\le k\le K_c} d_{\mathrm{obs}}(s_k).
+\]
+
+\begin{IEEEproof}Factoring
+\(d_{\min}=\min_{1\le k\le K_c} d_{\mathrm{obs}}(s_k)\) out of (3) gives
+\(\tilde c(a,b)=d_{\min}-\beta_c^{-1}\ln\sum_{k=1}^{K_c}\exp(-\beta_c(d_{\mathrm{obs}}(s_k)-d_{\min}))\).
+Because each exponent satisfies
+\(-\beta_c(d_{\mathrm{obs}}(s_k)-d_{\min})\le 0\) and at least one term
+equals \(\exp(0)=1\), the sum lies in \([1,K_c]\). Taking natural
+logarithms yields the stated sandwich inequality, and differentiating
+(3) via the chain rule yields (4) because
+\(\partial s_k/\partial a=(1-\tau_k)I_2\) and
+\(\partial s_k/\partial b=\tau_k I_2\).\end{IEEEproof}
+
+Let \(\mathcal V_a(t)\subseteq\mathcal V\) denote the active vertex set
+at time \(t\) (initially \(\mathcal V_a(0)=\{0\}\)), and let
+\(d_{ij}(t)=\|p_i(t)-p_j(t)\|_2\). With sensing radius \(R_s\), minimum
+ray clearance \(c_{\min}\), and safety margins
+\((\delta_r,\delta_\ell)\), the certified physical LOS graph is
+\(G_{\mathrm{LOS}}(t)=(\mathcal V_a(t),\mathcal E_{\mathrm{LOS}}(t))\),
+where \[
+(i,j)\in\mathcal E_{\mathrm{LOS}}(t) \Longleftrightarrow
+\begin{cases}
+d_{ij}(t) \le R_s - \delta_r,\\
+c_{ij}^{\mathrm{phys}}(t) \ge c_{\min} + \delta_\ell.
+\end{cases}
+\tag{5}
+\] Whenever \((i,j)\) is physically visible (\(d_{ij}\le R_s\),
+\(c_{ij}^{\mathrm{phys}}\ge c_{\min}\)), robot \(i\) measures noisy
+relative position \(\check r_{ij} = (p_j - p_i) + \epsilon_{ij}\) (from
+body-frame range noise \(\sigma_m\) and bearing noise \(\sigma_\beta\))
+and noisy segment clearance
+\(\widehat c_{ij} = \tilde c(p_i,p_j) + e_{c,ij}\). A waiting follower
+\(q\notin\mathcal V_a(t)\) switches irreversibly from \texttt{WAIT} to
+\texttt{ACTIVE} upon observing at least one active teammate
+\(j\in\mathcal V_a(t)\) inside the \(\ell\)-buffered activation region
+(\(d_{qj}\le R_s-\delta_r-\ell\),
+\(c_{qj}^{\mathrm{phys}}\ge c_{\min}+\delta_\ell+\ell\)) over one
+sampling interval \(\Delta t\).
+
+\subsection{D. Control Objectives and Standing
+Assumptions}\label{c.-control-objectives-and-standing-assumptions}
+
+Given \((\Gamma_c,\Gamma_r)\), the control architecture aims to: 1)
+activate every discoverable follower in finite time; 2) preserve global
+leader-rooted connectivity of \(G_{\mathrm{LOS}}(t)\) without prescribed
+formations or parent pointers; 3) maintain physical robot-obstacle
+clearance \(d_{\mathrm{obs}}(p_i)\ge r_{\mathrm{body}}+\delta_o\) and
+inter-robot separation \(\|p_i-p_k\|_2\ge 2r_{\mathrm{body}}+\delta_c\);
+and 4) transport all activated followers around nonconvex obstacles into
+a compact recovery neighborhood of
+\(p_0^\star\in\mathcal R_{\mathrm{rec}}\). Our closed-loop analysis
+invokes eight standing assumptions:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A1 (Reference Regularity \& Speed Headroom):}
+  \((\Gamma_c,\Gamma_r)\) are piecewise \(C^2\) with bounded curvature
+  and nominal leader speed \(\bar v_0 \le \eta_v v_{\max}\)
+  (\(\eta_v\in(0,1)\)), reserving positive follower speed headroom
+  \((1-\eta_v)v_{\max}\).
+\item
+  \textbf{A2 (Asymmetric Map Feasibility):} \((\Gamma_c,\Gamma_r)\)
+  maintain obstacle clearance \(\ge r_{\mathrm{body}}+\delta_o\), while
+  followers receive no map or wireless data.
+\item
+  \textbf{A3 (Bounded Sensing \& Acceleration Perturbations):}
+  Measurement errors satisfy \(\|\epsilon_{ij}\|\le\bar\epsilon\),
+  \(|e_{c,ij}|\le\bar e_c\), and barrier derivative errors
+  \(|e_{\dot h}|\le\bar e_{\dot h}\), while relative accelerations
+  satisfy \(\|a_{ij}(t)\|_\infty\le L\).
+\item
+  \textbf{A4 (Swept Buffered Discovery Set):} Each discoverable follower
+  \(q\) has a nonempty \(\ell\)-buffered LOS discovery region
+  \(\mathcal D_q=\{x:\|x-p_q\|_2\le R_s-\delta_r-\ell,\ c^{\mathrm{phys}}(x,p_q)\ge c_{\min}+\delta_\ell+\ell\}\)
+  occupied by at least one active teammate for duration \(\ge\Delta t\).
+\item
+  \textbf{A5 (Zero-Slack 2-D Offset-Point QP Feasibility):} On every
+  interval for which formal forward invariance is claimed, the 2-D
+  offset-point CBF-QP admits a zero-slack solution (\(\varepsilon_i=0\))
+  within the actuator rectangle, and threat obstacles enter the local
+  scan horizon prior to the braking boundary.
+\item
+  \textbf{A6 (Non-Zeno Switching \& Uniform Pinned Spectrum):} Gains
+  satisfy \(k_p>0,k_v\ge 0,\beta_0\ge 1\). Activation and support
+  changes are non-Zeno with positive dwell time, and every symmetrized
+  follower-pinned Laplacian \(H(t)=(L_f(t)+\beta_0 D_0(t))\otimes I_2\)
+  obeys \(0<\underline\lambda I\preceq H(t)\preceq\overline\lambda I\).
+\item
+  \textbf{A7 (Certified Local Two-Hop Witness Margin):} Candidate
+  witness bridges \((m,j)\) evaluated locally by robot \(i\) over active
+  visible neighbors \(\mathcal N_i^a(t)\) enforce conservative range and
+  clearance margins
+  \((\delta_r^{\mathrm{wit}}\ge 2\bar e_r,\ \delta_\ell^{\mathrm{wit}}\ge 2\bar e_c)\)
+  and stress hysteresis \(\delta_s > 2\bar\sigma_s + \kappa^{-1}\ln 2\).
+\item
+  \textbf{A8 (Small-Gain Directed-Weight Asymmetry):} Directed Laplacian
+  perturbation \(\Delta H(t)=\widehat H(t)-H(t)\) satisfies
+  \(\|\Delta H(t)\|_2\le\bar\ell\) with
+  \(r=k_v\|M^{-1}\|_2\bar\ell < 1\) and
+  \(k_p\chi_{\bar\ell}\bar\ell < k_p\underline\lambda/(1+k_v\overline\lambda)\),
+  where \(M=I+k_v H\) and
+  \(\chi_{\bar\ell}=\frac{\|M^{-1}\|_2}{1-r}(1+k_v\|M^{-1}H\|_2)\).
+\end{itemize}
+
+\section{III. Edge-Local Relative-Motion Estimation
+Observer}\label{iii.-edge-local-relative-motion-observer}
+
+\subsection{A. Origin- and Noise-Regularized URED
+Design}\label{a.-origin--and-noise-regularized-ured-design}
+
+The sequential retrieval loop in Fig. 1(b) begins with relative motion
+recovery: under strict radio silence, neither two-hop bridge stress
+evaluation nor time-derivative safety barriers can be computed until
+each active robot \(i\) reconstructs neighbor velocities locally from
+intermittent, noisy relative-position rays \(\check r_{ij}\). For each
+visible neighbor \(j\in\mathcal N_i(t)\), robot \(i\) maintains an
+edge-local state
+\((\widehat r_{ij},\widehat s_{ij})\in\mathbb R^2\times\mathbb R^2\)
+estimating relative position \(r_{ij}=p_j-p_i\) and relative velocity
+\(s_{ij}^{\mathrm{vel}}=\dot p_j-\dot p_i\). Let
+\(\tilde e_{ij} = \widehat r_{ij}-\check r_{ij}\) denote the innovation
+and
+\(\operatorname{sat}_\epsilon(z_\alpha)=z_\alpha/\sqrt{z_\alpha^2+\epsilon_{\mathrm{reg}}^2}\).
+Adapting the homogeneous plus super-linear URED structure {[}22{]} to
+discrete sampling \(\Delta t\) with smooth origin and noise-matched
+regularization \(\epsilon_{\mathrm{reg}} > 3\sigma_m\), define
+componentwise (\(\alpha\in\{x,y\}\)): \[
+\begin{aligned}
+\Phi_1(z_\alpha) &= \Bigl(\sqrt{|z_\alpha|+\epsilon_{\mathrm{reg}}}-\sqrt{\epsilon_{\mathrm{reg}}}+\mu|z_\alpha|^{3/2}\Bigr)\operatorname{sat}_\epsilon(z_\alpha)\\
+&\quad + \frac{\sqrt{\epsilon_{\mathrm{reg}}}\,z_\alpha}{|z_\alpha|+\epsilon_{\mathrm{reg}}},\\
+\Phi_2(z_\alpha) &= \frac12\operatorname{sat}_\epsilon(z_\alpha) + 2\mu z_\alpha + \frac32\mu^2|z_\alpha|^2\operatorname{sat}_\epsilon(z_\alpha),
+\end{aligned}
+\tag{6}
+\] updated via semi-implicit symplectic integration with physical speed
+saturation \(\bar s_{\max}=2v_{\max}+0.25\): \[
+\begin{aligned}
+\widehat s_{ij}^{\,-} &= \operatorname{sat}_{\bar s_{\max}}\!\bigl(\widehat s_{ij}(t_k) - \Delta t\,k_{d2}\Phi_2(\tilde e_{ij}(t_k))\bigr),\\
+\widehat r_{ij}(t_{k+1}) &= \widehat r_{ij}(t_k) + \Delta t\bigl(-k_{d1}\Phi_1(\tilde e_{ij}(t_k)) + \widehat s_{ij}^{\,-}\bigr).
+\end{aligned}
+\tag{7}
+\]
+
+\subsection{B. Intermittent Initialization and Ultimate Error
+Bound}\label{b.-intermittent-initialization-and-ultimate-error-bound}
+
+Setting \(\epsilon_{\mathrm{reg}}\) above the \(3\sigma_m\) sensor floor
+keeps steady-state innovations inside a smooth linear boundary layer
+rather than chattering across \(\operatorname{sign}(\tilde e_{ij})\),
+while the
+\(\sqrt{|z_\alpha|+\epsilon_{\mathrm{reg}}}-\sqrt{\epsilon_{\mathrm{reg}}}\)
+shaping removes the unbounded Jacobian slope of \(|z_\alpha|^{1/2}\) at
+the origin. Whenever an edge \((i,j)\) newly enters \(\mathcal N_i(t)\),
+robot \(i\) initializes \(\widehat r_{ij}=\check r_{ij}\), setting
+\(\widehat s_{ij}=-\nu_i\) for stationary waiting targets and
+\(\widehat s_{ij}=0\) for active teammates. Writing the true estimation
+errors \(\tilde r_{ij}=\widehat r_{ij}-r_{ij}\) and
+\(\tilde s_{ij}=\widehat s_{ij}-s_{ij}^{\mathrm{vel}}\), each scalar
+coordinate obeys the perturbed URED dynamics \[
+\begin{aligned}
+\dot{\tilde r}_\alpha &= -k_{d1}\Phi_1(\tilde r_\alpha - \epsilon_\alpha) + \tilde s_\alpha,\\
+\dot{\tilde s}_\alpha &= -k_{d2}\Phi_2(\tilde r_\alpha - \epsilon_\alpha) - a_\alpha + \delta_{\Delta t,\alpha},
+\end{aligned}
+\tag{8}
+\] where \(|\epsilon_\alpha|\le\bar\epsilon\), \(|a_\alpha|\le L\), and
+\(|\delta_{\Delta t,\alpha}|=O(\Delta t)\) denotes the symplectic
+discretization residual on the invariant speed box.
+
+\textbf{Proposition 2 (Ultimate URED Error and Bounded Edge-Stress
+Residual).} \emph{Suppose A3 holds and differentiator gains
+\((k_{d1},k_{d2},\mu)\) satisfy the Hurwitz-homogeneous URED conditions
+{[}22{]} for acceleration bound \(L\). Then for every persistently
+visible active edge \((i,j)\), the estimation error
+\((\tilde r_{ij},\tilde s_{ij})\) enters a compact ultimate ball
+\(\|\tilde r_{ij}\|_2\le\bar e_r\), \(\|\tilde s_{ij}\|_2\le\bar e_s\)
+within a uniform finite time \(T_{\mathrm{obs}}>0\) independent of
+initial error, where \((\bar e_r,\bar e_s)\) scale monotonically with
+\((\bar\epsilon,\epsilon_{\mathrm{reg}},\Delta t,L)\). Consequently, any
+globally Lipschitz edge-stress map \(s(d,c)\) with Lipschitz constants
+\((L_d,L_c)\) satisfies
+\(|\widehat s_{ij}^{(i)}-s_{ij}^{\mathrm{true}}|\le\bar\sigma_s := L_d\bar e_r + L_c(\bar e_c+\beta_c^{-1}\ln K_c)\).}
+
+\begin{IEEEproof}Outside the compact boundary layer
+\(\{|\tilde r_\alpha|\le\bar\epsilon+\epsilon_{\mathrm{reg}}\}\),
+\(\Phi_1\) and \(\Phi_2\) in (6) differ from the exact super-linear
+homogeneous URED injections
+\(\Phi_1^0(z)=|z|^{1/2}\operatorname{sign}(z)+\mu|z|^{3/2}\operatorname{sign}(z)\)
+and
+\(\Phi_2^0(z)=\frac12\operatorname{sign}(z)+2\mu z+\frac32\mu^2|z|^2\operatorname{sign}(z)\)
+by uniformly bounded smoothing perturbations. Evaluating the strict
+homogeneous-quadratic URED Lyapunov function
+\(V_{\mathrm{obs}}(\tilde r_\alpha,\tilde s_\alpha)\) of {[}22{]} along
+(8), the super-linear degree-\(3/2\) terms dominate initial errors
+uniformly to enforce finite-time entry into a bounded set in time
+\(T_{\mathrm{obs}}\) independent of initial conditions, while
+boundedness of
+\((\epsilon_\alpha,\epsilon_{\mathrm{reg}},a_\alpha,\delta_{\Delta t,\alpha})\)
+renders a compact level set of \(V_{\mathrm{obs}}\) positively
+invariant, yielding \((\bar e_r,\bar e_s)\). Combining
+\(|\widehat d_{ij}-d_{ij}|\le\|\tilde r_{ij}\|_2\le\bar e_r\) with
+\(|\widehat c_{ij}-c_{ij}^{\mathrm{phys}}|\le\bar e_c+\beta_c^{-1}\ln K_c\)
+(from Proposition 1 and quadrature bound) and Lipschitz constants
+\((L_d,L_c)\) yields \(\bar\sigma_s\).\end{IEEEproof}
+
+This certified stress-residual bound \(\bar\sigma_s\) directly sets the
+witness hysteresis margin
+(\(\delta_s > 2\bar\sigma_s + \kappa^{-1}\ln 2\) in A7) required to
+release corner-occluded chords safely without wireless coordination in
+Section IV.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figure/connectivity_topology_snapshots.pdf}
+\caption{Four-stage evolution of physical LOS chords (gray dotted)
+versus retained Smooth LoS-Gabriel relay edges (emerald solid) in the
+nonconvex obstacle scene (Seed 0). High-stress diagonal chords across
+obstacle corners are smoothly relaxed once two-hop corner relays
+establish lower-stress bridges.}
+\end{figure*}
+
+\section{IV. Certified Smooth LoS-Gabriel Witness Graph
+Reconstruction}\label{iv.-stateless-smooth-los-gabriel-reconstruction}
+
+\subsection{A. Scale-Invariant Distance-Occlusion Edge
+Stress}\label{a.-scale-invariant-distance-occlusion-edge-stress}
+
+Fed by the filtered relative positions \(\widehat r_{ij}\) from Section
+III and local \(C^\infty\) LSE clearance measurements
+\(\widehat c_{ij}\) from (3), each active follower must next separate
+indispensable relay bridges from redundant diagonal chords that would
+otherwise lock the chain around nonconvex corners. To keep two-hop
+witness relaxation scale-invariant across compact workspaces
+(\(R_s=1.55\,\mathrm{m}\)) and large indoor buildings
+(\(R_s=2.80\,\mathrm{m}\)), we normalize range by the effective
+certified radius \(R_{\mathrm{ref}}=R_s-\delta_r\) and define the
+dimensionless distance-occlusion stress over active visible neighbors
+\(\mathcal N_i^a(t)=\{j\in\mathcal V_a(t)\setminus\{i\}:(i,j)\in\mathcal E_{\mathrm{LOS}}^{\mathrm{meas}}(t)\}\):
+\[
+\begin{aligned}
+s_{ij} &= \operatorname{smax}_\kappa\!\left(
+\frac{\widehat d_{ij}}{R_{\mathrm{ref}}},
+\frac{[c_{\mathrm{ref}}-\widehat c_{ij}]_+}{c_{\mathrm{ref}}-c_{\min}}
+\right) + \eta_s\frac{\widehat d_{ij}}{R_{\mathrm{ref}}},\\
+\operatorname{smax}_\kappa(a,b) &= \kappa^{-1}\ln\bigl(e^{\kappa a}+e^{\kappa b}\bigr),
+\end{aligned}
+\tag{9}
+\] where \(\widehat d_{ij}=\|\widehat r_{ij}\|_2\),
+\(c_{\mathrm{ref}}>c_{\min}\) is the soft occlusion reference clearance,
+and \(\eta_s>0\) breaks open-space ties by Euclidean distance. Taking
+the smooth maximum rather than an average ensures that either near-limit
+range or imminent corner occlusion immediately elevates \(s_{ij}\).
+
+\subsection{B. Certified Two-Hop Witness
+Relaxation}\label{b.-certified-two-hop-witness-relaxation}
+
+For each candidate active witness
+\(m\in\mathcal N_i^a(t)\setminus\{j\}\), robot \(i\) reconstructs the
+two-hop bridge segment
+\((\widehat p_m^{(i)},\widehat p_j^{(i)})=(p_i+\widehat r_{im},p_i+\widehat r_{ij})\)
+strictly within its own local scan disk
+\(\mathcal B_{R_s+r_{\mathrm{probe}}}(p_i)\). Whenever
+\(\|\widehat r_{im}-\widehat r_{ij}\|_2 \le R_s-\delta_r^{\mathrm{wit}}\)
+and local smooth bridge clearance satisfies
+\(\tilde c_i(\widehat p_m^{(i)},\widehat p_j^{(i)})\ge c_{\min}+\delta_\ell^{\mathrm{wit}}\),
+robot \(i\) evaluates bridge stress
+\(s_{imj}^{\mathrm{br}}=\operatorname{smax}_\kappa(s_{im},s_{mj}^{(i)})\).
+Using the \(C^1\) cubic Hermite smoothstep \(S(z)=z_c^2(3-2z_c)\) with
+\(z_c=\operatorname{clip}_{[0,1]}(z)\), the stateless directed Smooth
+LoS-Gabriel (LGG) weight \(w_{ij}\in[0,1]\) is \[
+\begin{aligned}
+\phi_{ijm} &= S\!\left(\frac{s_{ij}-s_{imj}^{\mathrm{br}}-\delta_s}{\tau_s}\right)
+S\!\left(\frac{s_{\mathrm{safe}}-s_{imj}^{\mathrm{br}}}{\tau_s}\right),\\
+w_{ij} &= \chi_{ij}\prod_{m\in\mathcal N_i^a(t)\setminus\{j\}}\bigl(1-\phi_{ijm}\bigr),
+\end{aligned}
+\tag{10}
+\] where
+\(\chi_{ij}=\max(10^{-3},S((R_s-\widehat d_{ij})/\delta_r)S((\widehat c_{ij}-c_{\min})/\delta_\ell))\)
+equals \(1\) on the certified LOS interior. The symmetrized analysis
+subgraph is
+\(G_{\mathrm{LGG}}(t)=(\mathcal V_a(t),\mathcal E_{\mathrm{LGG}}(t))\)
+with active support threshold
+\(\bar w_{ij}=\frac12(w_{ij}+w_{ji})>\varepsilon_w\)
+(\(\varepsilon_w=10^{-4}\); Fig. 2).
+
+\textbf{Remark 1 (Local Scan Convexity and Viewpoint-Shadow
+Conservatism).} \emph{Because the disk \(\mathcal B_{R_s}(p_i)\) is
+convex, every point on a candidate bridge
+\((\widehat p_m^{(i)},\widehat p_j^{(i)})\) between two visible
+teammates lies within distance \(R_s\) of \(p_i\). Selecting scan margin
+\(r_{\mathrm{probe}} > c_{\mathrm{ref}}\)
+(\(0.42\,\mathrm{m} > 0.36\,\mathrm{m}\)) ensures that every obstacle
+surface capable of contributing nonzero occlusion stress in (9) lies
+inside \(\mathcal B_{R_s+r_{\mathrm{probe}}}(p_i)\) under radial range
+sensing, while hysteresis \(\delta_s > 2\bar\sigma_s\) prevents two
+symmetric trailing teammates from mutually releasing a shared leader
+under bounded noise. On physical ray-cast LiDARs where teammate bodies
+cast occlusion shadows, treating unconfirmed shadow boundaries
+conservatively as obstacle surfaces yields one-sided clearance
+underestimation (\(\widehat c_{mj}^{(i)}\le c_{mj}^{\mathrm{true}}\)),
+which only increases estimated bridge stress \(s_{imj}^{\mathrm{br}}\)
+and structurally prevents mutual witness disconnection.}
+
+\subsection{C. Minimum-Stress Retention and Component
+Equivalence}\label{c.-minimum-stress-retention-and-component-equivalence}
+
+We now show that the stateless rule (10) never isolates an active robot
+and preserves the exact connected components of the physical LOS network
+without wireless coordination.
+
+\textbf{Lemma 1 (Stateless Minimum-Stress Active-Edge Retention).}
+\emph{For any active robot \(i\in\mathcal V_a(t)\) with
+\(\mathcal N_i^a(t)\neq\emptyset\), let
+\(j^\star\in\arg\min_{j\in\mathcal N_i^a(t)} s_{ij}\) in (9). Then
+\(\phi_{ij^\star m}=0\) for every
+\(m\in\mathcal N_i^a(t)\setminus\{j^\star\}\), yielding
+\(w_{ij^\star}=\chi_{ij^\star}\) (\(=1\) on the certified LOS interior)
+continuously without any discontinuous \texttt{argmin} branch.}
+
+\begin{IEEEproof}For any \(\kappa>0\) and real scalars \((a,b)\),
+\(\operatorname{smax}_\kappa(a,b)=\kappa^{-1}\ln(e^{\kappa a}+e^{\kappa b}) > \max(a,b)\).
+Consequently, for every candidate witness
+\(m\in\mathcal N_i^a(t)\setminus\{j^\star\}\),
+\(s_{imj^\star}^{\mathrm{br}}=\operatorname{smax}_\kappa(s_{im},s_{mj^\star}^{(i)})\ge s_{im}\ge s_{ij^\star}\),
+which implies
+\((s_{ij^\star}-s_{imj^\star}^{\mathrm{br}}-\delta_s)/\tau_s \le -\delta_s/\tau_s < 0\)
+because \(\delta_s,\tau_s>0\). Since \(S(z)=0\) for all \(z\le 0\),
+\(\phi_{ij^\star m}=0\) holds identically for all \(m\), leaving
+\(w_{ij^\star}=\chi_{ij^\star}\prod_{m\neq j^\star}(1-0)=\chi_{ij^\star}\).\end{IEEEproof}
+
+\textbf{Theorem 1 (Connected-Component Equivalence Under Certified Stateless Chord
+Relaxation).} \emph{Under A3, A7, Proposition 2, and the reciprocal conservative-support
+condition that every edge removed at the active support threshold \(\varepsilon_w\)
+has a reciprocal two-hop certificate, define the certified core
+\(\mathcal E_{\mathrm{core}}(t)=\{(i,j)\in\mathcal E_{\mathrm{LOS}}(t):\min(w_{ij}(t),w_{ji}(t))>\varepsilon_w\}\)
+and the implemented reconstructed graph
+\(\mathcal E_{\mathrm{LGG}}(t)=\{(i,j)\in\mathcal E_{\mathrm{LOS}}(t):\bar w_{ij}(t)>\varepsilon_w\}\).
+Then, on this certified-release regime,} \[
+\operatorname{Comp}\bigl(G_{\mathrm{core}}(t)\bigr)
+= \operatorname{Comp}\bigl(G_{\mathrm{LGG}}(t)\bigr)
+= \operatorname{Comp}\bigl(G_{\mathrm{LOS}}(t)\bigr).
+\tag{11}
+\]
+
+\begin{IEEEproof}Because
+\(\mathcal E_{\mathrm{core}}(t)\subseteq\mathcal E_{\mathrm{LGG}}(t)\subseteq\mathcal E_{\mathrm{LOS}}(t)\)
+on the common vertex set \(\mathcal V_a(t)\), every walk in
+\(G_{\mathrm{core}}\) is a walk in \(G_{\mathrm{LGG}}\) and every walk
+in \(G_{\mathrm{LGG}}\) is a walk in \(G_{\mathrm{LOS}}\). Conversely,
+sort the finite set of removed edges
+\(\mathcal E_{\mathrm{rem}}=\mathcal E_{\mathrm{LOS}}(t)\setminus\mathcal E_{\mathrm{core}}(t)\)
+in non-increasing order of their true geometric stress
+\(s_{e_1}^{\mathrm{true}}\ge\dots\ge s_{e_M}^{\mathrm{true}}\). Any edge \(e=(i,j)\in\mathcal E_{\mathrm{rem}}\) is, by the reciprocal
+conservative-support condition, a saturated release with \(\chi_{ij}=\chi_{ji}=1\). Without loss of generality let
+\(w_{ij}=0\), so at least one active witness
+\(m\in\mathcal N_i^a\setminus\{j\}\) saturates \(\phi_{ijm}=1\),
+requiring
+\(\widehat s_{ij}^{(i)}-\widehat s_{imj}^{\mathrm{br},(i)}\ge\delta_s+\tau_s\).
+By A7 (\(\delta_r^{\mathrm{wit}}\ge 2\bar e_r\),
+\(\delta_\ell^{\mathrm{wit}}\ge 2\bar e_c\)), both \((i,m)\) and
+\((m,j)\) belong to \(\mathcal E_{\mathrm{LOS}}(t)\), and by Proposition
+2 (\(|\widehat s-s^{\mathrm{true}}|\le\bar\sigma_s\)), \[
+\begin{aligned}
+\max\bigl(s_{im}^{\mathrm{true}},s_{mj}^{\mathrm{true}}\bigr)
+&\le \widehat s_{imj}^{\mathrm{br},(i)} + \bar\sigma_s
+\le \widehat s_{ij}^{(i)} - \delta_s - \tau_s + \bar\sigma_s\\
+&\le s_{ij}^{\mathrm{true}} - (\delta_s - 2\bar\sigma_s) - \tau_s < s_{ij}^{\mathrm{true}},
+\end{aligned}
+\tag{12}
+\] since \(\delta_s > 2\bar\sigma_s\) under A7 and \(\tau_s>0\).
+Replacing each removed edge down the finite stress-sorted list by its
+two strictly lower-true-stress physical bridge edges cannot cycle and
+terminates in at most \(M\) steps on a path contained entirely inside
+\(\mathcal E_{\mathrm{core}}(t)\), establishing (11).\end{IEEEproof}
+
+With \(w_{ij}\in[0,1]\) continuously distinguishing indispensable
+bridges (\(w_{ij}=1\)) from witness-certified chords (\(w_{ij}\to 0\))
+and \((q_{ij}^c,n_{ij}^c)\) localizing protruding wall tips in (4),
+Section V couples both upstream signals directly into map-free doorway
+guidance and full-rank differential-drive safety realization.
+
+\section{V. Witness-Relaxed Transport and Mission-Level
+Control}\label{v.-witness-relaxed-los-connectivity-control}
+
+\subsection{A. Protrusion-Gated Visibility-Pivot
+Transport}\label{a.-protrusion-gated-visibility-pivot-transport}
+
+Even after Theorem 1 relaxes occluded diagonal chords onto a corner
+relay \(j\), standard Laplacian consensus pulls map-free follower \(i\)
+straight toward \(j\), colliding with protruding doorway jambs whenever
+\((p_i,p_j)\) grazes an obstacle corner. Consuming the soft LSE
+occlusion point \(q_{ij}^c\) and outward normal \(n_{ij}^c\) from
+Section II-C alongside the Smooth LGG weights \(w_{ij}\) from Section
+IV, we distinguish a genuine \emph{intervening nonconvex corner} from
+two robots traveling parallel to a flat corridor wall via the nonconvex
+protrusion depth
+\(\Delta c_{ij}^{\mathrm{ncvx}} = \min(d_{\mathrm{obs}}(p_i),d_{\mathrm{obs}}(\widehat p_j^{(i)})) - c_{ij}^{\min}\).
+Only when \(\tilde c_{ij} < c_{\mathrm{piv}}\),
+\(\Delta c_{ij}^{\mathrm{ncvx}} > \delta_{\mathrm{ncvx}}\), and
+\(\tau_{ij}^*\in(0.08,0.92)\) does a corner protrude into the interior
+of \((p_i,\widehat p_j^{(i)})\). With interior gate
+\(g_\tau(\tau_{ij}^*)=S((\tau_{ij}^*-0.08)/0.10)\,S((0.92-\tau_{ij}^*)/0.10)\)
+and smooth blend
+\(\alpha_{ij}^{\mathrm{piv}} = S((c_{\mathrm{piv}}-\tilde c_{ij})/\Delta c_{\mathrm{piv}})\,S((\Delta c_{ij}^{\mathrm{ncvx}}-\delta_{\mathrm{ncvx}})/0.12)\,g_\tau(\tau_{ij}^*)\),
+define the doorway visibility pivot and blended attraction vector: \[
+\begin{aligned}
+p_{ij}^{\mathrm{vis}} &= q_{ij}^c + r_{\mathrm{piv}} n_{ij}^c + r_{\mathrm{tan}} t_{ij}^c,\\
+e_{ij}^{\mathrm{pos}} &= (1-\alpha_{ij}^{\mathrm{piv}})\psi_{\mathrm{free}}\bigl(\widehat p_j^{(i)}-p_i\bigr) + \alpha_{ij}^{\mathrm{piv}}\bigl(p_{ij}^{\mathrm{vis}}-p_i\bigr),
+\end{aligned}
+\tag{13}
+\] where \(t_{ij}^c\) is the unit wall tangent at \(q_{ij}^c\) oriented
+toward \(\widehat p_j^{(i)}\), steering follower \(i\) out and around
+the doorway tip before closing range to \(j\), and
+\(\psi_{\mathrm{free}}(r)=\max(0,\|r\|_2-d_{\mathrm{free}})\frac{r}{\|r\|_2}\)
+is the free-cohesion deadband. With leader pinning multiplier
+\(\beta_{ij}=\beta_0\ge 1\) for \(j=0\) (\(\beta_{ij}=1\) otherwise),
+effective weight \(\tilde w_{ij}=\beta_{ij}w_{ij}\), degree
+normalization
+\(\bar d_i = \max(1,\sum_{j\in\mathcal N_i^a}\tilde w_{ij})\), and
+short-range obstacle/teammate repulsion \(u_i^{\mathrm{sep}}\), the
+map-free nominal planar velocity for follower \(i\) is \[
+u_i^{\mathrm{nom}} = \frac{1}{\bar d_i}\sum_{j\in\mathcal N_i^a}\tilde w_{ij}\Bigl(
+k_p e_{ij}^{\mathrm{pos}}
++ k_v\bigl(\widehat v_j^{(i)}-\nu_i\bigr)
+\Bigr) + u_i^{\mathrm{sep}},
+\tag{14}
+\] where \(\nu_i=v_i t_i(\theta_i)\) and
+\(\widehat v_j^{(i)}=\nu_i+\widehat s_{ij}\).
+
+\subsection{B. Diffeomorphic Offset-Point Witness-Relaxed
+CBF-QP}\label{b.-diffeomorphic-offset-point-witness-relaxed-cbf-qp}
+
+Imposing hard range and LOS-clearance CBFs on all visible neighbors
+\(\mathcal N_i^a(t)\) re-introduces corner chord lock-in, whereas
+dropping barriers abruptly at a binary threshold injects control jumps.
+We therefore couple Smooth LGG weights into \emph{witness-relaxed CBF
+inequalities} for \(a\in\{r,\ell\}\): \[
+\dot{\widehat h}_{ij}^a + \gamma_a \widehat h_{ij}^a \ge \delta_{\mathrm{rob}}^a - M_a(1 - w_{ij}),
+\tag{15}
+\] where
+\(\delta_{\mathrm{rob}}^a = \gamma_a\bar e_h^a + \bar e_{\dot h}^a \ge 0\)
+compensates bounded estimation residuals and \(M_a>0\) is the relaxation
+slope. Unlike the degree-normalized transport weights
+\(\tilde w_{ij}/\bar d_i\) in (14) (which sum to at most unity to
+prevent multi-neighbor speed saturation), (15) uses the
+\emph{un-normalized} weight \(w_{ij}\in[0,1]\) directly. Every
+un-relaxed critical bridge (\(w_{ij}=1\), including the minimum-stress
+edge retained by Lemma 1) thus satisfies \(M_a(1-w_{ij})=0\)
+identically, locking the bridge inside its certified LOS set while
+smoothly relaxing redundant chords (\(w_{ij}\to 0\)) to \(-M_a\) once a
+lower-stress two-hop witness certifies a bypass.
+
+To eliminate the 1-D axle-center heading singularity, define a
+look-ahead control point at offset \(\ell>0\)
+(\(\ell = 0.07\,\mathrm{m} < r_{\mathrm{body}}\)) along the forward body
+axis: \[
+\begin{aligned}
+q_i &= p_i + \ell t_i(\theta_i),\\
+\dot q_i &= v_i t_i(\theta_i) + \ell\omega_i n_i(\theta_i) = M(\theta_i)\begin{bmatrix}v_i\\\omega_i\end{bmatrix} =: \mu_i,
+\end{aligned}
+\tag{16}
+\] with
+\(M(\theta_i)=[t_i(\theta_i),\ \ell n_i(\theta_i)]\in\mathbb R^{2\times 2}\)
+and exact inverse
+\([v_i,\omega_i]^{\mathsf T}=M(\theta_i)^{-1}\mu_i=[t_i^{\mathsf T}\mu_i,\ \ell^{-1}n_i^{\mathsf T}\mu_i]^{\mathsf T}\).
+All four barrier families at \(q_i\) incorporate an explicit
+\(\ell\)-Lipschitz buffer: \[
+\begin{aligned}
+h_i^{\mathrm{obs}}(q_i) &= d_{\mathrm{obs}}(q_i) - (r_{\mathrm{body}}+\delta_o+\ell),\\
+h_{ik}^{\mathrm{col}}(q_i,p_k) &= \|q_i-p_k\|_2 - (2r_{\mathrm{body}}+\delta_c+\ell),\\
+h_{ij}^r(q_i,p_j) &= (R_s-\delta_r-\ell) - \|q_i-p_j\|_2,\\
+h_{ij}^\ell(q_i,p_j) &= \tilde c(q_i,p_j) - (c_{\min}+\delta_\ell+\ell+\Delta_{\mathrm{quad}}).
+\end{aligned}
+\tag{17}
+\]
+
+\textbf{Lemma 2 (Diffeomorphic Offset-Point Full-Rank Control and
+1-Lipschitz Margin Transfer).} \emph{For any \(\ell>0\) and
+\(\theta_i\in\mathbb S^1\), \(M(\theta_i)\) in (16) satisfies
+\(\det M(\theta_i)=\ell>0\). Moreover, nonnegativity of the
+\(\ell\)-buffered barriers (17) at \(q_i=p_i+\ell t_i\) implies true
+axle-center safety margins
+\(d_{\mathrm{obs}}(p_i)\ge r_{\mathrm{body}}+\delta_o\),
+\(\|p_i-p_k\|_2\ge 2r_{\mathrm{body}}+\delta_c\),
+\(\|p_i-p_j\|_2\le R_s-\delta_r\), and physical segment clearance
+\(c_{ij}^{\mathrm{phys}}(p_i,p_j)\ge c_{\min}+\delta_\ell\)
+(\(\Delta_{\mathrm{quad}}\le \Delta s/2 \le 0.02\,\mathrm{m}\le\delta_\ell\)).}
+
+\begin{IEEEproof}Differentiating \(q_i=p_i+\ell t_i(\theta_i)\) yields
+(16), and orthonormality of \(\{t_i,n_i\}\) gives
+\(\det M(\theta_i)=\ell(\cos^2\theta_i+\sin^2\theta_i)=\ell>0\) for all
+\(\theta_i\in\mathbb S^1\). Since \(\|q_i-p_i\|_2=\ell\) and both
+\(d_{\mathrm{obs}}(\cdot)\) and \(\|\cdot\|_2\) are \(1\)-Lipschitz,
+\(h_i^{\mathrm{obs}}(q_i)\ge 0\) implies
+\(d_{\mathrm{obs}}(p_i)\ge d_{\mathrm{obs}}(q_i)-\ell\ge r_{\mathrm{body}}+\delta_o\),
+\(h_{ik}^{\mathrm{col}}\ge 0\) implies
+\(\|p_i-p_k\|_2\ge 2r_{\mathrm{body}}+\delta_c\), and \(h_{ij}^r\ge 0\)
+implies \(\|p_i-p_j\|_2\le R_s-\delta_r\). At each interior quadrature
+fraction \(\tau_k\in(0,1)\),
+\(\|(1-\tau_k)p_i+\tau_k p_j - ((1-\tau_k)q_i+\tau_k p_j)\|_2=(1-\tau_k)\ell\le\ell\);
+combining \(1\)-Lipschitzness of \(d_{\mathrm{obs}}\) with Proposition 1
+yields
+\(\min_k d_{\mathrm{obs}}(s_k^p)\ge\tilde c(q_i,p_j)-\ell\ge c_{\min}+\delta_\ell\),
+and quadrature spacing \(\Delta s\) bounds inter-sample deviation by
+\(\Delta_{\mathrm{quad}}\le\Delta s/2\).\end{IEEEproof}
+
+Let
+\(\mu_i^{\mathrm{nom}} = M(\theta_i)[v_i^{\mathrm{nom}},\omega_i^{\mathrm{nom}}]^{\mathsf T}\)
+denote the actuator-consistent nominal offset velocity mapped from
+\(u_i^{\mathrm{nom}}\), and separate physical safety slacks
+\(\varepsilon_i^{\mathrm{safe}}=[\varepsilon_i^{\mathrm{obs}},\{\varepsilon_{ik}^{\mathrm{col}}\}]^{\mathsf T}\)
+from connectivity slacks
+\(\varepsilon_i^{\mathrm{conn}}=[\{\varepsilon_{ij}^r,\varepsilon_{ij}^\ell\}]^{\mathsf T}\)
+with prioritized weights
+\(\rho_{\mathrm{safe}}\gg\rho_{\mathrm{conn}}\). Writing
+\(\mu_i = M(\theta_i)[v_i,\omega_i]^{\mathsf T}\), each active follower
+solves the 2-D strictly convex box-constrained CBF-QP in
+\((v_i,\omega_i)\): \[
+\begin{aligned}
+\min_{v_i,\omega_i,\varepsilon_i}\quad & \frac12\bigl\|\mu_i - \mu_i^{\mathrm{nom}}\bigr\|_2^2 + \frac12\rho_{\mathrm{safe}}\|\varepsilon_i^{\mathrm{safe}}\|_2^2 + \frac12\rho_{\mathrm{conn}}\|\varepsilon_i^{\mathrm{conn}}\|_2^2\\
+\text{s.t.}\quad
+& (\nabla_{q_i} h_i^{\mathrm{obs}})^{\mathsf T}\mu_i \ge -\gamma_o h_i^{\mathrm{obs}} + \delta_{\mathrm{rob}}^{\mathrm{obs}} - \varepsilon_i^{\mathrm{obs}},\\
+& (\nabla_{q_i} h_{ik}^{\mathrm{col}})^{\mathsf T}\mu_i + (\nabla_{p_k} h_{ik}^{\mathrm{col}})^{\mathsf T}\widehat v_k^{(i)} \ge -\gamma_c h_{ik}^{\mathrm{col}} + \delta_{\mathrm{rob}}^{\mathrm{col}} - \varepsilon_{ik}^{\mathrm{col}},\\
+& (\nabla_{q_i} h_{ij}^a)^{\mathsf T}\mu_i + (\nabla_{p_j} h_{ij}^a)^{\mathsf T}\widehat v_j^{(i)} \ge -\gamma_a h_{ij}^a\\
+&\qquad\qquad\qquad + \delta_{\mathrm{rob}}^a - M_a(1-w_{ij}) - \varepsilon_{ij}^a,\quad a\in\{r,\ell\},\\
+& v_i\in[v_{\min},v_{\max}],\qquad |\omega_i|\le\omega_{\max},
+\end{aligned}
+\tag{18}
+\] solved analytically in microseconds via active-set polygon
+enumeration when zero-slack feasible (\(\varepsilon_i=0\)), falling back
+to a damped \(2\times 2\) Newton step on the smooth penalized objective
+only when constraints conflict. (In narrow single-file doorways,
+including \(\Delta_{\mathrm{quad}}\) in the LOS buffer
+prevents doorway-width pinching while \(h_i^{\mathrm{obs}}\ge 0\)
+protects the \(\tau\to 0\) endpoint.)
+
+\subsection{C. Path-Locked Leader Pacing and Bottleneck-First
+Planning}\label{c.-path-locked-leader-pacing-and-bottleneck-first-planning}
+
+In narrow indoor corridors, allowing lateral CBF forces to deflect the
+leader's steering rate \(\omega_0\) pushes the leader off the medial
+axis into recessed doorway alcoves. Leader \(0\) therefore locks its
+steering \(\omega_0=\omega_{\mathrm{path}}\) onto its obstacle-safe
+reference polyline \((\Gamma_c,\Gamma_r)\) and paces its forward speed
+\(v_0^*\in[0,v_{0,\mathrm{nom}}]\) via a 1-D tangential CBF projection
+enforcing witness-relaxed range and LOS-clearance inequalities across
+its retained LGG edges (\(w_{0j}>\varepsilon_w\)). Offline on mapped
+buildings, \texttt{leader\_global\_plan} orders room visit anchors in
+\emph{clearance-monotone bottleneck-first} order, sweeping narrow
+single-file wings (\(0.52\text{--}0.70\,\mathrm{m}\)) early while the
+active chain is short and wide multi-lane halls later, using
+clearance-penalized A* polylines separated into outbound patrol
+\(\Gamma_c\) and inbound return \(\Gamma_r\).
+
+\subsection{D. Closed-Loop Connectivity Invariance and Practical
+Recovery}\label{d.-closed-loop-connectivity-invariance-and-practical-recovery}
+
+We now establish global LOS connectivity preservation, physical
+collision safety, and switching-Laplacian practical recovery for the
+complete closed loop.
+
+\textbf{Theorem 2 (Global LOS Connectivity and Physical Collision Safety
+Under Witness-Relaxed CBFs).} \emph{Suppose \(G_{\mathrm{LOS}}(t_0)\) is leader-connected, A1--A7 hold on \([t_0,T]\), the initial buffered barriers are nonnegative, and the leader's separate tangential path-pacing CBF is zero-slack feasible. Then: 1) every active follower under (18) maintains
+\(d_{\mathrm{obs}}(p_i(t))\ge r_{\mathrm{body}}+\delta_o\) and \(\|p_i(t)-p_k(t)\|_2\ge 2r_{\mathrm{body}}+\delta_c\), while the leader maintains its path-pacing clearance by the separate assumption; 2) every
+un-relaxed bridge edge (\(w_{ij}=w_{ji}=1\)) satisfies
+\(M_a(1-w_{ij})=0\) and remains forward invariant in
+\(\mathcal E_{\mathrm{LOS}}\), whereas any saturated witness-released edge can
+exit \(\mathcal E_{\mathrm{LOS}}\) only while a strictly
+lower-true-stress two-hop bridge already connects its endpoints; 3)
+every discoverable waiting follower that remains continuously in the buffered discovery set for at least \(\Delta t\) activates within \([t_q^\star,t_q^\star+\Delta t]\) and attaches via at least one
+unit-weight edge; and 4) \(G_{\mathrm{LOS}}(t)\) and
+\(G_{\mathrm{LGG}}(t)\) remain globally leader-connected for all
+\(t\in[t_0,T]\).}
+
+\begin{IEEEproof}Under A3 and A5, zero-slack feasibility of (18) enforces
+\(\dot h_i^{\mathrm{obs}}\ge-\gamma_o h_i^{\mathrm{obs}}\) and
+\(\dot h_{ik}^{\mathrm{col}}\ge-\gamma_c h_{ik}^{\mathrm{col}}\)
+whenever an obstacle or teammate enters the local detection horizon,
+yielding \(h(t)\ge e^{-\gamma(t-t_a)}h(t_a)\ge 0\) and transferring to
+axle-center collision safety via Lemma 2. For any un-relaxed bridge
+\((i,j)\) with \(w_{ij}=w_{ji}=1\), the relaxation term
+\(M_a(1-w_{ij})=0\) vanishes in (18), enforcing
+\(\dot h_{ij}^a+\gamma_a h_{ij}^a\ge 0\) (\(a\in\{r,\ell\}\)) and
+rendering \((i,j)\in\mathcal E_{\mathrm{LOS}}\) forward invariant.
+Conversely, \(1-w_{ij}>0\) allows \(h_{ij}^a\) to approach zero only
+while at least one active witness \(m\) certifies a strictly
+lower-stress two-hop bridge in (10); by Theorem 1, releasing
+witness-relaxed chords preserves
+\(\operatorname{Comp}(G_{\mathrm{core}}(t))=\operatorname{Comp}(G_{\mathrm{LOS}}(t))\).
+Under A4, each discoverable follower activates within one sampling
+interval \(\Delta t\) of \(\mathcal D_q\) entry and attaches via a
+unit-weight edge by Lemma 1. Induction across at most \(N_f\) finite
+activations and non-Zeno support transitions (A6) establishes global
+leader-rooted connectivity on \([t_0,T]\).\end{IEEEproof}
+
+\textbf{Theorem 3 (Common-Lyapunov Switching-Laplacian ISS and Practical
+Recovery).} \emph{Stack active follower errors as
+\(e(t)=p_f(t)-(\mathbf 1_{n_a}\otimes I_2)p_0(t)\) on any
+fixed-active-set interval \([t_k,t_{k+1})\). Absorbing the bounded
+free-cohesion ball \(d_{\mathrm{free}}\), bounded doorway pivot offset
+(13), short-range separation, URED observer residuals (Proposition 2),
+and 2-D CBF-QP realization residual into \(\eta(t)\)
+(\(\|\eta(t)\|_2\le\bar\eta\)), the closed-loop error satisfies
+\((I+k_v\widehat H(t))\dot e = -k_p\widehat H(t)e - (\mathbf 1_{n_a}\otimes I_2)\nu_0(t) + \eta(t)\).
+Under A6 and A8, the topology-independent Euclidean Lyapunov function
+\(V(e)=\frac12\|e\|_2^2\) satisfies across arbitrary admissible topology
+switches:} \[
+\begin{aligned}
+\|e(t)\|_2 &\le e^{-a_\Delta(t-t_k)/2}\|e(t_k^+)\|_2\\
+&\quad + \frac{2b_\Delta}{a_\Delta}\sup_{\tau\in[t_k,t]}\Bigl(\sqrt{n_a}\,\|\nu_0(\tau)\|_2+\|\eta(\tau)\|_2\Bigr),
+\end{aligned}
+\tag{19}
+\] \emph{with positive contraction rate
+\(a_\Delta = \frac{k_p\underline\lambda}{1+k_v\overline\lambda}-k_p\chi_{\bar\ell}\bar\ell > 0\),
+\(b_\Delta = \frac{\|M^{-1}\|_2}{1-r}\), and at most \(N_f\) finite
+activation resets
+\(\|e(t_k^+)\|_2^2\le\|e(t_k^-)\|_2^2+\bar e_{\mathrm{act}}^2\). Once
+the leader halts at \(p_0^\star\in\mathcal R_{\mathrm{rec}}\)
+(\(\nu_0(t)\equiv 0\)),
+\(\limsup_{t\to\infty}\|e(t)\|_2 \le R_{\mathrm{ISS}} := \frac{2b_\Delta}{a_\Delta}\bar\eta\).}
+
+\begin{IEEEproof}On any fixed-active-set interval \([t_k,t_{k+1})\), write
+\(\widehat H(t)=H(t)+\Delta H(t)\) with
+\(0<\underline\lambda I\preceq H(t)=H(t)^{\mathsf T}\preceq\overline\lambda I\)
+(A6) and \(\|\Delta H(t)\|_2\le\bar\ell\) (A8). Because
+\(M(t)=I+k_v H(t)\) commutes with \(H(t)\) and
+\(\mu\mapsto k_p\mu/(1+k_v\mu)\) increases strictly on
+\([\underline\lambda,\overline\lambda]\),
+\(\lambda_{\min}(k_p M^{-1}H)\ge a_0 := k_p\underline\lambda/(1+k_v\overline\lambda)>0\)
+and \(\|M^{-1}\|_2\le 1\). With \(K(t)=k_v\Delta H(t)\) and
+\(r=k_v\|M^{-1}\|_2\bar\ell < 1\) (A8), the Neumann series gives
+\(\|(M+K)^{-1}\|_2\le\|M^{-1}\|_2/(1-r)=b_\Delta\), and the resolvent
+identity \((M+K)^{-1}-M^{-1}=-(M+K)^{-1}K M^{-1}\) bounds the drift
+perturbation by \[
+\bigl\|k_p(M+K)^{-1}(H+\Delta H)-k_p M^{-1}H\bigr\|_2 \le k_p\chi_{\bar\ell}\bar\ell,
+\tag{20}
+\] leaving \(a_\Delta = a_0 - k_p\chi_{\bar\ell}\bar\ell > 0\).
+Differentiating the topology-independent Lyapunov candidate
+\(V(e)=\frac12\|e\|_2^2\) (requiring no \(\dot H(t)\) derivative) along
+\(\dot e = -k_p(M+K)^{-1}(H+\Delta H)e + (M+K)^{-1}q(t)\) with
+\(q(t)=-(\mathbf 1_{n_a}\otimes I_2)\nu_0(t)+\eta(t)\) yields \[
+\dot V \le -a_\Delta\|e\|_2^2 + b_\Delta\|e\|_2\|q\|_2
+\le -a_\Delta V + \frac{b_\Delta^2}{2a_\Delta}\|q\|_2^2.
+\tag{21}
+\] Integrating (21) across all non-Zeno weight transitions on
+\([t_k,t]\) and taking square roots yields (19). Each activation at
+\(t_k\) appends one follower within distance \(R_s-\delta_r\) of
+\(\mathcal V_a(t_k^-)\), contributing
+\(\|e(t_k^+)\|_2^2\le\|e(t_k^-)\|_2^2+\bar e_{\mathrm{act}}^2\) at most
+\(N_f\) times. Once \(\nu_0(t)\equiv 0\) at
+\(p_0^\star\in\mathcal R_{\mathrm{rec}}\), the transient
+\(e^{-a_\Delta(t-T_{\mathrm{ret}})/2}\|e(T_{\mathrm{ret}})\|_2\to 0\)
+exponentially, leaving
+\(\limsup_{t\to\infty}\|e(t)\|_2\le \frac{2b_\Delta}{a_\Delta}\bar\eta\).\end{IEEEproof}
+
+
+\subsection{E. Mission-Level Theorem and Proof Map}
+\label{e.-mission-level-theorem-and-proof-map}
+
+The preceding results are now collected in one mission-level statement. The
+individual propositions and theorems remain in the main text because they
+provide the implementation-level bounds used by the controller.
+
+\textbf{Theorem 4 (Conditional Mission-Level Retrieval Under Buffered LOS Witness Geometry).}
+\emph{Assume A1--A8, a leader-connected initial buffered LOS graph with nonnegative initial barriers,
+the reciprocal conservative-support condition of Theorem 1, and zero-slack feasibility of the
+follower 2-D CBF-QP and leader tangential path-pacing CBF. Let \(T_{\mathrm{ret}}\) be the halt
+time with \(p_0^\star=p_0(T_{\mathrm{ret}})\in\mathcal R_{\mathrm{rec}}\). Then items 1--3 hold on
+\([t_0,T_{\mathrm{ret}}]\), item 4 holds on each fixed-active-set interval, and after the leader
+halt \(\nu_0(t)=0\) the recovery bound in Theorem 3 holds.}
+\begin{enumerate}
+\item the certified support graph generated by \(\mathfrak G_W(t)\) has the same connected components as the physical buffered LOS graph, so witness relaxation cannot isolate an active robot;
+\item obstacle clearance, inter-robot separation, and every retained LOS bridge remain forward invariant;
+\item every waiting follower that remains continuously in the buffered discovery set for at least \(\Delta t\) activates within one sampling interval and attaches to the leader-rooted component, with at most \(N_f\) finite activations; and
+\item on each pre-halt fixed-active-set interval the tracking error satisfies the switching ISS estimate (19), and after the leader halt the active team enters the practical recovery neighborhood of radius \(R_{\mathrm{ISS}}\) stated in Theorem 3.
+\end{enumerate}
+
+\begin{IEEEproof}
+Item 1 is Theorem 1 applied to the witness family in \(\mathfrak G_W\), with the stress margin in A7 absorbing the bounded observer residual from Proposition 2. Item 2 follows from the zero-slack CBF inequalities and the full-rank offset-point realization in Lemma 2. Item 3 follows from the buffered discovery condition in A4 and the activation part of Theorem 2, followed by induction over the finite follower set. Item 4 is exactly the common-Lyapunov switching estimate of Theorem 3. Therefore the local geometric certificate, its nonholonomic realization, and the mission-level retrieval claim are linked by the same object \(\mathfrak G_W(t)\).
+\end{IEEEproof}
+
+\section{VI. Simulation Results and Ablation Studies}\label{vi.-simulation-and-experimental-results}
+
+\subsection{A. Experimental Setup and Frozen
+Parameters}\label{a.-experimental-setup-and-frozen-parameters}
+
+All evaluations use our deterministic differential-drive simulation
+suite (\texttt{connectivity\_retrieval\_sim.py},
+\texttt{los\_scene\_sim.py}, and \texttt{mission\_scene.py} under
+\texttt{src/}), seeded independently via NumPy \texttt{default\_rng}.
+Across every scene, all physical chassis dimensions, safety buffers, and
+controller gains remain frozen at the values in Table II without
+per-seed retuning.
+
+\begin{table}[!t]
+\centering
+\caption{Frozen Physical and Controller Parameters}
+\label{tab:frozen_params}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}ll@{}}
+\toprule
+Subsystem & Frozen Parameter Values \\
+\midrule
+Chassis \& wheels & $r_{\mathrm{body}}=0.10\,\mathrm{m}$, $r_w=0.055\,\mathrm{m}$, $b=0.30\,\mathrm{m}$, $\ell=0.07\,\mathrm{m}$ \\
+Unicycle limits & $v_{\min}=-0.22\,\mathrm{m/s}$, $\omega_{\max}=1.50\,\mathrm{rad/s}$, $k_\theta=2.4\,\mathrm{s}^{-1}$ \\
+Safety buffers & $c_{\min}=0.080\,\mathrm{m}$, $(\delta_r,\delta_\ell,\delta_o,\delta_c)=(0.060,0.020,0.040,0.035)\,\mathrm{m}$ \\
+LSE \& local scan & $\beta_c=75.0\,\mathrm{m}^{-1}$, $\Delta s=0.04\,\mathrm{m}$ ($0.06\,\mathrm{m}$ raster), $r_{\mathrm{probe}}=0.42\,\mathrm{m}$ \\
+URED gains & $(k_{d1},k_{d2},\mu,\epsilon_{\mathrm{reg}})=(2.6,2.4,0.15,0.022\,\mathrm{m})$ \\
+Baseline noise & $\sigma_m=0.004\,\mathrm{m}$ (range/clearance), $\sigma_\beta=0.006\,\mathrm{rad}$ \\
+Smooth LGG & $(c_{\mathrm{ref}},\kappa,\eta_s,\delta_s,\tau_s,s_{\mathrm{safe}})=(0.36\,\mathrm{m},18.0,0.15,0.050,0.10,1.25)$ \\
+Witness margins & $(\delta_r^{\mathrm{wit}},\delta_\ell^{\mathrm{wit}})=(0.040,0.015)\,\mathrm{m}$, threshold $\varepsilon_w=10^{-4}$ \\
+Transport gains & $k_p=0.92$, $k_v=0.70$, $\beta_0=2.0$, $d_{\mathrm{free}}=0.44\,\mathrm{m}$ \\
+Doorway pivot & $(c_{\mathrm{piv}},\delta_{\mathrm{ncvx}},r_{\mathrm{piv}},r_{\mathrm{tan}})=(0.42,0.06,0.30,0.32)\,\mathrm{m}$ \\
+CBF rates/relax & $(\gamma_r,\gamma_\ell,\gamma_o,\gamma_c)=(2.2,2.0,2.4,3.2)\,\mathrm{s}^{-1}$, $(M_r,M_\ell)=(1.20,1.00)\,\mathrm{m/s}$ \\
+Slack penalties & $\rho_{\mathrm{safe}}=10^5$, $\rho_{\mathrm{conn}}=2.5\times 10^3$ \\
+APF-LOS baseline & $(\eta_r^{\mathrm{apf}},k_r^{\mathrm{apf}},\Delta c^{\mathrm{apf}},k_\ell^{\mathrm{apf}})=(0.11,0.36,0.24\,\mathrm{m},0.38)$, $(k_o^{\mathrm{apf}},k_c^{\mathrm{apf}},\gamma_0^{\mathrm{apf}})=(0.012,0.018,0.44)$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+To benchmark against classical potential-based connectivity preservation
+and repulsive collision avoidance {[}1{]}, {[}3{]}, {[}4{]}, {[}10{]}
+under identical information and hardware constraints, we evaluate an
+external Artificial Potential Field LOS controller (\texttt{APF-LOS},
+\texttt{apf\_los\_baseline.py}). \texttt{APF-LOS} shares the exact same
+asymmetric map boundary, opportunistic \texttt{WAIT}\(\to\)\texttt{ACTIVE}
+discovery condition, noisy range-bearing/clearance realizations,
+edge-local URED velocity observer, and
+\([v_{\min},v_{\max}]\times[-\omega_{\max},\omega_{\max}]\) unicycle
+bounds, but omits Smooth LGG two-hop witness relaxation, doorway
+Visibility-Pivot guidance, and the look-ahead 2-D CBF-QP. Specifically,
+each active follower \(i\) sums deadband cohesion and URED damping over
+all visible active neighbors \(j\in\mathcal N_i^a(t)\) with
+un-relaxed inverse-barrier range and LSE clearance gradients (active on
+\((1-\eta_r^{\mathrm{apf}})(R_s-\delta_r)<\widehat d_{ij}<R_s-\delta_r\)
+and \(c_{\min}+\delta_\ell<\tilde c_{ij}<c_{\min}+\delta_\ell+\Delta c^{\mathrm{apf}}\)),
+Khatib local obstacle repulsion within \(\rho_o^{\mathrm{apf}}=0.44\,\mathrm{m}\)
+above \(r_{\mathrm{body}}+\delta_o\), and Khatib pairwise inter-robot
+repulsion within \(\rho_c^{\mathrm{apf}}=0.64\,\mathrm{m}\) above
+\(2r_{\mathrm{body}}+\delta_c\) (with gyroscopic passing ratio
+\(0.38\) around \(i=0\) {[}4{]}), mapped via standard axle-center
+heading-projection tracking
+\(v_i=\operatorname{clip}(\|u_i^{\mathrm{apf}}\|_2\cos e_{\theta,i},v_{\min},v_{\max})\)
+and
+\(\omega_i=\operatorname{clip}(k_\theta e_{\theta,i},-\omega_{\max},\omega_{\max})\)
+{[}4{]} while leader \(0\) projects active-link barrier pullback
+(\(\gamma_0^{\mathrm{apf}}=0.44\)) onto its path tangent.
+
+Three primary multi-seed benchmarks and four diagnostic suites are
+evaluated:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{Open-Region Benchmark (\(n=20\) seeds per controller):}
+  \(1\text{ leader} + 6\text{ scattered followers}\) in
+  \([-3.4,3.2]\times[-3.0,3.0]\,\mathrm{m}\) with
+  \(R_s=1.55\,\mathrm{m}\), \(v_{\max}=0.58\,\mathrm{m/s}\),
+  \(\bar v_0=0.38\,\mathrm{m/s}\) (leader speed cap
+  \(0.4176\,\mathrm{m/s}\)), \(\Delta t=0.10\,\mathrm{s}\) (plus a
+  high-rate \(\Delta t=0.04\,\mathrm{s}\),
+  \(65\,\mathrm{s}/135\,\mathrm{s}\) check), \(45\,\mathrm{s}\) patrol,
+  and \(90\,\mathrm{s}\) total horizon, comparing the complete
+  controller against both \texttt{APF-LOS} {[}1{]}, {[}3{]}, {[}4{]},
+  {[}10{]} and an unconstrained \texttt{transport\_only} ablation
+  sharing the identical URED observer, Smooth LGG weights, and nominal
+  transport without CBF-QP or leader CBF pacing.
+\item
+  \emph{Sparse Nonconvex Obstacle Stress Scene (\(n=20\) seeds per
+  controller):} Three rectangular pillars placed along patrol turns
+  inside \([-3.4,3.2]\times[-3.0,3.0]\,\mathrm{m}\) around 6 scattered
+  followers (\(R_s=1.55\,\mathrm{m}\), \(v_{\max}=0.58\,\mathrm{m/s}\),
+  \(\Delta t=0.10\,\mathrm{s}\), \(T=90\,\mathrm{s}\); Fig. 2),
+  comparing the proposed framework directly against \texttt{APF-LOS}.
+\item
+  \emph{Full-Scale Mapped Office Building (\(n=10\) seeds per
+  controller):} A \(30.0\,\mathrm{m}\times 22.0\,\mathrm{m}\)
+  (\(0.05\,\mathrm{m/cell}\)) occupancy floorplan extracted from a
+  Gazebo indoor office world containing 7 followers scattered across
+  enclosed rooms and single-file doorways as narrow as
+  \(0.52\text{--}0.70\,\mathrm{m}\), with \(R_s=2.80\,\mathrm{m}\),
+  \(v_{\max}=0.84\,\mathrm{m/s}\), \(\bar v_0=0.54\,\mathrm{m/s}\)
+  (leader cap \(\le 0.72 v_{\max}\)), \(\Delta t=0.12\,\mathrm{s}\),
+  \(255\,\mathrm{s}\) patrol (\(97.1\,\mathrm{m}\)), and
+  \(400\,\mathrm{s}\) total horizon (\(17.7\,\mathrm{m}\) return plus
+  dwell at \((-10.0,-8.0)\,\mathrm{m}\)), comparing the proposed
+  controller against \texttt{APF-LOS} and \texttt{transport\_only}.
+\item
+  \emph{Sensitivity and Ablation Suites:} Local sensor-noise scaling
+  \(\kappa_\epsilon\in\{0,1,2,3\}\) (\(n=5\) seeds each), follower count
+  \(N_f\in\{2,3,4,5,6\}\) (\(n=5\) seeds each), Smooth LGG
+  (\(\tau_s=0.10\)) versus Margin-Gated Binary LGG (\(\tau_s\to 0^+\))
+  switching ablation in nonconvex obstacles (\(n=5\) seeds each),
+  exogenous 5-second redundant-edge dropout on \([50,55]\,\mathrm{s}\)
+  (\(n=10\) seeds), and a 900-frame trajectory-level audit of Theorem 1.
+\end{enumerate}
+
+\begin{table*}[!t]
+\centering
+\caption{Primary Multi-Scene Retrieval Benchmark Summary (Mean $\pm$ Sample SD [Min, Max] Across Independent Seeds)}
+\label{tab:primary_benchmarks}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Scene ($n$, $N_f$) & Controller & Discovered & Return Phys. LOS (\%) & Min Wall Body $h_{\min}^{\mathrm{obs}}$ (m) & Min Robot $h_{\min}^{\mathrm{col}}$ (m) & Zero-Slack QP (\%) & Final Recov. Dist. (m) \\
+\midrule
+Open ($n=20$, $6$) & Proposed Complete & $\mathbf{20/20}$ ($6/6$) & $\mathbf{100.0 \pm 0.0}$ & N/A (open) & $\mathbf{+0.1715 \pm 0.0053}$ & $\mathbf{100.00 \pm 0.00}$ & $3.819 \pm 0.137$ \\
+ & & & $[100.0, 100.0]$ & & $[+0.1549, +0.1772]$ & $[100.00, 100.00]$ & $[3.616, 4.082]$ \\
+Open ($n=20$, $6$) & APF-LOS {[}1{]}, {[}3{]}, {[}4{]}, {[}10{]} & $\mathbf{20/20}$ ($6/6$) & $\mathbf{100.0 \pm 0.0}$ & N/A (open) & $+0.1153 \pm 0.0196$ & Potential-only & $\mathbf{1.398 \pm 0.071}^\S$ \\
+ & & & $[100.0, 100.0]$ & & $[+0.0417, +0.1319]$ & & $[1.341, 1.676]$ \\
+Open ($n=20$, $6$) & Transport-Only & $\mathbf{20/20}$ ($6/6$) & $\mathbf{100.0 \pm 0.0}$ & N/A (open) & $+0.1185 \pm 0.0032$ & Unconstrained & $4.254 \pm 0.147$ \\
+ & & & $[100.0, 100.0]$ & & $[+0.1120, +0.1225]$ & & $[4.135, 4.596]$ \\
+\midrule
+Nonconvex Obstacles & Proposed Complete & $\mathbf{20/20}$ ($6/6$) & $\mathbf{100.0 \pm 0.0}$ & $+0.0631 \pm 0.0021$ & $\mathbf{+0.1401 \pm 0.0422}$ & $\mathbf{98.97 \pm 0.35}$ & $4.095 \pm 0.131$ \\
+($n=20$, $6$) & & & $[100.0, 100.0]$ & $[+0.0608, +0.0670]$ & $[+0.0781, +0.1794]$ & $[98.11, 99.56]$ & $[3.844, 4.298]$ \\
+Nonconvex Obstacles & APF-LOS {[}1{]}, {[}3{]}, {[}4{]}, {[}10{]} & $17/20$ ($5.85\pm 0.37$) & $100.0 \pm 0.0^\P$ & $\mathbf{+0.1618 \pm 0.0099}$ & $+0.0894 \pm 0.0330$ & Potential-only & $\mathbf{1.699 \pm 0.644}^\P$ \\
+($n=20$, $6$) & & & $[100.0, 100.0]$ & $[+0.1507, +0.1828]$ & $[+0.0159, +0.1232]$ & & $[1.334, 3.154]$ \\
+\midrule
+Mapped Office & Proposed Complete & $\mathbf{10/10}$ ($7/7$) & $\mathbf{100.0 \pm 0.0}$ & $+0.0496 \pm 0.0195$ & $\mathbf{+0.0507 \pm 0.0179}$ & $\mathbf{86.04 \pm 1.63}$ & $\mathbf{4.767 \pm 0.828}$ \\
+($n=10$, $7$, $30\times 22\,\mathrm{m}$) & & & $[100.0, 100.0]$ & $[+0.0084, +0.0605]$ & $[+0.0264, +0.0854]$ & $[82.18, 87.79]$ & $[3.708, 6.543]$ \\
+Mapped Office & APF-LOS {[}1{]}, {[}3{]}, {[}4{]}, {[}10{]} & $\mathbf{10/10}$ ($7/7$) & $0.0 \pm 0.0$ & $\mathbf{+0.0780 \pm 0.0062}$ & $+0.0303 \pm 0.0507$ & Potential-only & $15.879 \pm 0.108$ \\
+($n=10$, $7$, $30\times 22\,\mathrm{m}$) & & & $[0.0, 0.0]$ & $[+0.0677, +0.0876]$ & $[-0.0892, +0.0761]$ & & $[15.815, 16.101]$ \\
+Mapped Office & Transport-Only & $\mathbf{10/10}$ ($7/7$) & $0.0 \pm 0.0$ & $-0.0842 \pm 0.0132$ & $-0.1981 \pm 0.0604$ & Unconstrained & $23.495 \pm 0.015$ \\
+($n=10$, $7$, $30\times 22\,\mathrm{m}$) & & & $[0.0, 0.0]$ & $[-0.1058, -0.0679]$ & $[-0.2294, -0.0278]$ & & $[23.475, 23.521]$ \\
+\bottomrule
+\multicolumn{8}{@{}p{0.98\textwidth}@{}}{\scriptsize $^\S$Measured relative to leader position $p_0(T)$: un-relaxed all-chord potential barriers pack followers into a 1-hop clique ($1.398\pm 0.071\,\mathrm{m}$) while retarding leader return progress to $2.745\pm 0.144\,\mathrm{m}$ from base at $T=90\,\mathrm{s}$ (vs.\ $1.192\pm 0.169\,\mathrm{m}$ for Proposed Complete). $^\P$Return LOS evaluated over the discovered active subset; $3/20$ episodes fail to reach follower $6$ before patrol turnaround, leaving it stranded $3.15\,\mathrm{m}$ away.}
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{\texorpdfstring{B. Open-Region Retrieval Benchmark
+(\(n=20\))}{B. Open-Region Retrieval Benchmark (n=20)}}\label{b.-open-region-retrieval-benchmark-n20}
+
+On the 900-frame open-region trajectory audit,
+\(\operatorname{Comp}(G_{\mathrm{LGG}}(t))=\operatorname{Comp}(G_{\mathrm{LOS}}(t))\)
+held across \(900/900\) frames with zero component discrepancies,
+illustrating Theorem 1. Across the 20-seed open benchmark (Table III,
+Fig. 3), the complete controller discovered all \(6/6\) followers in
+\(20/20\) seeds (\(42.03 \pm 0.48\,\mathrm{s}\)), maintained
+\(100.0\% \pm 0.0\%\) return-phase physical and Smooth LGG connectivity,
+and achieved \(100.00\% \pm 0.00\%\) zero-slack 2-D CBF-QP feasibility
+(maximum slack residual \(1.39\times 10^{-17}\,\mathrm{m/s}\), numerical
+zero). Relative to \texttt{transport\_only}, the 2-D diffeomorphic
+CBF-QP increased minimum pairwise inter-robot safety margin by
+\(44.6\%\) from \(0.1185 \pm 0.0032\,\mathrm{m}\) (descriptive \(95\%\)
+\(t\)-interval \([0.117,0.120]\,\mathrm{m}\)) to
+\(0.1715 \pm 0.0053\,\mathrm{m}\) (\([0.169,0.174]\,\mathrm{m}\)) while
+tightening final recovery radius by \(10.2\%\) from
+\(4.254 \pm 0.147\,\mathrm{m}\) (\([4.185,4.323]\,\mathrm{m}\)) to
+\(3.819 \pm 0.137\,\mathrm{m}\) (\([3.755,3.883]\,\mathrm{m}\)). In
+obstacle-free space, \texttt{APF-LOS} likewise discovered \(6/6\)
+followers across \(20/20\) seeds (\(43.08 \pm 0.06\,\mathrm{s}\)) and
+maintained \(100.0\%\) return connectivity; however, enforcing range
+barriers on every visible active chord locked all followers into a dense
+1-hop clique (\(2.645 \pm 0.015\,\mathrm{m}\) peak diameter and
+\(1.398 \pm 0.071\,\mathrm{m}\) cluster radius around \(p_0(T)\)),
+which retarded leader return progression to
+\(2.745 \pm 0.144\,\mathrm{m}\) from base at \(T=90\,\mathrm{s}\)
+(\(2.30\times\) farther than Proposed Complete at
+\(1.192 \pm 0.169\,\mathrm{m}\)), compressed minimum inter-robot margin
+by \(32.8\%\) to \(+0.1153 \pm 0.0196\,\mathrm{m}\) (worst seed
+\(+0.0417\,\mathrm{m}\)), and elevated mean URED velocity RMSE to
+\(0.2454 \pm 0.0047\,\mathrm{m/s}\). Over an
+extended \(115\,\mathrm{s}\) diagnostic window (Fig. 4), leader-relative
+RMS tracking error remains bounded during patrol and return before
+contracting smoothly once the leader halts at
+\(t_{\mathrm{halt}}=95.7\,\mathrm{s}\), while the noise-matched URED
+observer maintains a steady-state mean velocity RMSE of
+\(0.0987 \pm 0.0019\,\mathrm{m/s}\) (position RMSE
+\(0.0419 \pm 0.0033\,\mathrm{m}\)). High-rate discretization at
+\(\Delta t=0.04\,\mathrm{s}\) (\(n=3\)) likewise yielded \(100.0\%\)
+connectivity and \(100.0\%\) zero-slack QP feasibility.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figure/connectivity_open_20seeds_summary.pdf}
+\caption{Twenty-seed open-region distributions (\(n=20\) per controller)
+comparing Proposed Complete, \texttt{APF-LOS}, and
+\texttt{transport\_only} for (a) maximum active network diameter and (b)
+final cluster radius around \(p_0(T)\), showing raw seed outcomes and
+sample Mean \(\pm\) SD.}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figure/connectivity_convergence_diagnostic.pdf}
+\caption{Extended \(115\,\mathrm{s}\) time-domain open-region
+diagnostics (Seed 0): (a) RMS leader-relative tracking error comparing
+Proposed Complete, \texttt{APF-LOS}, and \texttt{transport\_only} across
+patrol (\(t\le 45\,\mathrm{s}\), dotted), return
+(\(45<t\le 95.7\,\mathrm{s}\)), and stationary recovery dwell
+(\(t>95.7\,\mathrm{s}\), dash-dot); (b) edge-local URED
+relative-velocity RMSE.}
+\end{figure}
+
+\subsection{\texorpdfstring{C. Nonconvex Obstacle Stress Benchmark
+(\(n=20\))}{C. Nonconvex Obstacle Stress Benchmark (n=20)}}\label{c.-nonconvex-obstacle-stress-benchmark-n20}
+
+In the 20-seed nonconvex obstacle stress scene (Table III, Fig. 5), all
+\(20/20\) episodes discovered all \(6/6\) followers
+(\(42.72 \pm 0.62\,\mathrm{s}\)) and retained \(100.0\% \pm 0.0\%\)
+return-phase physical and Smooth LGG connectivity, with minimum physical
+ray clearance \(0.0801\,\mathrm{m} > c_{\min}=0.080\,\mathrm{m}\).
+Eliminating the 1-D axle-center heading singularity via the 2-D
+offset-point diffeomorphism yielded strictly positive physical safety
+margins across all 20 seeds. Center-to-obstacle clearance averaged
+\(0.2031 \pm 0.0021\,\mathrm{m}\) (\([0.2008,0.2070]\,\mathrm{m}\)),
+corresponding to a wall body-clearance margin
+\(h_{\min}^{\mathrm{obs}} = d_{\mathrm{obs}}-0.140\,\mathrm{m}\) of
+\(+0.0631 \pm 0.0021\,\mathrm{m}\) (range
+\([+0.0608,+0.0670]\,\mathrm{m}\), descriptive \(95\%\) \(t\)-interval
+\([0.0622,0.0641]\,\mathrm{m}\), zero wall intrusions), and minimum
+pairwise robot separation margin \(+0.0781\,\mathrm{m}\) above
+\(2r_{\mathrm{body}}+\delta_c=0.235\,\mathrm{m}\) (zero robot-robot
+collisions). The 2-D CBF-QP was zero-slack feasible on
+\(98.97\% \pm 0.35\%\) of active steps (\([98.11\%,99.56\%]\), \(95\%\)
+\(t\)-interval \([98.80\%,99.13\%]\)), with brief soft-slack relaxations
+(mean peak residual \(0.0648 \pm 0.0205\,\mathrm{m/s}\), worst seed
+\(0.1152\,\mathrm{m/s}\)) during multi-robot corner congestion without
+violating physical body buffers. Under \texttt{APF-LOS}, Khatib
+obstacle repulsion maintained wide pillar standoff
+(\(h_{\min}^{\mathrm{obs}}=+0.1618 \pm 0.0099\,\mathrm{m}\)), but
+un-relaxed corner LOS barrier chords dragged back on leader patrol
+progression so strongly that \(3/20\) episodes failed to discover
+follower \(6\) before the \(45\,\mathrm{s}\) turnaround (\(17/20\) full
+discovery, \(5.85 \pm 0.37\) followers discovered, leaving missed
+robots \(3.15\,\mathrm{m}\) away), while multi-robot corner crowding
+reduced minimum pairwise robot margin by \(36.2\%\) to
+\(+0.0894 \pm 0.0330\,\mathrm{m}\) (worst seed \(+0.0159\,\mathrm{m}\);
+Fig. 5(b)).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figure/connectivity_obstacles_20seeds_summary.pdf}
+\caption{Twenty-seed sparse nonconvex obstacle stress diagnostics
+(\(n=20\)): (a) minimum wall body-clearance margin above
+\(r_{\mathrm{body}}+\delta_o=0.140\,\mathrm{m}\) and (b) minimum
+pairwise inter-robot margin above
+\(2r_{\mathrm{body}}+\delta_c=0.235\,\mathrm{m}\) comparing Proposed
+Complete (\(20/20\) full discovery) against \texttt{APF-LOS} (\(17/20\)
+full discovery); (c) zero-slack 2-D CBF-QP feasibility percentage; and
+(d) peak QP slack residual.}
+\end{figure}
+
+\subsection{\texorpdfstring{D. Full-Scale Mapped Office Benchmark
+(\(n=10\))}{D. Full-Scale Mapped Office Benchmark (n=10)}}\label{d.-full-scale-mapped-office-benchmark-n10}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figure/connectivity_office_retrieval_figure.pdf}
+\caption{Full-scale \(30\,\mathrm{m}\times 22\,\mathrm{m}\) mapped
+office retrieval benchmark: (a) Seed-0 spatial trajectories and final
+retrieved 8-robot Smooth LGG chain (emerald edges) around the recovery
+zone \((-10,-8)\,\mathrm{m}\); (b) 10-seed task completion,
+patrol/return LOS connectivity, and zero-slack QP feasibility comparing
+Proposed Complete, \texttt{APF-LOS}, and \texttt{transport\_only}
+(\(n=10\) each); (c) per-seed minimum certified wall and inter-robot
+safety margins versus \texttt{APF-LOS} doorway clique jamming.}
+\end{figure*}
+
+Fig. 6 and Table III summarize the 10-seed evaluation in the full-scale
+mapped office floorplan (\(N_f=7\) scattered followers across rooms and
+narrow \(0.52\text{--}0.70\,\mathrm{m}\) doorways). Under the asymmetric
+map boundary (only leader \(0\) uses the static map offline while all 7
+followers remain map-free and wireless-free), the proposed controller
+discovered all \(7/7\) followers in \(10/10\) seeds
+(\(247.04 \pm 3.25\,\mathrm{s}\)), sustained \(100.00\% \pm 0.00\%\)
+physical LOS connectivity throughout both the \(255\,\mathrm{s}\)
+building patrol and the \(145\,\mathrm{s}\) return and recovery phase,
+and maintained \(100.00\% \pm 0.00\%\) Smooth LGG connectivity. Across
+all 10 seeds, minimum physical LOS clearance stayed above
+\(0.08001\,\mathrm{m}\), minimum wall body-clearance margin remained
+positive at \(+0.0496 \pm 0.0195\,\mathrm{m}\) (range
+\([+0.0084,+0.0605]\,\mathrm{m}\), zero wall collisions), and minimum
+inter-robot margin remained positive at
+\(+0.0507 \pm 0.0179\,\mathrm{m}\) (range
+\([+0.0264,+0.0854]\,\mathrm{m}\), zero inter-robot collisions). At
+\(T=400\,\mathrm{s}\), the leader returned within
+\(0.0718 \pm 0.0042\,\mathrm{m}\) of the recovery anchor
+\((-10.0,-8.0)\,\mathrm{m}\) while compacting the 7-follower chain
+inside a \(4.767 \pm 0.828\,\mathrm{m}\) radius (Fig. 6(a)). Zero-slack
+2-D QP feasibility averaged \(86.04\% \pm 1.63\%\)
+(\([82.18\%,87.79\%]\)), with prioritized soft slack
+(\(0.398 \pm 0.070\,\mathrm{m/s}\)) absorbing transient squeezes when up
+to eight robots threaded single-file \(0.52\text{--}0.70\,\mathrm{m}\)
+doorways.
+
+When the witness-relaxed 2-D CBF-QP and leader tangential CBF pacing are
+removed (\texttt{transport\_only}), the leader outruns trailing corner
+relays: patrol connectivity drops to \(23.27\% \pm 0.02\%\),
+return-phase connectivity collapses to \(0.00\% \pm 0.00\%\) in all 10
+seeds, followers collide with doorway jambs
+(\(h_{\min}^{\mathrm{obs}} = -0.0842 \pm 0.0132\,\mathrm{m}\)) and
+teammates
+(\(h_{\min}^{\mathrm{col}} = -0.1981 \pm 0.0604\,\mathrm{m}\)), and
+stranded robots remain \(23.495 \pm 0.015\,\mathrm{m}\) from the
+recovery zone. Classical \texttt{APF-LOS} discovers all \(7/7\)
+followers (\(170.38 \pm 1.91\,\mathrm{s}\)) and avoids wall collisions
+via Khatib jamb repulsion
+(\(h_{\min}^{\mathrm{obs}} = +0.0780 \pm 0.0062\,\mathrm{m}\)), hauling
+wide-corridor followers \(7.62\,\mathrm{m}\) closer to base than
+\texttt{transport\_only} (\(15.879 \pm 0.108\,\mathrm{m}\) maximum
+stranded distance). However, maintaining \(\ge 0.218\,\mathrm{m}\)
+repulsive clearance from both jambs of the \(0.52\,\mathrm{m}\)
+southeast doorway creates a narrow opposing potential saddle without
+Visibility-Pivot corner guidance or two-hop chord release, pinning the
+first recruited follower behind the doorway corner at
+\(t\approx 59.5\,\mathrm{s}\) (\(23.33\% \pm 0.02\%\) full-team patrol
+LOS, \(0.00\% \pm 0.00\%\) full-team return LOS) and subsequently
+jamming the un-relaxed multi-follower clique at west-wing doorways with
+inter-robot safety buffer violations down to \(-0.0892\,\mathrm{m}\)
+(\(h_{\min}^{\mathrm{col}} = +0.0303 \pm 0.0507\,\mathrm{m}\);
+Fig. 6(c)).
+
+\subsection{E. Sensitivity Sweeps and Topology
+Ablations}\label{e.-sensitivity-sweeps-and-topology-ablations}
+
+Fig. 7 and Table IV report the sensitivity and ablation diagnostics:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{Sensor-noise robustness:} Scaling range, bearing, and clearance
+  noise from \(\kappa_\epsilon=0\) to \(\kappa_\epsilon=3\) (scaled SD
+  \(\kappa_\epsilon\sigma_m=0.012\,\mathrm{m}\) with \(3\sigma\)
+  envelope \(0.036\,\mathrm{m}\) and
+  \(\kappa_\epsilon\sigma_\beta=0.018\,\mathrm{rad}\), \(n=5\) seeds per
+  level) preserved \(100.0\%\) return connectivity and \(100.0\%\)
+  zero-slack QP feasibility across all 20 runs, while mean URED velocity
+  RMSE rose modestly from \(0.0985 \pm 0.0019\,\mathrm{m/s}\)
+  (\(\kappa_\epsilon=1\)) to \(0.1250 \pm 0.0014\,\mathrm{m/s}\)
+  (\(\kappa_\epsilon=3\)).
+\item
+  \emph{Team-size scalability:} Varying \(N_f\) from \(2\) to \(6\)
+  followers (\(n=5\) seeds each) retained \(100.0\%\) return physical
+  connectivity and \(99.98\%\text{--}100.00\%\) zero-slack QP
+  feasibility, with discovery time scaling from \(2.84\,\mathrm{s}\) to
+  \(42.22\,\mathrm{s}\) and maximum network diameter growing smoothly
+  from \(1.761\,\mathrm{m}\) to \(4.133\,\mathrm{m}\).
+\item
+  \emph{Smooth vs.~Binary LGG ablation:} In nonconvex obstacles (\(n=5\)
+  seeds each), because both variants share our noise-matched URED
+  observer and witness hysteresis \(\delta_s=0.050\), discrete support
+  transitions over \(900\) frames remained low in both cases
+  (\(29.4 \pm 1.1\) support crossings at \(\bar w>10^{-4}\) and
+  \(31.6 \pm 1.1\) edge transitions for Smooth LGG vs.~\(23.8 \pm 3.0\)
+  crossings at \(\bar w>0.5\) and \(25.0 \pm 3.5\) transitions for
+  Margin-Gated Binary LGG). Whereas Binary LGG injects instantaneous
+  \(\Delta\bar w\in\{0.5,1.0\}\) weight discontinuities into (14) and
+  (15), Smooth LGG transfers load continuously (\(C^1\)) and reduces
+  peak network diameter from \(4.589 \pm 0.081\,\mathrm{m}\) to
+  \(4.325 \pm 0.156\,\mathrm{m}\).
+\item
+  \emph{Redundant-edge dropout:} Forcing a 5-second exogenous loss on
+  \([50,55]\,\mathrm{s}\) of an active redundant leader-connected LOS
+  edge across \(n=10\) seeds resulted in \(10/10\) episodes preserving
+  \(100.0\%\) return physical connectivity, \(100.0\%\) Smooth LGG
+  connectivity, and \(100.0\%\) zero-slack QP feasibility.
+\end{enumerate}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figure/connectivity_sweeps_combined.pdf}
+\caption{Sensitivity diagnostics (\(n=5\) seeds per point, Mean \(\pm\)
+SD): (a) zero-slack QP feasibility and (b) edge-local URED velocity RMSE
+across observation noise multiplier \(\kappa_\epsilon\in[0,3]\); (c)
+maximum discovery time and (d) maximum network diameter across follower
+team sizes \(N_f\in\{2,\dots,6\}\).}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\caption{Ablation and Diagnostic Suite Summary (Mean $\pm$ Sample SD)}
+\label{tab:ablations}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Diagnostic Suite & Return LOS (\%) & QP Feas. (\%) & Key Diagnostic & Value \\
+\midrule
+Smooth LGG ($\tau_s=0.10$, $n=5$) & $100.0 \pm 0.0$ & $98.91 \pm 0.31$ & Peak diameter (m) & $4.325 \pm 0.156$ \\
+Binary LGG ($\tau_s\to 0^+$, $n=5$) & $100.0 \pm 0.0$ & $99.04 \pm 0.21$ & Peak diameter (m) & $4.589 \pm 0.081$ \\
+Noise $\kappa_\epsilon=3.0$ ($n=5$) & $100.0 \pm 0.0$ & $100.00 \pm 0.00$ & URED RMSE (m/s) & $0.1250 \pm 0.0014$ \\
+Team size $N_f=6$ ($n=5$) & $100.0 \pm 0.0$ & $100.00 \pm 0.00$ & Max diameter (m) & $4.133 \pm 0.047$ \\
+5-s Edge Dropout ($n=10$) & $100.0 \pm 0.0$ & $100.00 \pm 0.00$ & Min robot marg. & $+0.171\,\mathrm{m}$ \\
+High-rate $\Delta t=0.04\,\mathrm{s}$ ($n=3$) & $100.0 \pm 0.0$ & $100.00 \pm 0.00$ & Min robot marg. & $+0.176\,\mathrm{m}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{F. Conditional Feasibility Boundaries and
+Limitations}\label{f.-conditional-feasibility-boundaries-and-limitations}
+
+Mathematical invariance conclusions and empirical simulation diagnostics
+remain strictly separated in three respects:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{Conditional QP feasibility vs.~formal zero-slack invariance:}
+  Theorems 2 and 3 invoke Assumption A5 (zero-slack 2-D CBF-QP
+  feasibility). Zero-slack feasibility held at \(100.00\%\) in open
+  space, \(98.97\%\) in sparse nonconvex obstacles, and \(86.04\%\) in
+  the \(30\,\mathrm{m}\times 22\,\mathrm{m}\) office under simultaneous
+  wall, inter-robot, and multi-hop LOS constraints inside
+  \(0.52\text{--}0.70\,\mathrm{m}\) single-file doorways. Although
+  prioritized safety penalties
+  (\(\rho_{\mathrm{safe}}=40\rho_{\mathrm{conn}}\)) and
+  \(\ell\)-buffered margins kept physical wall and inter-robot
+  clearances strictly positive across all 50 primary runs of the
+  proposed controller (zero collisions), time steps with
+  \(\varepsilon_i\neq 0\) step outside Assumption A5 and represent
+  empirical soft-constraint recovery rather than unconditional formal
+  invariance.
+\item
+  \emph{Swept-coverage and single-bridge severance limits:} Activation
+  requires the active team to sweep each waiting follower's buffered
+  discovery set \(\mathcal D_q\) (Assumption A4), so robots inside
+  unvisited rooms cannot be found. Similarly, while redundant-edge
+  dropouts self-heal statelessly, exogenous severance of a single-file
+  cut-edge bridge cannot be recovered without a map or replanning search
+  mode.
+\item
+  \emph{Physical hardware transfer and provenance:} The simulator models
+  planar differential-drive kinematics and noisy range-bearing/clearance
+  scans, omitting wheel slip, teammate-body camera/LiDAR shadow cones
+  (Remark 1), lighting dropouts, and embedded latency. Deterministic
+  simulator scripts, multi-seed CSV/JSON records, SHA-256 file manifests
+  (\texttt{source\_hash\_manifest.json}), and claim/consistency
+  registries accompany this archive following the procedural
+  verification workflow of Scientific Agent Skills {[}42{]}; external
+  full-text citation locators and journal submission declarations remain
+  pending accountable human author sign-off in
+  \texttt{manuscript\_manifest.json}.
+\end{enumerate}
+
+\section{VII. Conclusion}\label{vii.-conclusion}
+
+This paper formulated and solved radio-silent multi-robot follower
+discovery and multi-hop retrieval on differential-drive vehicles under
+asymmetric map information. By uniting noise-regularized edge-local URED
+velocity recovery, stateless Smooth LoS-Gabriel two-hop witness chord
+relaxation, and LSE corner-pivoted look-ahead 2-D CBF-QP execution into
+one causal local closed loop, the proposed framework eliminates both
+nonconvex corner chord lock-in and the 1-D axle-center heading
+singularity without wireless communication, follower maps, prescribed
+formations, or stored spanning trees. Future work will deploy the
+conservative shadow-cone rule of Remark 1 on physical differential-drive
+platforms equipped with 2-D LiDAR and fiducial visual markers, and
+extend witness relaxation to bi-connected LOS relay topologies tolerant
+to single-robot hardware failures.
+
+\input{references.tex}
+
+\end{document}
+

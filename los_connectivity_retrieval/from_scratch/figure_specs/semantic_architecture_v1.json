@@ -1,0 +1,254 @@
+{
+  "schema": "academic-figure/SemanticArchitecture@1",
+  "source_revision": "paper3-from_scratch-frozen-4module-2026-12-29",
+  "domain": "Robotics",
+  "evidence_level": "high",
+  "components": [
+    {
+      "id": "static_occupancy_map",
+      "label": "Offline Static Occupancy Map",
+      "role": "source",
+      "figure_importance": "secondary",
+      "responsibility": "Provides 30 m x 22 m indoor wall geometry exclusively to the leader offline route planner prior to departure.",
+      "evidence": [
+        "from_scratch/src/mission_scene.py:office_retrieval_scene",
+        "from_scratch/src/connectivity_retrieval_sim.py:leader_global_plan"
+      ]
+    },
+    {
+      "id": "leader_offline_planner",
+      "label": "Clearance-Monotone Bottleneck-First Planner",
+      "role": "scheduler",
+      "figure_importance": "primary",
+      "responsibility": "Orders room patrol anchors bottleneck-first and computes separated clearance-penalized A* patrol and return polylines.",
+      "evidence": [
+        "from_scratch/src/mission_scene.py:_plan_office_patrol_and_return",
+        "from_scratch/manuscript_en_draft.md:Section V-D"
+      ]
+    },
+    {
+      "id": "leader_tangential_pacing",
+      "label": "Path-Locked Tangential CBF Pacing",
+      "role": "deterministic_execution",
+      "figure_importance": "primary",
+      "responsibility": "Locks leader steering onto the medial-axis reference path while pacing forward speed via 1-D witness-relaxed LOS CBF inequalities.",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:leader_command",
+        "from_scratch/manuscript_en_draft.md:Section V-D"
+      ]
+    },
+    {
+      "id": "local_los_lidar_sensing",
+      "label": "Local LOS & Range-Scan Sensing",
+      "role": "observation",
+      "figure_importance": "primary",
+      "responsibility": "Measures onboard odometry, local obstacle scans, noisy range-bearing LOS rays, and C-infinity log-sum-exp segment clearance without wireless packets.",
+      "evidence": [
+        "from_scratch/src/los_scene_sim.py:information_graph",
+        "from_scratch/src/los_scene_sim.py:smooth_segment_geometry"
+      ]
+    },
+    {
+      "id": "ured_velocity_observer",
+      "label": "Noise-Matched Edge-Local URED",
+      "role": "processor",
+      "figure_importance": "primary",
+      "responsibility": "Estimates relative neighbor positions and velocities locally from noisy range-bearing rays using semi-implicit symplectic updates.",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:update_relative_observer",
+        "from_scratch/manuscript_en_draft.md:Section IV-A"
+      ]
+    },
+    {
+      "id": "smooth_lgg_reconstruction",
+      "label": "Stateless Smooth LoS-Gabriel Graph",
+      "role": "decision",
+      "figure_importance": "primary",
+      "responsibility": "Computes dimensionless distance-occlusion edge stress and smoothly relaxes redundant corner chords via local two-hop witnesses without parent pointers.",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:compute_lgg_weights",
+        "from_scratch/manuscript_en_draft.md:Section IV-B"
+      ]
+    },
+    {
+      "id": "visibility_pivot_transport",
+      "label": "Protrusion-Gated Visibility-Pivot Law",
+      "role": "processor",
+      "figure_importance": "primary",
+      "responsibility": "Bends nominal follower attraction around protruding 90-degree doorway corners using local occlusion points and oriented wall tangents.",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:nominal_transport_velocity",
+        "from_scratch/manuscript_en_draft.md:Section V-A"
+      ]
+    },
+    {
+      "id": "diffeomorphic_cbf_qp",
+      "label": "Witness-Relaxed 2-D Offset-Point CBF-QP",
+      "role": "deterministic_execution",
+      "figure_importance": "primary",
+      "responsibility": "Maps unicycle linear and angular speeds onto a full-rank look-ahead offset point to enforce wall, inter-robot, range, and witness-relaxed LOS barriers.",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:solve_offset_unicycle_cbf_qp",
+        "from_scratch/manuscript_en_draft.md:Section V-B--C"
+      ]
+    },
+    {
+      "id": "physical_los_workspace",
+      "label": "Differential-Drive Workspace & Opportunistic Activation",
+      "role": "output",
+      "figure_importance": "primary",
+      "responsibility": "Evolves unicycle kinematics, activates waiting followers upon buffered LOS contact, and preserves global leader-rooted physical LOS connectivity.",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:run_episode",
+        "from_scratch/manuscript_en_draft.md:Section III"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "static_occupancy_map",
+      "to": "leader_offline_planner",
+      "kind": "executed",
+      "label": "offline occupancy grid",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:leader_global_plan"
+      ]
+    },
+    {
+      "from": "leader_offline_planner",
+      "to": "leader_tangential_pacing",
+      "kind": "executed",
+      "label": "patrol and return polylines",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:leader_command"
+      ]
+    },
+    {
+      "from": "leader_tangential_pacing",
+      "to": "physical_los_workspace",
+      "kind": "executed",
+      "label": "paced leader unicycle velocity",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:run_episode"
+      ]
+    },
+    {
+      "from": "physical_los_workspace",
+      "to": "leader_tangential_pacing",
+      "kind": "feedback",
+      "label": "local trailing LOS geometry",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:leader_command"
+      ]
+    },
+    {
+      "from": "physical_los_workspace",
+      "to": "local_los_lidar_sensing",
+      "kind": "feedback",
+      "label": "noisy LOS rays and local obstacle scan",
+      "evidence": [
+        "from_scratch/src/los_scene_sim.py:information_graph"
+      ]
+    },
+    {
+      "from": "local_los_lidar_sensing",
+      "to": "ured_velocity_observer",
+      "kind": "executed",
+      "label": "noisy relative position",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:update_relative_observer"
+      ]
+    },
+    {
+      "from": "local_los_lidar_sensing",
+      "to": "smooth_lgg_reconstruction",
+      "kind": "executed",
+      "label": "smooth segment clearance and occlusion normal",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:compute_lgg_weights"
+      ]
+    },
+    {
+      "from": "ured_velocity_observer",
+      "to": "smooth_lgg_reconstruction",
+      "kind": "executed",
+      "label": "filtered relative range",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:compute_lgg_weights"
+      ]
+    },
+    {
+      "from": "ured_velocity_observer",
+      "to": "visibility_pivot_transport",
+      "kind": "executed",
+      "label": "estimated neighbor pose and velocity",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:nominal_transport_velocity"
+      ]
+    },
+    {
+      "from": "smooth_lgg_reconstruction",
+      "to": "visibility_pivot_transport",
+      "kind": "executed",
+      "label": "continuous edge weights",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:nominal_transport_velocity"
+      ]
+    },
+    {
+      "from": "smooth_lgg_reconstruction",
+      "to": "diffeomorphic_cbf_qp",
+      "kind": "advisory",
+      "label": "witness relaxation weights",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:solve_offset_unicycle_cbf_qp"
+      ]
+    },
+    {
+      "from": "visibility_pivot_transport",
+      "to": "diffeomorphic_cbf_qp",
+      "kind": "executed",
+      "label": "nominal offset velocity",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:follower_control_step"
+      ]
+    },
+    {
+      "from": "ured_velocity_observer",
+      "to": "diffeomorphic_cbf_qp",
+      "kind": "executed",
+      "label": "neighbor velocity for barrier Lie derivatives",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:follower_control_step"
+      ]
+    },
+    {
+      "from": "diffeomorphic_cbf_qp",
+      "to": "physical_los_workspace",
+      "kind": "executed",
+      "label": "certified follower unicycle commands",
+      "evidence": [
+        "from_scratch/src/connectivity_retrieval_sim.py:run_episode"
+      ]
+    }
+  ],
+  "authority_boundaries": [
+    "Asymmetric Information Boundary: Only Leader 0 accesses the static occupancy map offline; zero wireless packets, map cells, reference waypoints, edge weights, or tree pointers ever cross to Followers 1..N_f.",
+    "Traditional Control Boundary: Primary closed loop is 100% analytical traditional control with zero reinforcement-learning policy."
+  ],
+  "semantic_component_count": 9,
+  "visual_group_count": 3,
+  "peer_module_count": 4,
+  "figure_types": [
+    "Overall Framework",
+    "Module Detail",
+    "Data Behavior",
+    "Comparison/Ablation"
+  ],
+  "forbidden_claims": [
+    "Wireless communication or global pose broadcast between leader and followers",
+    "Map access or global path access inside follower controllers",
+    "Prescribed rigid formation slots or stored spanning-tree parent pointers",
+    "Unconditional zero-slack QP feasibility in narrow 0.52-0.70 m office doorways or physical hardware validation"
+  ]
+}

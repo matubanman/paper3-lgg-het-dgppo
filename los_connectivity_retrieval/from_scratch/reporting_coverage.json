@@ -1,0 +1,6 @@
+{
+  "disclaimer": "Non-scoring coverage aid only; not a quality appraisal or compliance certificate. Computational control-theory and robotics simulation studies have no matching clinical EQUATOR checklist in reporting_guidelines.json; reproducible simulation reporting topics are tracked explicitly in manuscript_manifest.json and submission_readiness_audit.md.",
+  "guideline_id": "not_applicable_computational_control_simulation",
+  "items": [],
+  "schema_version": "1.0"
+}

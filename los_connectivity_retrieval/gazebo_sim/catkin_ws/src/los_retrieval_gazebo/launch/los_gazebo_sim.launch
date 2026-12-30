@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Supported room-based & dense forest/pillar scenes (strictly NO maze worlds):
+       office | willowgarage_west | willowgarage_east | ward_clinic | turtlebot3_house | aws_hospital | robocup_indoor |
+       forest | forest_thin | barn_mid | ego_swarm_8 | obstacles | open -->
+  <arg name="scene" default="office"/>
+  <arg name="controller_mode" default="refined"/>
+  <arg name="num_robots" default="0"/>
+  <arg name="tag_suffix" default=""/>
+  <arg name="gui" default="true"/>
+  <arg name="rviz" default="false"/>
+  <arg name="fast" default="false"/>
+  <arg name="paused" default="false"/>
+  <arg name="run_controller" default="true"/>
+  <arg name="seed" default="0"/>
+  <arg name="constrained" default="true"/>
+  <arg name="control_dt" default="0.05"/>
+  <arg name="auto_shutdown" default="false"/>
+  <arg name="output_dir" default="$(find los_retrieval_gazebo)/../../../results"/>
+
+  <!-- Resolve Gazebo world file -->
+  <arg name="world_file"
+       value="$(find los_retrieval_gazebo)/worlds/$(arg scene).world"
+       unless="$(arg fast)"/>
+  <arg name="world_file"
+       value="$(find los_retrieval_gazebo)/worlds/$(arg scene)_fast.world"
+       if="$(arg fast)"/>
+
+  <param name="/use_sim_time" value="true"/>
+
+  <!-- Strictly isolate Gazebo 11 ignition-transport multicast from other running gzservers on the host -->
+  <env name="IGN_PARTITION" value="$(optenv IGN_PARTITION los_retrieval_11642)"/>
+  <env name="IGN_IP" value="$(optenv IGN_IP 127.0.0.1)"/>
+  <env name="GAZEBO_IP" value="$(optenv GAZEBO_IP 127.0.0.1)"/>
+
+  <!-- 1. Start Gazebo 11 physics engine -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world_file)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="headless" value="$(eval not arg('gui'))"/>
+  </include>
+
+  <!-- 2. Spawn 1 Leader + N_f Followers with U12 differential-drive URDF & 360-deg LiDAR -->
+  <node pkg="los_retrieval_gazebo" type="spawn_team.py" name="spawn_los_team" output="screen">
+    <param name="scene" value="$(arg scene)"/>
+    <param name="controller_mode" value="$(arg controller_mode)"/>
+    <param name="num_robots" value="$(arg num_robots)"/>
+    <param name="xacro_path" value="$(find los_retrieval_gazebo)/urdf/los_diff_robot.urdf.xacro"/>
+  </node>
+
+  <!-- 3. Closed-loop Four-Module LOS Connectivity Retrieval Controller -->
+  <node if="$(arg run_controller)" pkg="los_retrieval_gazebo" type="gazebo_los_retrieval_node.py"
+        name="gazebo_los_retrieval_controller" output="screen" required="$(arg auto_shutdown)">
+    <param name="scene" value="$(arg scene)"/>
+    <param name="controller_mode" value="$(arg controller_mode)"/>
+    <param name="num_robots" value="$(arg num_robots)"/>
+    <param name="tag_suffix" value="$(arg tag_suffix)"/>
+    <param name="seed" value="$(arg seed)"/>
+    <param name="constrained" value="$(arg constrained)"/>
+    <param name="control_dt" value="$(arg control_dt)"/>
+    <param name="auto_shutdown" value="$(arg auto_shutdown)"/>
+    <param name="output_dir" value="$(arg output_dir)"/>
+  </node>
+
+  <!-- 4. Optional RViz live 3D RobotModel, topology & LiDAR visualizer (1:1 north-up match with Gazebo) -->
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="los_rviz"
+        args="-d $(find los_retrieval_gazebo)/rviz/los_retrieval_$(arg scene).rviz"/>
+</launch>

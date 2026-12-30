@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="los_diff_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Authentic LEAP_ROS / U12 physical car model (小车模型_20261224.zip + 多车实验平台总体架构与参数_20261226.docx)
+       aligned with LOS_Connectivity_Retrieval_Complete_Package/from_scratch:
+       - Exact 3-D CAD visual meshes: leap_shell.stl (上盖+主体), leap_hardware.stl (驱动轮+万向轮+相机+超声), leap_lidar.stl (激光雷达)
+       - Origin at drive-wheel axle midpoint on ground (0, 0, 0); D = 65.0 mm (r = 0.0325 m), track b = 131.7 mm
+       - Smooth analytical circular collision hull r_body = 0.10 m, lookahead l = 0.07 m, 360-deg LiDAR at z = 0.180 m -->
+  <xacro:arg name="robot_ns" default="robot_0"/>
+  <xacro:arg name="is_leader" default="false"/>
+  <xacro:arg name="body_radius" default="0.10"/>
+  <xacro:arg name="wheel_radius" default="0.0325"/>
+  <xacro:arg name="wheel_separation" default="0.1317"/>
+  <xacro:arg name="lookahead" default="0.070"/>
+  <xacro:arg name="lidar_max_range" default="4.20"/>
+  <xacro:arg name="lidar_noise_std" default="0.004"/>
+  <xacro:arg name="odom_source" default="world"/>
+
+  <xacro:property name="ns" value="$(arg robot_ns)"/>
+  <xacro:property name="leader_flag" value="$(arg is_leader)"/>
+  <xacro:property name="r_body" value="$(arg body_radius)"/>
+  <xacro:property name="r_wheel" value="$(arg wheel_radius)"/>
+  <xacro:property name="b_track" value="$(arg wheel_separation)"/>
+  <xacro:property name="ell" value="$(arg lookahead)"/>
+  <xacro:property name="w_wheel" value="0.016"/>
+  <xacro:property name="caster_r" value="0.014"/>
+
+  <material name="${ns}_shell_mat">
+    <xacro:if value="${leader_flag}">
+      <color rgba="0.10 0.38 0.92 1.0"/>
+    </xacro:if>
+    <xacro:unless value="${leader_flag}">
+      <color rgba="0.88 0.40 0.06 1.0"/>
+    </xacro:unless>
+  </material>
+  <material name="${ns}_hw_mat">
+    <color rgba="0.16 0.17 0.19 1.0"/>
+  </material>
+  <material name="${ns}_lidar_mat">
+    <xacro:if value="${leader_flag}">
+      <color rgba="0.08 0.78 0.84 1.0"/>
+    </xacro:if>
+    <xacro:unless value="${leader_flag}">
+      <color rgba="0.22 0.24 0.27 1.0"/>
+    </xacro:unless>
+  </material>
+
+  <!-- Root footprint frame at drive-wheel axle midpoint on ground -->
+  <link name="${ns}/base_link">
+    <inertial>
+      <origin xyz="0.025 0 0.036" rpy="0 0 0"/>
+      <mass value="1.15"/>
+      <inertia ixx="0.00320" ixy="0.0" ixz="0.0"
+               iyy="0.00340" iyz="0.0"
+               izz="0.00540"/>
+    </inertial>
+
+    <!-- Authentic LEAP_ROS outer shell (主体 + 上盖) -->
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://los_retrieval_gazebo/meshes/leap_shell.stl"/>
+      </geometry>
+      <material name="${ns}_shell_mat"/>
+    </visual>
+
+    <!-- Certified r_body = 0.10 m smooth circular collision hull (z in [0.022, 0.150] m) -->
+    <collision>
+      <origin xyz="0 0 0.086" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="${r_body}" length="0.128"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Authentic LEAP_ROS tires, caster, front depth camera & ultrasonic sensors -->
+  <link name="${ns}/hardware_link">
+    <inertial>
+      <origin xyz="0 0 0.03" rpy="0 0 0"/>
+      <mass value="0.020"/>
+      <inertia ixx="0.00001" ixy="0.0" ixz="0.0"
+               iyy="0.00001" iyz="0.0"
+               izz="0.00001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://los_retrieval_gazebo/meshes/leap_hardware.stl"/>
+      </geometry>
+      <material name="${ns}_hw_mat"/>
+    </visual>
+  </link>
+
+  <joint name="hardware_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="${ns}/base_link"/>
+    <child link="${ns}/hardware_link"/>
+  </joint>
+
+  <gazebo reference="${ns}/hardware_link">
+    <material>Gazebo/DarkGrey</material>
+  </gazebo>
+
+  <!-- Authentic LEAP_ROS top LiDAR turret CAD mesh -->
+  <link name="${ns}/lidar_mesh_link">
+    <inertial>
+      <origin xyz="0.014 0 0.125" rpy="0 0 0"/>
+      <mass value="0.020"/>
+      <inertia ixx="0.000005" ixy="0.0" ixz="0.0"
+               iyy="0.000005" iyz="0.0"
+               izz="0.000005"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://los_retrieval_gazebo/meshes/leap_lidar.stl"/>
+      </geometry>
+      <material name="${ns}_lidar_mat"/>
+    </visual>
+  </link>
+
+  <joint name="lidar_mesh_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="${ns}/base_link"/>
+    <child link="${ns}/lidar_mesh_link"/>
+  </joint>
+
+  <!-- Left & right physics drive wheels (D = 65.0 mm -> r = 0.0325 m, track b = 131.7 mm) -->
+  <xacro:macro name="drive_wheel" params="side reflect">
+    <link name="${ns}/${side}_wheel_link">
+      <inertial>
+        <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+        <mass value="0.055"/>
+        <inertia ixx="0.0000157" ixy="0.0" ixz="0.0"
+                 iyy="0.0000157" iyz="0.0"
+                 izz="0.0000290"/>
+      </inertial>
+      <collision>
+        <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+        <geometry>
+          <cylinder radius="${r_wheel}" length="${w_wheel}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${side}_wheel_joint" type="continuous">
+      <origin xyz="0 ${reflect * b_track * 0.5} ${r_wheel}" rpy="0 0 0"/>
+      <parent link="${ns}/base_link"/>
+      <child link="${ns}/${side}_wheel_link"/>
+      <axis xyz="0 1 0"/>
+      <dynamics damping="0.01" friction="0.0"/>
+    </joint>
+
+    <gazebo reference="${ns}/${side}_wheel_link">
+      <mu1>1.25</mu1>
+      <mu2>1.25</mu2>
+      <kp>500000.0</kp>
+      <kd>80.0</kd>
+      <minDepth>0.0005</minDepth>
+      <maxVel>1.0</maxVel>
+    </gazebo>
+  </xacro:macro>
+
+  <xacro:drive_wheel side="left" reflect="1"/>
+  <xacro:drive_wheel side="right" reflect="-1"/>
+
+  <!-- Front and rear low-friction physics support casters -->
+  <xacro:macro name="support_caster" params="pos x_off">
+    <link name="${ns}/${pos}_caster_link">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.025"/>
+        <inertia ixx="0.000002" ixy="0.0" ixz="0.0"
+                 iyy="0.000002" iyz="0.0"
+                 izz="0.000002"/>
+      </inertial>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${caster_r}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${pos}_caster_joint" type="fixed">
+      <origin xyz="${x_off} 0 ${caster_r + 0.0004}" rpy="0 0 0"/>
+      <parent link="${ns}/base_link"/>
+      <child link="${ns}/${pos}_caster_link"/>
+    </joint>
+
+    <gazebo reference="${ns}/${pos}_caster_link">
+      <mu1>0.0</mu1>
+      <mu2>0.0</mu2>
+      <kp>300000.0</kp>
+      <kd>50.0</kd>
+      <minDepth>0.0002</minDepth>
+      <maxVel>1.0</maxVel>
+    </gazebo>
+  </xacro:macro>
+
+  <xacro:support_caster pos="front" x_off="0.075"/>
+  <xacro:support_caster pos="rear" x_off="-0.040"/>
+
+  <!-- Onboard 360-deg 2-D LiDAR optical ray frame at z = 0.180 m (clear above z <= 0.155 m car top) -->
+  <link name="${ns}/laser_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.005"/>
+      <inertia ixx="0.000001" ixy="0.0" ixz="0.0"
+               iyy="0.000001" iyz="0.0"
+               izz="0.000001"/>
+    </inertial>
+  </link>
+
+  <joint name="laser_joint" type="fixed">
+    <origin xyz="0 0 0.180" rpy="0 0 0"/>
+    <parent link="${ns}/base_link"/>
+    <child link="${ns}/laser_link"/>
+  </joint>
+
+  <xacro:if value="${leader_flag}">
+    <gazebo reference="${ns}/base_link">
+      <material>Gazebo/Blue</material>
+      <mu1>0.15</mu1>
+      <mu2>0.15</mu2>
+    </gazebo>
+    <gazebo reference="${ns}/lidar_mesh_link">
+      <material>Gazebo/Turquoise</material>
+    </gazebo>
+  </xacro:if>
+  <xacro:unless value="${leader_flag}">
+    <gazebo reference="${ns}/base_link">
+      <material>Gazebo/Orange</material>
+      <mu1>0.15</mu1>
+      <mu2>0.15</mu2>
+    </gazebo>
+    <gazebo reference="${ns}/lidar_mesh_link">
+      <material>Gazebo/FlatBlack</material>
+    </gazebo>
+  </xacro:unless>
+
+  <!-- Gazebo differential-drive dynamics plugin -->
+  <gazebo>
+    <plugin name="differential_drive_controller" filename="libgazebo_ros_diff_drive.so">
+      <rosDebugLevel>Error</rosDebugLevel>
+      <robotNamespace>/${ns}</robotNamespace>
+      <publishWheelTF>false</publishWheelTF>
+      <publishTf>true</publishTf>
+      <publishOdomTF>true</publishOdomTF>
+      <publishWheelJointState>false</publishWheelJointState>
+      <updateRate>50.0</updateRate>
+      <legacyMode>false</legacyMode>
+      <leftJoint>left_wheel_joint</leftJoint>
+      <rightJoint>right_wheel_joint</rightJoint>
+      <wheelSeparation>${b_track}</wheelSeparation>
+      <wheelDiameter>${2.0 * r_wheel}</wheelDiameter>
+      <broadcastTF>1</broadcastTF>
+      <wheelTorque>8.0</wheelTorque>
+      <wheelAcceleration>0.0</wheelAcceleration>
+      <commandTopic>cmd_vel</commandTopic>
+      <odometryFrame>${ns}/odom</odometryFrame>
+      <odometryTopic>odom</odometryTopic>
+      <odometrySource>$(arg odom_source)</odometrySource>
+      <robotBaseFrame>${ns}/base_link</robotBaseFrame>
+    </plugin>
+  </gazebo>
+
+  <!-- Gazebo onboard 360-deg 2-D ray sensor -->
+  <gazebo reference="${ns}/laser_link">
+    <sensor type="ray" name="lidar_360">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>false</visualize>
+      <update_rate>15.0</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>600</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.141592653589793</min_angle>
+            <max_angle>3.131120678077827</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.11</min>
+          <max>$(arg lidar_max_range)</max>
+          <resolution>0.005</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>$(arg lidar_noise_std)</stddev>
+        </noise>
+      </ray>
+      <plugin name="gazebo_ros_laser" filename="libgazebo_ros_laser.so">
+        <robotNamespace>/${ns}</robotNamespace>
+        <topicName>scan</topicName>
+        <frameName>${ns}/laser_link</frameName>
+      </plugin>
+    </sensor>
+  </gazebo>
+</robot>

@@ -1,0 +1,176 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.40
+      Cell Size: 2.0
+      Class: rviz/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Name: Grid
+      Offset:
+        X: 2.2
+        Y: 0.0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 14
+      Reference Frame: <Fixed Frame>
+    - Alpha: 0.88
+      Class: rviz/Map
+      Color Scheme: map
+      Draw Behind: true
+      Enabled: true
+      Name: StaticMapReference
+      Topic: /map
+    - Class: rviz/MarkerArray
+      Enabled: true
+      Marker Topic: /los_retrieval/markers
+      Name: SmoothLGGTopology
+      Queue Size: 10
+    - Alpha: 1
+      Class: rviz/RobotModel
+      Collision Enabled: false
+      Enabled: true
+      Links:
+        All Links Enabled: true
+      Name: Robot_0_Leader
+      Robot Description: /robot_0/robot_description
+      TF Prefix: ""
+      Update Interval: 0
+      Visual Enabled: true
+    - Alpha: 1
+      Class: rviz/RobotModel
+      Collision Enabled: false
+      Enabled: true
+      Links:
+        All Links Enabled: true
+      Name: Robot_1_Follower
+      Robot Description: /robot_1/robot_description
+      TF Prefix: ""
+      Update Interval: 0
+      Visual Enabled: true
+    - Alpha: 1
+      Class: rviz/RobotModel
+      Collision Enabled: false
+      Enabled: true
+      Links:
+        All Links Enabled: true
+      Name: Robot_2_Follower
+      Robot Description: /robot_2/robot_description
+      TF Prefix: ""
+      Update Interval: 0
+      Visual Enabled: true
+    - Alpha: 1
+      Class: rviz/RobotModel
+      Collision Enabled: false
+      Enabled: true
+      Links:
+        All Links Enabled: true
+      Name: Robot_3_Follower
+      Robot Description: /robot_3/robot_description
+      TF Prefix: ""
+      Update Interval: 0
+      Visual Enabled: true
+    - Alpha: 1
+      Class: rviz/RobotModel
+      Collision Enabled: false
+      Enabled: true
+      Links:
+        All Links Enabled: true
+      Name: Robot_4_Follower
+      Robot Description: /robot_4/robot_description
+      TF Prefix: ""
+      Update Interval: 0
+      Visual Enabled: true
+    - Alpha: 1
+      Class: rviz/RobotModel
+      Collision Enabled: false
+      Enabled: true
+      Links:
+        All Links Enabled: true
+      Name: Robot_5_Follower
+      Robot Description: /robot_5/robot_description
+      TF Prefix: ""
+      Update Interval: 0
+      Visual Enabled: true
+    - Alpha: 1
+      Class: rviz/RobotModel
+      Collision Enabled: false
+      Enabled: true
+      Links:
+        All Links Enabled: true
+      Name: Robot_6_Follower
+      Robot Description: /robot_6/robot_description
+      TF Prefix: ""
+      Update Interval: 0
+      Visual Enabled: true
+    - Alpha: 1
+      Class: rviz/RobotModel
+      Collision Enabled: false
+      Enabled: true
+      Links:
+        All Links Enabled: true
+      Name: Robot_7_Follower
+      Robot Description: /robot_7/robot_description
+      TF Prefix: ""
+      Update Interval: 0
+      Visual Enabled: true
+    - Alpha: 0.90
+      Class: rviz/LaserScan
+      Color: 20; 110; 250
+      Color Transformer: FlatColor
+      Enabled: true
+      Name: Leader_LiDAR
+      Size (m): 0.045
+      Style: Flat Squares
+      Topic: /robot_0/scan
+    - Alpha: 0.90
+      Class: rviz/LaserScan
+      Color: 255; 75; 55
+      Color Transformer: FlatColor
+      Enabled: true
+      Name: Follower1_LiDAR
+      Size (m): 0.045
+      Style: Flat Squares
+      Topic: /robot_1/scan
+  Enabled: true
+  Global Options:
+    Background Color: 245; 247; 250
+    Fixed Frame: map
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+  Value: true
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 24.5
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.06
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Field of View: 0.785398185
+      Focal Point:
+        X: 2.2
+        Y: 0.0
+        Z: 0
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.01
+      Pitch: 1.5697963
+      Target Frame: <Fixed Frame>
+      Yaw: 4.712389
+Window Geometry:
+  Height: 960
+  Width: 1680
+  X: 80
+  Y: 40

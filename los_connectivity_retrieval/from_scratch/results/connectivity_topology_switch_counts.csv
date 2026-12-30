@@ -1,0 +1,11 @@
+topology,seed,switch_events,switched_edge_transitions
+smooth,0,30,32
+smooth,1,28,30
+smooth,2,29,32
+smooth,3,29,31
+smooth,4,31,33
+hard,0,22,23
+hard,1,24,25
+hard,2,22,23
+hard,3,22,23
+hard,4,29,31

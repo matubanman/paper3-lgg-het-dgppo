@@ -1,0 +1,53 @@
+{
+  "template": "framework",
+  "title": "Map-Asymmetric Communication-Free Opportunistic Multi-Robot LOS Retrieval Architecture",
+  "canvas": { "width_in": 11.2, "height_in": 6.4 },
+  "style": "ieee-clean",
+  "nodes": [
+    { "id": "static_occupancy_map", "text": "Static Map M\n30 m x 22 m Grid" },
+    { "id": "leader_offline_planner", "text": "Clearance-Monotone Planner\nPatrol Gamma_c / Return Gamma_r" },
+    { "id": "leader_tangential_pacing", "text": "Path-Locked Tangential CBF\nHeadroom v0 <= 0.72 vmax" },
+    { "id": "leader_unicycle", "text": "Leader Unicycle\n(v0*, omega0)" },
+    { "id": "local_los_lidar_sensing", "text": "Local LOS & C-inf LSE Scan\nSoft-Min c_ij (Delta s = 0.04 m)" },
+    { "id": "ured_velocity_observer", "text": "1. Noise-Matched URED\neps_reg = 0.022 m > 3 sigma_m" },
+    { "id": "smooth_lgg_reconstruction", "text": "2. Smooth LoS-Gabriel\nStateless Weight w_ij in [0, 1]" },
+    { "id": "visibility_pivot_transport", "text": "3. Visibility-Pivot Law\nDoorway Corner Pivot p_ij^vis" },
+    { "id": "diffeomorphic_cbf_qp", "text": "4. 2-D Offset-Point CBF-QP\nCertified (vi*, omegai*)" },
+    { "id": "physical_los_workspace", "text": "Physical LOS Workspace\n90-deg Doorway Corner & Witness m" }
+  ],
+  "groups": [
+    {
+      "id": "leader_layer",
+      "title": "(a) Leader Mission Layer - Offline Map Only (i = 0)",
+      "nodes": ["static_occupancy_map", "leader_offline_planner", "leader_tangential_pacing", "leader_unicycle"]
+    },
+    {
+      "id": "follower_closed_loop",
+      "title": "(b) Map-Free Follower Local Closed Loop (Zero Wireless Packets)",
+      "nodes": ["local_los_lidar_sensing", "ured_velocity_observer", "smooth_lgg_reconstruction", "visibility_pivot_transport", "diffeomorphic_cbf_qp"]
+    },
+    {
+      "id": "corner_inset",
+      "title": "(c) Physical LOS Workspace & Doorway Mechanism",
+      "nodes": ["physical_los_workspace"]
+    }
+  ],
+  "connectors": [
+    { "from": "static_occupancy_map", "to": "leader_offline_planner", "route": "elbow" },
+    { "from": "leader_offline_planner", "to": "leader_tangential_pacing", "route": "elbow" },
+    { "from": "leader_tangential_pacing", "to": "leader_unicycle", "route": "elbow" },
+    { "from": "leader_unicycle", "to": "physical_los_workspace", "label": "Paced Leader", "route": "elbow" },
+    { "from": "physical_los_workspace", "to": "leader_tangential_pacing", "label": "Trailing LOS", "dashed": true, "route": "elbow" },
+    { "from": "physical_los_workspace", "to": "local_los_lidar_sensing", "label": "Physical LOS Scan", "dashed": true, "route": "elbow" },
+    { "from": "local_los_lidar_sensing", "to": "ured_velocity_observer", "route": "elbow" },
+    { "from": "local_los_lidar_sensing", "to": "smooth_lgg_reconstruction", "route": "elbow" },
+    { "from": "ured_velocity_observer", "to": "smooth_lgg_reconstruction", "route": "elbow" },
+    { "from": "ured_velocity_observer", "to": "visibility_pivot_transport", "route": "elbow" },
+    { "from": "ured_velocity_observer", "to": "diffeomorphic_cbf_qp", "route": "elbow" },
+    { "from": "smooth_lgg_reconstruction", "to": "visibility_pivot_transport", "route": "elbow" },
+    { "from": "smooth_lgg_reconstruction", "to": "diffeomorphic_cbf_qp", "label": "1 - w_ij", "dashed": true, "route": "elbow" },
+    { "from": "visibility_pivot_transport", "to": "diffeomorphic_cbf_qp", "route": "elbow" },
+    { "from": "diffeomorphic_cbf_qp", "to": "physical_los_workspace", "route": "elbow" }
+  ],
+  "exports": { "dir": "visio_out", "stem": "fig1_visio_framework" }
+}

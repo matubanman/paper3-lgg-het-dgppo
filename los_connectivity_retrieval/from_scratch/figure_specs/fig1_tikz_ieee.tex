@@ -1,0 +1,350 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{helvet}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,patterns,shapes.geometric}
+
+% ============================================================
+% TUNABLES — IEEE Double-Column Native Print Scale (18.2 cm)
+% ============================================================
+\definecolor{cbAmber}{RGB}{180,83,9}
+\definecolor{cbAmberDark}{RGB}{120,53,15}
+\definecolor{cbAmberFill}{RGB}{255,251,235}
+\definecolor{cbAmberZone}{RGB}{255,253,247}
+\definecolor{cbOrange}{RGB}{222,143,5}
+
+\definecolor{cbBlue}{RGB}{1,115,178}
+\definecolor{cbBlueDark}{RGB}{11,60,93}
+\definecolor{cbBlueFill}{RGB}{242,248,253}
+\definecolor{cbSky}{RGB}{147,197,253}
+
+\definecolor{cbGreen}{RGB}{2,158,115}
+\definecolor{cbGreenDark}{RGB}{6,78,59}
+\definecolor{cbGreenFill}{RGB}{240,253,244}
+
+\definecolor{cbPurple}{RGB}{106,27,154}
+\definecolor{cbPurpleDark}{RGB}{74,20,140}
+\definecolor{cbPurpleFill}{RGB}{250,245,255}
+
+\definecolor{cbCrimson}{RGB}{185,28,28}
+\definecolor{cbCrimsonDark}{RGB}{153,27,27}
+\definecolor{cbCrimsonFill}{RGB}{254,242,242}
+
+\definecolor{cbSlate}{RGB}{51,65,85}
+\definecolor{cbSlateMid}{RGB}{100,116,139}
+\definecolor{cbSlateLight}{RGB}{203,213,225}
+\definecolor{cbZoneBg}{RGB}{248,250,252}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily\fontsize{6.4}{7.6}\selectfont,
+  execArr/.style={-{Latex[length=1.7mm,width=1.25mm]}, draw=cbSlate, line width=0.65pt},
+  fbArr/.style={-{Latex[length=1.7mm,width=1.25mm]}, draw=cbSlateMid, line width=0.62pt, densely dashed},
+  advArr/.style={-{Latex[length=1.7mm,width=1.25mm]}, draw=cbGreen, line width=0.68pt, densely dashed},
+  badge/.style={rounded corners=1.2pt, inner xsep=3pt, inner ysep=1.3pt, font=\sffamily\fontsize{5.8}{6.8}\selectfont}
+]
+
+% Pure white opaque canvas
+\fill[white] (0,0) rectangle (18.20,10.42);
+
+% ============================================================
+% ZONE (a): LEADER MISSION LAYER
+% ============================================================
+\filldraw[fill=cbAmberZone, draw=cbAmber, line width=0.7pt, rounded corners=2.5pt]
+  (0.42,7.96) rectangle (11.58,10.24);
+\node[anchor=north west, text=cbAmberDark, font=\sffamily\bfseries\fontsize{7.1}{8.4}\selectfont]
+  at (0.56,10.14) {(a) Leader Mission Layer $\cdot$ Offline Map Only ($i = 0$)};
+
+% Card A1: Static Map M
+\filldraw[fill=white, draw=cbAmber, line width=0.6pt, rounded corners=1.8pt] (0.58,8.42) rectangle (2.48,9.76);
+\fill[cbAmberFill] (0.60,9.46) rectangle (2.46,9.74);
+\draw[cbAmber!40, line width=0.4pt] (0.58,9.46) -- (2.48,9.46);
+\node[text=cbAmberDark, font=\sffamily\bfseries\fontsize{6.4}{7.4}\selectfont] at (1.53,9.60) {Static Map $M$};
+% Mini occupancy floorplan
+\filldraw[fill=white, draw=cbSlateMid, line width=0.4pt] (0.78,8.80) rectangle (2.28,9.34);
+\fill[cbSlateLight] (0.78,8.80) rectangle (0.98,9.34);
+\fill[cbSlateMid] (1.28,9.04) rectangle (1.35,9.34);
+\fill[cbSlateMid] (1.28,9.04) rectangle (1.58,9.10);
+\fill[cbSlateMid] (1.78,8.80) rectangle (1.85,9.14);
+\draw[cbOrange, densely dashed, line width=0.6pt] (1.08,8.90) -- (1.12,9.22) -- (1.64,9.22) -- (2.10,9.18) -- (2.10,8.90);
+\node[diamond, draw=cbAmberDark, fill=cbOrange, inner sep=0.9pt] at (1.08,8.90) {};
+\node[text=cbAmberDark, font=\sffamily\bfseries\fontsize{5.8}{6.8}\selectfont] at (1.53,8.58) {30\,m $\times$ 22\,m Grid};
+
+% Card A2: Clearance-Monotone Planner
+\filldraw[fill=white, draw=cbAmber, line width=0.6pt, rounded corners=1.8pt] (2.82,8.42) rectangle (5.52,9.76);
+\fill[cbAmberFill] (2.84,9.46) rectangle (5.50,9.74);
+\draw[cbAmber!40, line width=0.4pt] (2.82,9.46) -- (5.52,9.46);
+\node[text=cbAmberDark, font=\sffamily\bfseries\fontsize{6.4}{7.4}\selectfont] at (4.17,9.60) {Clearance-Monotone Planner};
+\node[font=\sffamily\fontsize{5.9}{6.9}\selectfont] at (4.17,9.26) {Bottleneck-First $0.52$--$0.70$\,m};
+\filldraw[fill=cbAmberFill, draw=cbOrange!50, rounded corners=1pt] (3.02,8.86) rectangle (5.32,9.10);
+\draw[-{Latex[length=1.2mm,width=0.9mm]}, cbAmber, line width=0.6pt] (3.14,8.98) -- (4.10,8.98);
+\draw[-{Latex[length=1.2mm,width=0.9mm]}, cbBlue, densely dashed, line width=0.6pt] (4.24,8.98) -- (5.20,8.98);
+\node[badge, fill=cbAmberFill, draw=cbOrange!70, text=cbAmberDark, minimum width=2.36cm] at (4.17,8.61) {Patrol $\Gamma_c$ $\cdot$ Return $\Gamma_r$};
+
+% Card A3: Path-Locked Tangential CBF
+\filldraw[fill=white, draw=cbAmber, line width=0.6pt, rounded corners=1.8pt] (5.86,8.42) rectangle (8.88,9.76);
+\fill[cbAmberFill] (5.88,9.46) rectangle (8.86,9.74);
+\draw[cbAmber!40, line width=0.4pt] (5.86,9.46) -- (8.88,9.46);
+\node[text=cbAmberDark, font=\sffamily\bfseries\fontsize{6.4}{7.4}\selectfont] at (7.37,9.60) {Path-Locked Tangential CBF};
+\node[font=\sffamily\fontsize{5.9}{6.9}\selectfont] at (7.37,9.26) {$\omega_0 = \omega_{\mathrm{path}}\!\cdot\!v_0^* \in [0, v_{0,\mathrm{nom}}]$};
+\filldraw[fill=cbZoneBg, draw=cbSlateLight, line width=0.4pt] (6.12,8.88) rectangle (8.62,9.06);
+\filldraw[fill=cbOrange!35, draw=cbAmber, line width=0.4pt] (6.12,8.88) rectangle (7.92,9.06);
+\draw[cbCrimson, line width=0.65pt] (7.92,8.83) -- (7.92,9.11);
+\node[badge, fill=cbAmberFill, draw=cbOrange!70, text=cbAmberDark, minimum width=2.62cm] at (7.37,8.61) {Headroom $\bar{v}_0 \le 0.72\,v_{\max}$};
+
+% Card A4: Leader Unicycle
+\filldraw[fill=white, draw=cbAmber, line width=0.6pt, rounded corners=1.8pt] (9.22,8.42) rectangle (11.40,9.76);
+\fill[cbAmberFill] (9.24,9.46) rectangle (11.38,9.74);
+\draw[cbAmber!40, line width=0.4pt] (9.22,9.46) -- (11.40,9.46);
+\node[text=cbAmberDark, font=\sffamily\bfseries\fontsize{6.4}{7.4}\selectfont] at (10.31,9.60) {Leader Unicycle};
+\draw[cbSlateMid, densely dashed, line width=0.5pt] (9.46,9.06) -- (11.16,9.06);
+\node[diamond, draw=cbAmberDark, fill=cbOrange, line width=0.55pt, minimum size=3.3mm, inner sep=0pt] (ldiam) at (10.16,9.06) {};
+\draw[-{Latex[length=1.4mm,width=1.0mm]}, cbAmberDark, line width=0.7pt] (ldiam.east) -- (10.92,9.06);
+\node[badge, fill=cbAmberFill, draw=cbOrange!70, text=cbAmberDark, minimum width=1.90cm] at (10.31,8.61) {$\dot{p}_0 = v_0^* t_0,\ \dot{\theta}_0 = \omega_0$};
+
+% ============================================================
+% STRICT AUTHORITY BOUNDARY
+% ============================================================
+\draw[cbCrimson, dashed, line width=0.85pt] (0.42,7.68) -- (11.58,7.68);
+\node[rounded corners=1.5pt, fill=cbCrimsonFill, draw=cbCrimson, line width=0.55pt,
+      text=cbCrimsonDark, font=\sffamily\bfseries\fontsize{6.0}{7.0}\selectfont,
+      inner xsep=6pt, inner ysep=1.8pt] at (6.00,7.68)
+  {STRICT RADIO-SILENT BOUNDARY $\cdot$ Zero Wireless Packets $\cdot$ Followers Map-Free};
+
+% ============================================================
+% ZONE (b): MAP-FREE FOLLOWER LOCAL CLOSED LOOP
+% ============================================================
+\filldraw[fill=cbZoneBg, draw=cbBlue, line width=0.7pt, rounded corners=2.5pt]
+  (0.42,0.78) rectangle (11.58,7.40);
+\node[anchor=north west, text=cbBlueDark, font=\sffamily\bfseries\fontsize{7.1}{8.4}\selectfont]
+  at (0.56,7.30) {(b) Map-Free Follower Local Closed Loop ($i = 1, \dots, N_f$ $\cdot$ No Formation or Parent Tree)};
+
+% Col 1 Top: Local LOS & C^\infty LSE Scan
+\filldraw[fill=white, draw=cbBlue, line width=0.6pt, rounded corners=1.8pt] (0.62,4.20) rectangle (3.06,6.40);
+\fill[cbBlueFill] (0.64,6.08) rectangle (3.04,6.38);
+\draw[cbBlue!30, line width=0.4pt] (0.62,6.08) -- (3.06,6.08);
+\node[text=cbBlueDark, font=\sffamily\bfseries\fontsize{6.4}{7.4}\selectfont] at (1.84,6.23) {Local LOS \& $C^\infty$ LSE Scan};
+\node[font=\sffamily\fontsize{5.9}{6.9}\selectfont] at (1.84,5.84) {Range-Bearing $(\hat{\rho}_{ij}, \hat{\beta}_{ij})$};
+\filldraw[fill=cbZoneBg, draw=cbSlateLight, rounded corners=1pt] (0.80,4.74) rectangle (2.88,5.60);
+\draw[cbSlateMid, line width=0.4pt] (0.92,4.88) -- (2.76,4.88);
+\foreach \x/\h/\col in {1.00/0.22/cbSky!60, 1.25/0.34/cbSky, 1.50/0.58/cbBlue, 1.75/0.52/cbBlue!85, 2.00/0.32/cbSky, 2.25/0.20/cbSky!60, 2.50/0.14/cbBlueFill}{
+  \filldraw[fill=\col, draw=cbBlueDark, line width=0.32pt] (\x,4.88) rectangle (\x+0.17, 4.88+\h);
+}
+\node[badge, fill=cbBlueFill, draw=cbSky, text=cbBlueDark, minimum width=2.18cm] at (1.84,4.44) {Soft-Min $\tilde{c}_{ij}$ ($\Delta s = 0.04$\,m)};
+
+% Col 1 Bottom: 1. Noise-Matched URED
+\filldraw[fill=white, draw=cbBlue, line width=0.6pt, rounded corners=1.8pt] (0.62,1.54) rectangle (3.06,3.80);
+\fill[cbBlueFill] (0.64,3.48) rectangle (3.04,3.78);
+\draw[cbBlue!30, line width=0.4pt] (0.62,3.48) -- (3.06,3.48);
+\node[text=cbBlueDark, font=\sffamily\bfseries\fontsize{6.4}{7.4}\selectfont] at (1.84,3.63) {1. Noise-Matched URED};
+\node[font=\sffamily\fontsize{5.8}{6.8}\selectfont] at (1.84,3.26) {Semi-Implicit Symplectic};
+\node[text=cbBlueDark, font=\sffamily\bfseries\fontsize{5.8}{6.8}\selectfont] at (1.84,2.98) {$\varepsilon_{\mathrm{reg}} = 0.022\,\mathrm{m} > 3\sigma_m$};
+\filldraw[fill=cbZoneBg, draw=cbSlateLight, rounded corners=1pt] (0.80,2.02) rectangle (2.88,2.78);
+\fill[cbBlueFill] (0.90,2.32) rectangle (2.78,2.48);
+\draw[cbSlateMid, densely dashed, line width=0.35pt] (0.90,2.40) -- (2.78,2.40);
+\draw[cbBlue, line width=0.75pt, smooth] plot coordinates {(0.92,2.68) (1.16,2.14) (1.42,2.54) (1.72,2.34) (2.06,2.42) (2.42,2.40) (2.76,2.40)};
+\node[badge, fill=cbBlueFill, draw=cbSky, text=cbBlueDark, minimum width=2.18cm] at (1.84,1.76) {Est.\ $(\hat{r}_{ij}, \hat{s}_{ij})$};
+
+% Col 2: 2. Smooth LoS-Gabriel (Hero)
+\filldraw[fill=white, draw=cbGreen, line width=0.78pt, rounded corners=1.8pt] (3.44,1.82) rectangle (5.88,6.40);
+\fill[cbGreenFill] (3.46,6.08) rectangle (5.86,6.38);
+\draw[cbGreen!35, line width=0.4pt] (3.44,6.08) -- (5.88,6.08);
+\node[text=cbGreenDark, font=\sffamily\bfseries\fontsize{6.4}{7.4}\selectfont] at (4.66,6.23) {2. Smooth LoS-Gabriel};
+\node[font=\sffamily\fontsize{5.9}{6.9}\selectfont] at (4.66,5.82) {Scale-Invariant Stress $s_{ij}$};
+% 3-bar stress comparison
+\filldraw[fill=cbZoneBg, draw=cbSlateLight, rounded corners=1pt] (3.62,4.42) rectangle (5.70,5.60);
+\draw[cbSlate, line width=0.45pt] (3.76,4.60) -- (5.56,4.60);
+\filldraw[fill=cbCrimsonFill, draw=cbCrimson, line width=0.5pt] (3.88,4.60) rectangle (4.28,5.42);
+\filldraw[fill=cbGreenFill, draw=cbGreen, line width=0.5pt] (4.50,4.60) rectangle (4.90,5.12);
+\filldraw[fill=cbGreen!25, draw=cbGreenDark, line width=0.5pt] (5.10,4.60) rectangle (5.44,4.96);
+\draw[cbCrimson, densely dashed, line width=0.4pt] (4.28,5.42) -- (4.70,5.42);
+\draw[cbGreen, line width=0.55pt] (4.70,5.12) -- (4.70,5.42);
+\node[font=\sffamily\fontsize{5.9}{6.9}\selectfont] at (4.66,4.16) {Two-Hop Bridge $s_{imj}^{\mathrm{br}}$};
+% Hermite smoothstep decay
+\filldraw[fill=white, draw=cbGreen!40, rounded corners=1pt] (3.62,2.46) rectangle (5.70,3.90);
+\draw[cbSlateMid, line width=0.4pt] (3.82,2.68) -- (5.54,2.68);
+\draw[cbSlateMid, line width=0.4pt] (3.82,2.68) -- (3.82,3.70);
+\draw[cbGreen, line width=0.85pt] (3.82,3.62) -- (4.38,3.62) .. controls (4.70,3.62) and (4.84,2.72) .. (5.16,2.72) -- (5.50,2.72);
+\fill[cbGreenDark] (4.14,3.62) circle (1.1pt);
+\fill[cbCrimson] (5.28,2.72) circle (1.1pt);
+\node[badge, fill=cbGreenFill, draw=cbGreen!60, text=cbGreenDark, minimum width=2.18cm] at (4.66,2.08) {Stateless Weight $w_{ij} \in [0, 1]$};
+
+% Col 3: 3. Visibility-Pivot Law
+\filldraw[fill=white, draw=cbBlue, line width=0.6pt, rounded corners=1.8pt] (6.26,1.82) rectangle (8.72,6.40);
+\fill[cbBlueFill] (6.28,6.08) rectangle (8.70,6.38);
+\draw[cbBlue!30, line width=0.4pt] (6.26,6.08) -- (8.72,6.08);
+\node[text=cbBlueDark, font=\sffamily\bfseries\fontsize{6.4}{7.4}\selectfont] at (7.49,6.23) {3. Visibility-Pivot Law};
+\node[font=\sffamily\fontsize{5.9}{6.9}\selectfont] at (7.49,5.82) {Protrusion $\Delta c_{ij}^{\mathrm{ncvx}} > \delta_{\mathrm{ncvx}}$};
+% Grazing-LOS micro-schematic
+\filldraw[fill=cbZoneBg, draw=cbSlateLight, rounded corners=1pt] (6.44,2.86) rectangle (8.54,5.56);
+\filldraw[fill=cbSlateLight, draw=cbSlate, line width=0.5pt] (6.56,4.06) rectangle (7.46,4.46);
+\draw[cbCrimson, densely dashed, line width=0.55pt] (6.82,3.16) -- (8.12,5.28);
+\fill[cbCrimson] (7.46,4.42) circle (1.3pt);
+\draw[-{Latex[length=1.1mm,width=0.85mm]}, cbGreen, line width=0.65pt] (7.46,4.42) -- (8.02,4.42);
+\draw[-{Latex[length=1.1mm,width=0.85mm]}, cbOrange, line width=0.65pt] (8.02,4.42) -- (8.02,4.88);
+\node[diamond, draw=cbAmberDark, fill=cbOrange, inner sep=1.1pt] (mpiv) at (8.02,4.98) {};
+\filldraw[fill=cbBlue, draw=cbBlueDark, line width=0.45pt] (6.82,3.16) circle (1.9pt);
+\draw[-{Latex[length=1.2mm,width=0.9mm]}, cbBlue, line width=0.7pt] (6.89,3.24) -- (7.95,4.88);
+\filldraw[fill=cbSky, draw=cbBlue, line width=0.45pt] (8.12,5.28) circle (1.7pt);
+\node[font=\sffamily\fontsize{5.5}{6.5}\selectfont] at (7.49,2.54) {Pivot $p_{ij}^{\mathrm{vis}} = q_{ij}^c + r_{\mathrm{piv}} n_{ij}^c + r_{\mathrm{tan}} t_{ij}^c$};
+\node[badge, fill=cbBlueFill, draw=cbSky, text=cbBlueDark, minimum width=2.20cm] at (7.49,2.08) {Nominal Velocity $u_i^{\mathrm{nom}}$};
+
+% Col 4: 4. 2-D Offset-Point CBF-QP (Hero)
+\filldraw[fill=white, draw=cbPurple, line width=0.78pt, rounded corners=1.8pt] (9.10,1.82) rectangle (11.40,6.40);
+\fill[cbPurpleFill] (9.12,6.08) rectangle (11.38,6.38);
+\draw[cbPurple!35, line width=0.4pt] (9.10,6.08) -- (11.40,6.08);
+\node[text=cbPurpleDark, font=\sffamily\bfseries\fontsize{6.4}{7.4}\selectfont] at (10.25,6.23) {4. 2-D Offset-Point CBF-QP};
+\node[font=\sffamily\fontsize{5.8}{6.8}\selectfont] at (10.25,5.82) {Look-Ahead $q_i = p_i + \ell t_i$};
+\node[text=cbPurpleDark, font=\sffamily\bfseries\fontsize{5.8}{6.8}\selectfont] at (10.25,5.50) {Full-Rank $\det M(\theta_i) = \ell > 0$};
+% 2-D convex feasible velocity polygon
+\filldraw[fill=white, draw=cbPurple!25, rounded corners=1pt] (9.26,2.86) rectangle (11.24,5.24);
+\filldraw[fill=cbZoneBg, draw=cbSlateMid, densely dashed, line width=0.4pt] (9.46,3.08) rectangle (11.04,5.02);
+\draw[cbSlateLight, line width=0.35pt] (9.38,4.05) -- (11.12,4.05);
+\draw[cbSlateLight, line width=0.35pt] (9.96,3.00) -- (9.96,5.10);
+\filldraw[fill=cbPurple!12, draw=cbPurple, line width=0.68pt]
+  (9.62,4.64) -- (10.66,4.82) -- (10.94,4.16) -- (10.62,3.38) -- (9.72,3.54) -- cycle;
+\draw[cbGreen, densely dashed, line width=0.5pt] (10.56,5.00) -- (11.02,3.92);
+\filldraw[fill=white, draw=cbCrimson, line width=0.55pt] (10.92,4.64) circle (1.2pt);
+\draw[cbPurple, densely dotted, line width=0.55pt] (10.92,4.64) -- (10.68,4.50);
+\fill[cbPurple] (10.68,4.50) circle (1.4pt);
+\node[text=cbPurpleDark, font=\sffamily\bfseries\fontsize{5.5}{6.5}\selectfont] at (10.25,2.54) {$\dot{h}_{ij}^a + \gamma_a h_{ij}^a \ge -M_a(1 - w_{ij})$};
+\node[badge, fill=cbPurpleFill, draw=cbPurple!45, text=cbPurpleDark, minimum width=2.04cm] at (10.25,2.08) {Certified $(v_i^*, \omega_i^*)$};
+
+% ============================================================
+% ZONE (c): PHYSICAL LOS WORKSPACE & DOORWAY CORNER MECHANISM
+% ============================================================
+\filldraw[fill=cbZoneBg, draw=cbSlate, line width=0.7pt, rounded corners=2.5pt]
+  (12.66,0.78) rectangle (17.98,10.24);
+\node[anchor=north west, text=cbSlate, font=\sffamily\bfseries\fontsize{7.0}{8.2}\selectfont]
+  at (12.80,10.14) {(c) Physical LOS Workspace \& Doorway Corner Mechanism};
+
+% Geometric Workspace Subframe (#ws)
+\filldraw[fill=white, draw=cbSlateMid, line width=0.55pt, rounded corners=2pt]
+  (12.82,2.84) rectangle (17.82,9.72);
+% Subtle background grid
+\foreach \gx in {14.07, 15.32, 16.57} {\draw[cbZoneBg, line width=0.4pt] (\gx,2.86) -- (\gx,9.70);}
+\foreach \gy in {4.22, 5.60, 6.98, 8.36} {\draw[cbZoneBg, line width=0.4pt] (12.84,\gy) -- (17.80,\gy);}
+
+% 90-degree Nonconvex Wall (corner tip at 14.62, 6.52)
+\fill[cbSlateLight!65] (12.98,5.94) rectangle (14.62,6.56);
+\draw[pattern=north east lines, pattern color=cbSlateMid, draw=cbSlate, line width=0.65pt]
+  (12.98,5.94) rectangle (14.62,6.56);
+\node[fill=white, fill opacity=0.92, text opacity=1, inner xsep=2.5pt, inner ysep=1pt,
+      font=\sffamily\bfseries\fontsize{5.8}{6.8}\selectfont, text=cbSlate] at (13.80,6.25) {90$^\circ$ Nonconvex Wall};
+
+% Opportunistic Discovery Arc around Waiting Follower q (17.04, 8.64)
+\filldraw[fill=cbBlueFill, fill opacity=0.6, draw=cbBlue, densely dashed, line width=0.55pt]
+  (17.04,8.64) circle (0.54cm);
+\filldraw[fill=cbSlateMid, draw=cbSlate, line width=0.55pt, rounded corners=0.6pt]
+  (16.93,8.53) rectangle (17.15,8.75);
+\draw[cbBlue, densely dashed, line width=0.5pt] (15.70,8.40) -- (16.93,8.62);
+\node[text=cbBlueDark, font=\sffamily\bfseries\fontsize{5.6}{6.6}\selectfont] at (16.76,7.92) {Waiting Follower $q$ (Set $\mathcal{D}_q$)};
+
+% Grazing Relaxed Diagonal Chord: Follower (13.68, 3.86) -> Active Target j (15.48, 8.38)
+% At y=6.52, x = 13.68 + 1.80*(2.66/4.52) = 14.74 (1.2 mm outside corner tip 14.62, 6.52!)
+\draw[cbCrimson, dashed, line width=0.72pt] (13.68,3.86) -- (15.48,8.38);
+\node[badge, fill=cbCrimsonFill, draw=cbCrimson, text=cbCrimsonDark] (relpill) at (13.78,5.24) {Relaxed Chord ($w_{ij} \to 0$)};
+\draw[cbCrimson, line width=0.4pt] (relpill.east) -- (14.23,5.24);
+
+% Soft-closest Occlusion Point q_{ij}^c on corner tip (14.62, 6.52)
+\filldraw[fill=cbCrimson, draw=white, line width=0.45pt] (14.62,6.52) circle (1.6pt);
+\node[text=cbCrimsonDark, font=\sffamily\bfseries\fontsize{5.8}{6.8}\selectfont] at (14.04,6.82) {Occlusion $q_{ij}^c$};
+
+% Normal n^c & Tangent t^c to Visibility Pivot p^{vis} (15.16, 7.18)
+\draw[-{Latex[length=1.4mm,width=1.0mm]}, cbGreen, line width=0.72pt] (14.62,6.52) -- (15.16,6.52);
+\draw[-{Latex[length=1.4mm,width=1.0mm]}, cbOrange, line width=0.72pt] (15.16,6.52) -- (15.16,7.06);
+\node[diamond, draw=cbAmberDark, fill=cbOrange, line width=0.5pt, minimum size=2.8mm, inner sep=0pt] (vpiv) at (15.16,7.18) {};
+\node[badge, fill=cbAmberFill, draw=cbOrange, text=cbAmberDark] at (15.62,6.22) {Visibility Pivot $p_{ij}^{\mathrm{vis}}$};
+
+% Geodesic attraction ray from Offset q_i (14.12, 4.20) toward Visibility Pivot
+\draw[cbOrange, densely dashed, line width=0.58pt] (14.12,4.20) -- (15.12,7.06);
+
+% Retained Two-Hop Smooth LGG Bridges: p_i (13.68,3.86) -> m (17.12,5.48) -> j (15.48,8.38)
+\draw[cbGreen, line width=1.15pt] (13.68,3.86) -- (17.12,5.48);
+\draw[cbGreen, line width=1.15pt] (17.12,5.48) -- (15.48,8.38);
+\node[badge, fill=cbGreenFill, draw=cbGreen, text=cbGreenDark] (brpill) at (16.22,4.42) {Retained Bridges ($w_{im} = w_{mj} = 1$)};
+\draw[cbGreen, line width=0.45pt] (15.80,4.58) -- (15.80,4.86);
+
+% Two-Hop Witness m (17.12, 5.48) — label cleanly below circle, zero line contact
+\filldraw[fill=cbGreenFill, draw=cbGreen, line width=0.75pt] (17.12,5.48) circle (0.20cm);
+\fill[cbGreen] (17.12,5.48) circle (1.5pt);
+\node[text=cbGreenDark, font=\sffamily\bfseries\fontsize{5.8}{6.8}\selectfont] at (16.96,5.04) {Two-Hop Witness $m$};
+
+% Active Target j (15.48, 8.38)
+\filldraw[fill=cbAmberFill, draw=cbAmber, line width=0.75pt] (15.48,8.38) circle (0.20cm);
+\node[diamond, fill=cbOrange, inner sep=1.2pt] at (15.48,8.38) {};
+\node[text=cbAmberDark, font=\sffamily\bfseries\fontsize{5.9}{6.9}\selectfont] at (15.48,8.78) {Active Target $j$};
+
+% Follower p_i (13.68, 3.86) & Offset Point q_i (14.12, 4.20)
+\filldraw[fill=cbBlueFill, draw=cbBlue, line width=0.75pt] (13.68,3.86) circle (0.29cm);
+\fill[cbBlueDark] (13.68,3.86) circle (1.4pt);
+\draw[-{Latex[length=1.4mm,width=1.0mm]}, cbPurple, line width=0.8pt] (13.68,3.86) -- (14.08,4.17);
+\filldraw[fill=cbPurple, draw=white, line width=0.4pt] (14.12,4.20) circle (1.6pt);
+\node[text=cbBlueDark, font=\sffamily\bfseries\fontsize{6.0}{7.0}\selectfont] at (13.68,3.36) {Follower $p_i$};
+\node[text=cbPurpleDark, font=\sffamily\bfseries\fontsize{5.8}{6.8}\selectfont] at (15.06,3.96) {Offset $q_i = p_i + \ell t_i$};
+\draw[cbPurple, line width=0.4pt] (14.18,4.16) -- (14.36,4.04);
+
+% Legend Subframe inside Zone (c) — shifted right to x=13.34 leaving dedicated x=13.06 feedback channel
+\filldraw[fill=white, draw=cbSlateMid, line width=0.55pt, rounded corners=2pt]
+  (13.34,0.94) rectangle (17.82,2.68);
+\node[anchor=north west, text=cbSlate, font=\sffamily\bfseries\fontsize{6.2}{7.2}\selectfont]
+  at (13.48,2.58) {Signal \& Edge Legend};
+\draw[cbSlateLight, line width=0.4pt] (13.46,2.28) -- (17.70,2.28);
+\draw[execArr] (13.50,2.02) -- (14.20,2.02);
+\node[anchor=west, font=\sffamily\fontsize{5.8}{6.8}\selectfont] at (14.32,2.02) {Executed Control / Data Flow};
+\draw[advArr] (13.50,1.62) -- (14.20,1.62);
+\node[anchor=west, font=\sffamily\fontsize{5.8}{6.8}\selectfont] at (14.32,1.62) {Witness Relaxation / Advisory};
+\draw[fbArr] (13.50,1.22) -- (14.20,1.22);
+\node[anchor=west, font=\sffamily\fontsize{5.8}{6.8}\selectfont] at (14.32,1.22) {Physical LOS Geometry Feedback};
+
+% ============================================================
+% ALL 15 ORTHOGONAL INTER-MODULE CONNECTIONS
+% ============================================================
+% 1-3. Leader forward chain
+\draw[execArr] (2.48,9.09) -- (2.82,9.09);
+\draw[execArr] (5.52,9.09) -- (5.86,9.09);
+\draw[execArr] (8.88,9.09) -- (9.22,9.09);
+
+% 4. Leader Unicycle -> Physical LOS Workspace (with Paced Leader badge in 1.08 cm white gutter)
+\draw[execArr] (11.40,9.09) -- (12.82,9.09);
+\node[badge, fill=cbAmberFill, draw=cbAmber, text=cbAmberDark] at (12.11,9.38) {Paced Leader};
+
+% 5. Physical LOS Workspace -> Path-Locked Tangential CBF (Trailing LOS feedback above boundary)
+\draw[fbArr] (12.82,8.16) -- (7.37,8.16) -- (7.37,8.42);
+\node[badge, fill=white, draw=cbSlateMid, text=cbSlate] at (9.86,8.16) {Trailing LOS};
+
+% 6. Physical LOS Workspace -> Local LOS Scan (dedicated bottom & outer-left white margin)
+\draw[fbArr] (13.06,2.84) -- (13.06,0.34) -- (0.18,0.34) -- (0.18,5.30) -- (0.62,5.30);
+\node[badge, fill=white, draw=cbSlateMid, text=cbSlate] at (6.62,0.34)
+  {Physical LOS Rays \& Local Range Scan ($\le R_s + r_{\mathrm{probe}}$)};
+
+% 7. Scan -> URED
+\draw[execArr] (1.84,4.20) -- (1.84,3.80);
+
+% 8-9. Scan & URED -> Smooth LGG
+\draw[execArr] (3.06,5.30) -- (3.44,5.30);
+\draw[execArr] (3.06,2.67) -- (3.44,2.67);
+
+% 10-11. URED -> Visibility-Pivot & 2-D Offset-Point CBF-QP (non-crossing bottom buses)
+\draw[execArr] (2.46,1.54) -- (2.46,1.26) -- (7.49,1.26) -- (7.49,1.82);
+\draw[execArr] (1.84,1.54) -- (1.84,1.00) -- (10.25,1.00) -- (10.25,1.82);
+
+% 12. Smooth LGG -> Visibility-Pivot
+\draw[execArr] (5.88,4.11) -- (6.26,4.11);
+
+% 13. Smooth LGG -> 2-D Offset-Point CBF-QP (Witness Relaxation top advisory bus)
+\draw[advArr] (4.66,6.40) -- (4.66,6.74) -- (10.25,6.74) -- (10.25,6.40);
+\node[badge, fill=cbGreenFill, draw=cbGreen, text=cbGreenDark] at (7.46,6.74)
+  {Witness Relaxation $(1 - w_{ij})$};
+
+% 14. Visibility-Pivot -> 2-D Offset-Point CBF-QP
+\draw[execArr] (8.72,4.11) -- (9.10,4.11);
+
+% 15. 2-D Offset-Point CBF-QP -> Physical LOS Workspace
+\draw[execArr] (11.40,4.11) -- (12.82,4.11);
+
+\end{tikzpicture}
+\end{document}

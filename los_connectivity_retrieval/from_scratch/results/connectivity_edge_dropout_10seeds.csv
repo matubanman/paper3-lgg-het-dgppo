@@ -1,0 +1,11 @@
+seed,dropout_window,dropout_edge,dropout_applied,all_discovered,return_physical_connectivity_pct,return_lgg_connectivity_pct,qp_feasible_pct,max_qp_violation
+0,50.0-55.0,"(1, 4)",True,True,100.0,100.0,100.0,0.0
+1,50.0-55.0,"(0, 3)",True,True,100.0,100.0,100.0,0.0
+2,50.0-55.0,"(0, 3)",True,True,100.0,100.0,100.0,0.0
+3,50.0-55.0,"(1, 4)",True,True,100.0,100.0,100.0,0.0
+4,50.0-55.0,"(0, 3)",True,True,100.0,100.0,100.0,0.0
+5,50.0-55.0,"(0, 3)",True,True,100.0,100.0,100.0,0.0
+6,50.0-55.0,"(1, 4)",True,True,100.0,100.0,100.0,1.3877787807814457e-17
+7,50.0-55.0,"(0, 4)",True,True,100.0,100.0,100.0,0.0
+8,50.0-55.0,"(0, 3)",True,True,100.0,100.0,100.0,0.0
+9,50.0-55.0,"(1, 4)",True,True,100.0,100.0,100.0,0.0

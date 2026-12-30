@@ -1,0 +1,1195 @@
+{
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "authors": [
+        "Zavlanos",
+        "Pappas"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E001",
+      "identifiers": {
+        "doi": "10.1109/TRO.2008.2006233",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/TRO.2008.2006233"
+      },
+      "locator": "DOI metadata record 10.1109/TRO.2008.2006233; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Distributed Connectivity Control of Mobile Networks",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2008
+    },
+    {
+      "authors": [
+        "Kan",
+        "Dani",
+        "Shea",
+        "Dixon"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E002",
+      "identifiers": {
+        "doi": "10.1109/TAC.2011.2178883",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/TAC.2011.2178883"
+      },
+      "locator": "DOI metadata record 10.1109/TAC.2011.2178883; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Network Connectivity Preserving Formation Stabilization and Obstacle Avoidance via a Decentralized Controller",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2012
+    },
+    {
+      "authors": [
+        "Poonawala",
+        "Satici",
+        "Eckert",
+        "Spong"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E003",
+      "identifiers": {
+        "doi": "10.1109/TCNS.2014.2378876",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/TCNS.2014.2378876"
+      },
+      "locator": "DOI metadata record 10.1109/TCNS.2014.2378876; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Collision-Free Formation Control with Decentralized Connectivity Preservation for Nonholonomic-Wheeled Mobile Robots",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2015
+    },
+    {
+      "authors": [
+        "Kantaros",
+        "Zavlanos"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E004",
+      "identifiers": {
+        "doi": "10.1109/TAC.2016.2626400",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/TAC.2016.2626400"
+      },
+      "locator": "DOI metadata record 10.1109/TAC.2016.2626400; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Distributed Intermittent Connectivity Control of Mobile Robot Networks",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2017
+    },
+    {
+      "authors": [
+        "Chatzipanagiotis",
+        "Zavlanos"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E005",
+      "identifiers": {
+        "doi": "10.1109/TRO.2016.2593041",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/TRO.2016.2593041"
+      },
+      "locator": "DOI metadata record 10.1109/TRO.2016.2593041; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Distributed Scheduling of Network Connectivity Using Mobile Access Point Robots",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2016
+    },
+    {
+      "authors": [
+        "Yoo",
+        "Park"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E006",
+      "identifiers": {
+        "doi": "10.1109/TCYB.2017.2743690",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/TCYB.2017.2743690"
+      },
+      "locator": "DOI metadata record 10.1109/TCYB.2017.2743690; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Connectivity-Preserving Approach for Distributed Adaptive Synchronized Tracking of Networked Uncertain Nonholonomic Mobile Robots",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2018
+    },
+    {
+      "authors": [
+        "Chen",
+        "Zhou",
+        "Sun",
+        "Zhang"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E007",
+      "identifiers": {
+        "doi": "10.1109/JSYST.2023.3264297",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/JSYST.2023.3264297"
+      },
+      "locator": "DOI metadata record 10.1109/JSYST.2023.3264297; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Collision-Free Formation Control With Global Network Integrity Maintenance via Preserving Induced-Subgraph Connectivity",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2023
+    },
+    {
+      "authors": [
+        "Chen",
+        "Zou",
+        "Xiang"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E008",
+      "identifiers": {
+        "doi": "10.1109/TSMC.2024.3458465",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/TSMC.2024.3458465"
+      },
+      "locator": "DOI metadata record 10.1109/TSMC.2024.3458465; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Event-Triggered Connectivity-Preserving Formation Control of Heterogeneous Multiple USVs",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2024
+    },
+    {
+      "authors": [
+        "Boldrer",
+        "Bevilacqua",
+        "Palopoli",
+        "Fontanelli"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E009",
+      "identifiers": {
+        "doi": "10.1109/LRA.2021.3061072",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/LRA.2021.3061072"
+      },
+      "locator": "DOI metadata record 10.1109/LRA.2021.3061072; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Graph Connectivity Control of a Mobile Robot Network With Mixed Dynamic Multi-Tasks",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2021
+    },
+    {
+      "authors": [
+        "Dong"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E010",
+      "identifiers": {
+        "doi": "10.1080/00207179.2017.1285055",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1080/00207179.2017.1285055"
+      },
+      "locator": "DOI metadata record 10.1080/00207179.2017.1285055; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Rendezvous with connectivity preservation for multi-robot systems with an unknown leader",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2018
+    },
+    {
+      "authors": [
+        "Lalish",
+        "Morgansen"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E011",
+      "identifiers": {
+        "doi": "10.1007/s10514-011-9267-7",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1007/s10514-011-9267-7"
+      },
+      "locator": "DOI metadata record 10.1007/s10514-011-9267-7; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Distributed reactive collision avoidance",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2012
+    },
+    {
+      "authors": [
+        "Claes",
+        "Tuyls"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E012",
+      "identifiers": {
+        "doi": "10.1007/s10514-018-9726-5",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1007/s10514-018-9726-5"
+      },
+      "locator": "DOI metadata record 10.1007/s10514-018-9726-5; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Multi robot collision avoidance in a shared workspace",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2018
+    },
+    {
+      "authors": [
+        "Johnson"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E013",
+      "identifiers": {
+        "doi": "10.1007/s10514-018-9743-4",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1007/s10514-018-9743-4"
+      },
+      "locator": "DOI metadata record 10.1007/s10514-018-9743-4; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "On the relationship between dynamics and complexity in multi-agent collision avoidance",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2018
+    },
+    {
+      "authors": [
+        "Zhu",
+        "Brito",
+        "Alonso-Mora"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E014",
+      "identifiers": {
+        "doi": "10.1007/s10514-021-10029-2",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1007/s10514-021-10029-2"
+      },
+      "locator": "DOI metadata record 10.1007/s10514-021-10029-2; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Decentralized probabilistic multi-robot collision avoidance using buffered uncertainty-aware Voronoi cells",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Serra-Gómez",
+        "Zhu",
+        "Brito",
+        "Böhmer",
+        "Alonso-Mora"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E015",
+      "identifiers": {
+        "doi": "10.1007/s10514-023-10127-3",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1007/s10514-023-10127-3"
+      },
+      "locator": "DOI metadata record 10.1007/s10514-023-10127-3; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Learning scalable and efficient communication policies for multi-robot collision avoidance",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2023
+    },
+    {
+      "authors": [
+        "Rashid",
+        "Ali",
+        "Frasca",
+        "Fortuna"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E016",
+      "identifiers": {
+        "doi": "10.1016/j.robot.2012.07.006",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1016/j.robot.2012.07.006"
+      },
+      "locator": "DOI metadata record 10.1016/j.robot.2012.07.006; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Multi-robot collision-free navigation based on reciprocal orientation",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2012
+    },
+    {
+      "authors": [
+        "Ali",
+        "Rashid",
+        "Frasca",
+        "Fortuna"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E017",
+      "identifiers": {
+        "doi": "10.1016/j.robot.2015.10.010",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1016/j.robot.2015.10.010"
+      },
+      "locator": "DOI metadata record 10.1016/j.robot.2015.10.010; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "An algorithm for multi-robot collision-free navigation based on shortest distance",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2016
+    },
+    {
+      "authors": [
+        "Zheng",
+        "Li"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E018",
+      "identifiers": {
+        "doi": "10.1109/LRA.2024.3358623",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/LRA.2024.3358623"
+      },
+      "locator": "DOI metadata record 10.1109/LRA.2024.3358623; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "MCCA: A Decentralized Method for Collision and Deadlock Avoidance With Nonholonomic Robots",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2024
+    },
+    {
+      "authors": [
+        "Indelman"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E019",
+      "identifiers": {
+        "doi": "10.1007/s10514-017-9620-6",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1007/s10514-017-9620-6"
+      },
+      "locator": "DOI metadata record 10.1007/s10514-017-9620-6; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Cooperative multi-robot belief space planning for autonomous navigation in unknown environments",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2018
+    },
+    {
+      "authors": [
+        "Xia",
+        "Deng",
+        "Pan",
+        "Zhang",
+        "Duan",
+        "Zhou",
+        "Cheng"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E020",
+      "identifiers": {
+        "doi": "10.1109/LRA.2023.3326656",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/LRA.2023.3326656"
+      },
+      "locator": "DOI metadata record 10.1109/LRA.2023.3326656; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "RELINK: Real-Time Line-of-Sight-Based Deployment Framework of Multi-Robot for Maintaining a Communication Network",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2023
+    },
+    {
+      "authors": [
+        "Cai",
+        "Wu",
+        "Deng"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E021",
+      "identifiers": {
+        "doi": "10.1109/ACCESS.2017.2708422",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/ACCESS.2017.2708422"
+      },
+      "locator": "DOI metadata record 10.1109/ACCESS.2017.2708422; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Distributed Global Connectivity Maintenance and Control of Multi-Robot Networks",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2017
+    },
+    {
+      "authors": [
+        "Murayama",
+        "Iwasaki"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E022",
+      "identifiers": {
+        "doi": "10.20965/jrm.2023.p1028",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.20965/jrm.2023.p1028"
+      },
+      "locator": "DOI metadata record 10.20965/jrm.2023.p1028; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Bi-Connectivity Control for Multi-Robot Network Considering Line-of-Sight Communication",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2023
+    },
+    {
+      "authors": [
+        "Shetty",
+        "Hussain,",
+        "Gao"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E023",
+      "identifiers": {
+        "doi": "10.33012/navi.552",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.33012/navi.552"
+      },
+      "locator": "DOI metadata record 10.33012/navi.552; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Decentralized Connectivity Maintenance for Multi-Robot Systems Under Motion and Sensing Uncertainties",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2023
+    },
+    {
+      "authors": [
+        "Abu-Aisheh",
+        "Bronzino",
+        "Salaün",
+        "Watteyne"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E024",
+      "identifiers": {
+        "doi": "10.3390/s22239042",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.3390/s22239042"
+      },
+      "locator": "DOI metadata record 10.3390/s22239042; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "CARA: Connectivity-Aware Relay Algorithm for Multi-Robot Expeditions",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Tardós",
+        "Aragues",
+        "Sagüés",
+        "Rubio"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E025",
+      "identifiers": {
+        "doi": "10.3390/s18030927",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.3390/s18030927"
+      },
+      "locator": "DOI metadata record 10.3390/s18030927; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Simultaneous Deployment and Tracking Multi-Robot Strategies with Connectivity Maintenance",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2018
+    },
+    {
+      "authors": [
+        "Park",
+        "Yoo"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E026",
+      "identifiers": {
+        "doi": "10.1016/j.eswa.2021.114589",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1016/j.eswa.2021.114589"
+      },
+      "locator": "DOI metadata record 10.1016/j.eswa.2021.114589; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Connectivity-maintaining obstacle avoidance approach for leader-follower formation tracking of uncertain multiple nonholonomic mobile robots",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2021
+    },
+    {
+      "authors": [
+        "Hosseinzadeh Yamchi",
+        "Mahboobi Esfanjani"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E027",
+      "identifiers": {
+        "doi": "10.1017/S0263574716000102",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1017/S0263574716000102"
+      },
+      "locator": "DOI metadata record 10.1017/S0263574716000102; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Formation control of networked mobile robots with guaranteed obstacle and collision avoidance",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2017
+    },
+    {
+      "authors": [
+        "Tan",
+        "Dimarogonas"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E028",
+      "identifiers": {
+        "doi": "10.1109/LCSYS.2021.3133802",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/LCSYS.2021.3133802"
+      },
+      "locator": "DOI metadata record 10.1109/LCSYS.2021.3133802; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Distributed Implementation of Control Barrier Functions for Multi-agent Systems",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Glotfelter",
+        "Cortes",
+        "Egerstedt"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E029",
+      "identifiers": {
+        "doi": "10.1109/LCSYS.2017.2710943",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/LCSYS.2017.2710943"
+      },
+      "locator": "DOI metadata record 10.1109/LCSYS.2017.2710943; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Nonsmooth Barrier Functions With Applications to Multi-Robot Systems",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2017
+    },
+    {
+      "authors": [
+        "Lindemann",
+        "Dimarogonas"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E030",
+      "identifiers": {
+        "doi": "10.1109/LCSYS.2019.2917975",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/LCSYS.2019.2917975"
+      },
+      "locator": "DOI metadata record 10.1109/LCSYS.2019.2917975; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Control Barrier Functions for Multi-Agent Systems Under Conflicting Local Signal Temporal Logic Tasks",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2019
+    },
+    {
+      "authors": [
+        "Gonçalves",
+        "Chaikalis",
+        "Tzes",
+        "Khorrami"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E031",
+      "identifiers": {
+        "doi": "10.1016/j.robot.2023.104601",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1016/j.robot.2023.104601"
+      },
+      "locator": "DOI metadata record 10.1016/j.robot.2023.104601; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Safe multi-agent drone control using control barrier functions and acceleration fields",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2024
+    },
+    {
+      "authors": [
+        "Emam",
+        "Notomista",
+        "Glotfelter",
+        "Kira",
+        "Egerstedt"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E032",
+      "identifiers": {
+        "doi": "10.1109/LRA.2022.3216996",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/LRA.2022.3216996"
+      },
+      "locator": "DOI metadata record 10.1109/LRA.2022.3216996; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Safe Reinforcement Learning Using Robust Control Barrier Functions",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2025
+    },
+    {
+      "authors": [
+        "Cohen",
+        "Belta"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E033",
+      "identifiers": {
+        "doi": "10.1016/j.automatica.2022.110684",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1016/j.automatica.2022.110684"
+      },
+      "locator": "DOI metadata record 10.1016/j.automatica.2022.110684; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Safe exploration in model-based reinforcement learning using control barrier functions",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2023
+    },
+    {
+      "authors": [
+        "Brunke",
+        "Greeff",
+        "Hall",
+        "Yuan",
+        "Zhou",
+        "Panerati",
+        "Schoellig"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E034",
+      "identifiers": {
+        "doi": "10.1146/annurev-control-042920-020211",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1146/annurev-control-042920-020211"
+      },
+      "locator": "DOI metadata record 10.1146/annurev-control-042920-020211; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Safe Learning in Robotics: From Learning-Based Control to Safe Reinforcement Learning",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Liu",
+        "Liu",
+        "Yu"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E035",
+      "identifiers": {
+        "doi": "10.1016/j.ins.2024.121567",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1016/j.ins.2024.121567"
+      },
+      "locator": "DOI metadata record 10.1016/j.ins.2024.121567; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Safe robust multi-agent reinforcement learning with neural control barrier functions and safety attention mechanism",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2025
+    },
+    {
+      "authors": [
+        "Marzari",
+        "Trotti",
+        "Marchesini",
+        "Farinelli"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E036",
+      "identifiers": {
+        "doi": "10.1109/LRA.2025.3596431",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/LRA.2025.3596431"
+      },
+      "locator": "DOI metadata record 10.1109/LRA.2025.3596431; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Designing Control Barrier Function via Probabilistic Enumeration for Safe Reinforcement Learning Navigation",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2025
+    },
+    {
+      "authors": [
+        "Hou",
+        "Liu",
+        "Knoll"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E037",
+      "identifiers": {
+        "doi": "10.1109/TIV.2024.3463468",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/TIV.2024.3463468"
+      },
+      "locator": "DOI metadata record 10.1109/TIV.2024.3463468; full-text locator pending",
+      "source_type": "journal_article",
+      "title": "Safe Reinforcement Learning for Autonomous Driving by Using Disturbance-Observer-Based Control Barrier Functions",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2025
+    },
+    {
+      "authors": [
+        "Liang",
+        "Shen",
+        "Li",
+        "Yang"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E038",
+      "identifiers": {
+        "doi": "10.1109/TCYB.2025.3632269",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/TCYB.2025.3632269"
+      },
+      "locator": "IEEE Transactions on Cybernetics, vol. 56, no. 3, 2026; local extracted text liang_page_1.txt--liang_page_14.txt; human author sign-off pending",
+      "source_type": "journal_article",
+      "title": "Leader-Steered Rigid Formation Control With Visibility Maintenance for Multiple Nonholonomic Mobile Robots",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Cruz-Zavala",
+        "Moreno",
+        "Fridman"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E039",
+      "identifiers": {
+        "doi": "10.1109/TAC.2011.2164920",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.1109/TAC.2011.2164920"
+      },
+      "locator": "IEEE Transactions on Automatic Control, vol. 56, no. 11, pp. 2727--2733, 2011; full-text human verification pending",
+      "source_type": "journal_article",
+      "title": "Uniform Robust Exact Differentiator",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2011
+    },
+    {
+      "authors": [
+        "Kassis",
+        "Agarwal",
+        "He",
+        "Patel",
+        "Brueckner"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E040",
+      "identifiers": {
+        "doi": "10.48550/arXiv.2609.00065",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://doi.org/10.48550/arXiv.2609.00065"
+      },
+      "locator": "arXiv:2609.00065; local procedural workflow from_scratch/skills/scientific-writing/SKILL.md",
+      "source_type": "preprint",
+      "title": "Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Local Study Artifact"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E101",
+      "identifiers": {
+        "doi": "",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": ""
+      },
+      "locator": "from_scratch/src/connectivity_retrieval_sim.py; from_scratch/src/los_scene_sim.py; from_scratch/src/mission_scene.py",
+      "source_type": "software",
+      "title": "Frozen Four-Module Witness-Relaxed Diffeomorphic LOS Retrieval Simulator and Controller",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Local Study Artifact"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E102",
+      "identifiers": {
+        "doi": "",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": ""
+      },
+      "locator": "from_scratch/formal_connectivity_theory.md; from_scratch/theorem_proofs_full_draft.md; from_scratch/results/lgg_component_equivalence_report.json",
+      "source_type": "report",
+      "title": "Formal Mathematical Proofs and 900-Frame Component-Equivalence Audit Record",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Local Study Artifact"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E103",
+      "identifiers": {
+        "doi": "",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": ""
+      },
+      "locator": "from_scratch/results/connectivity_open_20seeds.csv; from_scratch/results/connectivity_open_20seeds_summary.json",
+      "source_type": "dataset",
+      "title": "Twenty-Seed Open-Region Retrieval Benchmark Dataset and Summary Statistics",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Local Study Artifact"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E104",
+      "identifiers": {
+        "doi": "",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": ""
+      },
+      "locator": "from_scratch/results/connectivity_obstacles_20seeds.csv; from_scratch/results/connectivity_obstacles_20seeds_summary.json",
+      "source_type": "dataset",
+      "title": "Twenty-Seed Sparse Nonconvex Obstacle Stress Benchmark Dataset and Summary Statistics",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Local Study Artifact"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E105",
+      "identifiers": {
+        "doi": "",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": ""
+      },
+      "locator": "from_scratch/results/connectivity_office_10seeds.csv; from_scratch/results/connectivity_office_10seeds_summary.json",
+      "source_type": "dataset",
+      "title": "Ten-Seed Full-Scale Mapped Office Building Multi-Hop Retrieval Dataset and Summary Statistics",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Local Study Artifact"
+      ],
+      "confidentiality": "public",
+      "evidence_id": "E106",
+      "identifiers": {
+        "doi": "",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": ""
+      },
+      "locator": "from_scratch/results/connectivity_noise_sweep.csv; from_scratch/results/connectivity_team_size_sweep.csv; from_scratch/results/connectivity_topology_ablation_summary.json; from_scratch/results/connectivity_edge_dropout_10seeds.csv",
+      "source_type": "dataset",
+      "title": "Sensor-Noise Sweep, Team-Size Scalability, Topology-Switching Ablation, and Redundant-Edge Dropout Datasets",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": 2026
+    }
+  ]
+}

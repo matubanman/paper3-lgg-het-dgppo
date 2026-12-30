@@ -1,0 +1,237 @@
+{
+  "schema": "academic-figure/FigurePlan@1",
+  "source_revision": "paper3-from_scratch-frozen-4module-2026-12-29",
+  "venue": "IEEE Transactions (Two-Column Journal Format: 88.9 mm single-column, 181.9 mm double-column)",
+  "sources": [
+    "from_scratch/manuscript_en_draft.md",
+    "from_scratch/src/connectivity_retrieval_sim.py",
+    "from_scratch/src/los_scene_sim.py",
+    "from_scratch/src/mission_scene.py",
+    "from_scratch/experimental_statistics_report.md"
+  ],
+  "figures": [
+    {
+      "figure_id": "fig1",
+      "figure_type": "Overall Framework",
+      "priority": "must",
+      "communication_goal": "Show how the map-asymmetric leader layer and the four-module map-free, communication-free follower closed loop interact solely through physical line-of-sight geometry to release corner chords and certify full-rank nonholonomic safety.",
+      "claim_scope": [
+        "Asymmetric offline map boundary for Leader 0 versus map-free, wireless-free local loop for Followers 1..N_f",
+        "Coupling of noise-matched URED, stateless Smooth LoS-Gabriel weights, doorway visibility-pivot transport, and witness-relaxed 2-D offset-point CBF-QP"
+      ],
+      "hero_element": "layered_boundary",
+      "required_nodes": [
+        "static_occupancy_map",
+        "leader_offline_planner",
+        "leader_tangential_pacing",
+        "local_los_lidar_sensing",
+        "ured_velocity_observer",
+        "smooth_lgg_reconstruction",
+        "visibility_pivot_transport",
+        "diffeomorphic_cbf_qp",
+        "physical_los_workspace"
+      ],
+      "required_connections": [
+        "static_occupancy_map -> leader_offline_planner: executed",
+        "leader_offline_planner -> leader_tangential_pacing: executed",
+        "leader_tangential_pacing -> physical_los_workspace: executed",
+        "physical_los_workspace -> leader_tangential_pacing: feedback",
+        "physical_los_workspace -> local_los_lidar_sensing: feedback",
+        "local_los_lidar_sensing -> ured_velocity_observer: executed",
+        "local_los_lidar_sensing -> smooth_lgg_reconstruction: executed",
+        "ured_velocity_observer -> smooth_lgg_reconstruction: executed",
+        "ured_velocity_observer -> visibility_pivot_transport: executed",
+        "smooth_lgg_reconstruction -> visibility_pivot_transport: executed",
+        "smooth_lgg_reconstruction -> diffeomorphic_cbf_qp: advisory",
+        "visibility_pivot_transport -> diffeomorphic_cbf_qp: executed",
+        "ured_velocity_observer -> diffeomorphic_cbf_qp: executed",
+        "diffeomorphic_cbf_qp -> physical_los_workspace: executed"
+      ],
+      "authority_boundaries": [
+        "Strict Radio-Silent & Map-Asymmetric Boundary separating Leader Mission Layer from Map-Free Follower Local Closed Loop"
+      ],
+      "secondary_context": [
+        "Geometric inset illustrating 90-degree doorway chord relaxation via two-hop witness m, visibility pivot, and look-ahead offset point"
+      ],
+      "forbidden_claims": [
+        "Wireless packet exchange",
+        "Follower access to static map",
+        "Reinforcement learning policy in loop",
+        "Hardware experiment certification"
+      ],
+      "forbidden_connections": [
+        "static_occupancy_map -> local_los_lidar_sensing",
+        "static_occupancy_map -> visibility_pivot_transport",
+        "leader_offline_planner -> visibility_pivot_transport",
+        "leader_tangential_pacing -> diffeomorphic_cbf_qp"
+      ],
+      "aspect_ratio": "21:9",
+      "final_width_mm": 181.9,
+      "style_profile_hint": null,
+      "reference_assets": [],
+      "open_questions": [
+        "Select target visual style preset in fig-draw style menu before rendering"
+      ],
+      "confidence": "high",
+      "review_status": "pending"
+    },
+    {
+      "figure_id": "fig2",
+      "figure_type": "Data Behavior",
+      "priority": "must",
+      "communication_goal": "Demonstrate over four mission timestamps in nonconvex obstacles that high-stress diagonal physical LOS chords relax smoothly once two-hop corner witnesses form lower-stress bridges.",
+      "claim_scope": [
+        "Stateless Smooth LoS-Gabriel chord relaxation and Theorem 1 component preservation on Seed-0 nonconvex obstacle trajectory"
+      ],
+      "hero_element": "storyboard",
+      "required_nodes": [
+        "panel_t4_discovery",
+        "panel_t22_corner_relay",
+        "panel_t45_turnaround",
+        "panel_t74_return"
+      ],
+      "required_connections": [],
+      "authority_boundaries": [],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "Stored parent-child spanning tree"
+      ],
+      "forbidden_connections": [],
+      "aspect_ratio": "4:1",
+      "final_width_mm": 181.9,
+      "style_profile_hint": "scientific-visualization (Matplotlib vector PDF)",
+      "reference_assets": [
+        "from_scratch/results/connectivity_topology_snapshots.pdf"
+      ],
+      "open_questions": [],
+      "confidence": "high",
+      "review_status": "confirmed"
+    },
+    {
+      "figure_id": "fig3_fig4",
+      "figure_type": "Comparison/Ablation",
+      "priority": "strong",
+      "communication_goal": "Quantify 20-seed open-region network spread and final recovery cohesion against transport-only alongside time-domain ISS tracking/recovery contraction and URED velocity RMSE.",
+      "claim_scope": [
+        "20-seed open benchmark distributions (Mean +- SD) and Seed-0 time-domain transport/observer diagnostics"
+      ],
+      "hero_element": "comparison_grid",
+      "required_nodes": [
+        "open_20seeds_summary",
+        "convergence_ured_diagnostic"
+      ],
+      "required_connections": [],
+      "authority_boundaries": [],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "Population-level inferential p-value claims"
+      ],
+      "forbidden_connections": [],
+      "aspect_ratio": "3:2",
+      "final_width_mm": 88.9,
+      "style_profile_hint": "scientific-visualization (Matplotlib vector PDF)",
+      "reference_assets": [
+        "from_scratch/results/connectivity_open_20seeds_summary.pdf",
+        "from_scratch/results/connectivity_convergence_diagnostic.pdf"
+      ],
+      "open_questions": [],
+      "confidence": "high",
+      "review_status": "confirmed"
+    },
+    {
+      "figure_id": "fig5",
+      "figure_type": "Data Behavior",
+      "priority": "must",
+      "communication_goal": "Show strictly positive wall body clearance and inter-robot separation across all 20 nonconvex obstacle seeds alongside honest conditional 98.97% zero-slack QP feasibility and peak slack residuals.",
+      "claim_scope": [
+        "20-seed nonconvex obstacle safety margins and conditional 2-D CBF-QP feasibility diagnostics"
+      ],
+      "hero_element": "comparison_grid",
+      "required_nodes": [
+        "wall_margin_panel",
+        "robot_margin_panel",
+        "qp_feasibility_panel",
+        "qp_slack_panel"
+      ],
+      "required_connections": [],
+      "authority_boundaries": [],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "100% unconditional zero-slack feasibility in obstacles"
+      ],
+      "forbidden_connections": [],
+      "aspect_ratio": "4:3",
+      "final_width_mm": 88.9,
+      "style_profile_hint": "scientific-visualization (Matplotlib vector PDF)",
+      "reference_assets": [
+        "from_scratch/results/connectivity_obstacles_20seeds_summary.pdf"
+      ],
+      "open_questions": [],
+      "confidence": "high",
+      "review_status": "confirmed"
+    },
+    {
+      "figure_id": "fig6",
+      "figure_type": "Comparison/Ablation",
+      "priority": "must",
+      "communication_goal": "Contrast 100% discovery, 100% patrol/return LOS connectivity, and zero-collision margins of the proposed four-module controller against the 0% return-connectivity collapse of transport-only across 10 seeds in the 30 m x 22 m mapped office.",
+      "claim_scope": [
+        "10-seed 30 m x 22 m mapped office retrieval trajectories, comparative task/connectivity bars, and per-seed safety margins"
+      ],
+      "hero_element": "comparison_grid",
+      "required_nodes": [
+        "office_spatial_trajectories",
+        "office_10seed_comparison_bars",
+        "office_per_seed_safety_margins"
+      ],
+      "required_connections": [],
+      "authority_boundaries": [],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "Unconditional zero-slack invariance inside 0.52-0.70 m single-file doorways"
+      ],
+      "forbidden_connections": [],
+      "aspect_ratio": "21:9",
+      "final_width_mm": 181.9,
+      "style_profile_hint": "scientific-visualization (Matplotlib vector PDF)",
+      "reference_assets": [
+        "from_scratch/results/connectivity_office_retrieval_figure.pdf"
+      ],
+      "open_questions": [],
+      "confidence": "high",
+      "review_status": "confirmed"
+    },
+    {
+      "figure_id": "fig7",
+      "figure_type": "Data Behavior",
+      "priority": "strong",
+      "communication_goal": "Report sensitivity across 0x-3x sensor noise and 2-6 follower team sizes on four aligned single-scale panels without dual y-axes.",
+      "claim_scope": [
+        "Noise sweep (4 scales x 5 seeds) and team-size sweep (5 sizes x 5 seeds)"
+      ],
+      "hero_element": "comparison_grid",
+      "required_nodes": [
+        "noise_vs_feasibility",
+        "noise_vs_ured_rmse",
+        "team_vs_discovery",
+        "team_vs_diameter"
+      ],
+      "required_connections": [],
+      "authority_boundaries": [],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "Scalability beyond tested team sizes or unbounded noise"
+      ],
+      "forbidden_connections": [],
+      "aspect_ratio": "4:3",
+      "final_width_mm": 88.9,
+      "style_profile_hint": "scientific-visualization (Matplotlib vector PDF)",
+      "reference_assets": [
+        "from_scratch/results/connectivity_sweeps_combined.pdf"
+      ],
+      "open_questions": [],
+      "confidence": "high",
+      "review_status": "confirmed"
+    }
+  ]
+}

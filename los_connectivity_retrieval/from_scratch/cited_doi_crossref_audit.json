@@ -1,0 +1,242 @@
+[
+  {
+    "source_id": "L01",
+    "doi": "10.1109/TRO.2008.2006233",
+    "http_ok": true,
+    "crossref_title": "Distributed Connectivity Control of Mobile Networks",
+    "journal": "IEEE Transactions on Robotics",
+    "year": 2008
+  },
+  {
+    "source_id": "L02",
+    "doi": "10.1109/TAC.2011.2178883",
+    "http_ok": true,
+    "crossref_title": "Network Connectivity Preserving Formation Stabilization and Obstacle Avoidance via a Decentralized Controller",
+    "journal": "IEEE Transactions on Automatic Control",
+    "year": 2012
+  },
+  {
+    "source_id": "L03",
+    "doi": "10.1109/TCNS.2014.2378876",
+    "http_ok": true,
+    "crossref_title": "Collision-Free Formation Control with Decentralized Connectivity Preservation for Nonholonomic-Wheeled Mobile Robots",
+    "journal": "IEEE Transactions on Control of Network Systems",
+    "year": 2015
+  },
+  {
+    "source_id": "L04",
+    "doi": "10.1109/TAC.2016.2626400",
+    "http_ok": true,
+    "crossref_title": "Distributed Intermittent Connectivity Control of Mobile Robot Networks",
+    "journal": "IEEE Transactions on Automatic Control",
+    "year": 2017
+  },
+  {
+    "source_id": "L05",
+    "doi": "10.1109/TRO.2016.2593041",
+    "http_ok": true,
+    "crossref_title": "Distributed Scheduling of Network Connectivity Using Mobile Access Point Robots",
+    "journal": "IEEE Transactions on Robotics",
+    "year": 2016
+  },
+  {
+    "source_id": "L06",
+    "doi": "10.1109/TCYB.2017.2743690",
+    "http_ok": true,
+    "crossref_title": "Connectivity-Preserving Approach for Distributed Adaptive Synchronized Tracking of Networked Uncertain Nonholonomic Mobile Robots",
+    "journal": "IEEE Transactions on Cybernetics",
+    "year": 2018
+  },
+  {
+    "source_id": "L07",
+    "doi": "10.1109/JSYST.2023.3264297",
+    "http_ok": true,
+    "crossref_title": "Collision-Free Formation Control With Global Network Integrity Maintenance via Preserving Induced-Subgraph Connectivity",
+    "journal": "IEEE Systems Journal",
+    "year": 2023
+  },
+  {
+    "source_id": "L08",
+    "doi": "10.1109/TSMC.2024.3458465",
+    "http_ok": true,
+    "crossref_title": "Event-Triggered Connectivity-Preserving Formation Control of Heterogeneous Multiple USVs",
+    "journal": "IEEE Transactions on Systems, Man, and Cybernetics: Systems",
+    "year": 2024
+  },
+  {
+    "source_id": "L09",
+    "doi": "10.1109/LRA.2021.3061072",
+    "http_ok": true,
+    "crossref_title": "Graph Connectivity Control of a Mobile Robot Network With Mixed Dynamic Multi-Tasks",
+    "journal": "IEEE Robotics and Automation Letters",
+    "year": 2021
+  },
+  {
+    "source_id": "L10",
+    "doi": "10.1080/00207179.2017.1285055",
+    "http_ok": true,
+    "crossref_title": "Rendezvous with connectivity preservation for multi-robot systems with an unknown leader",
+    "journal": "International Journal of Control",
+    "year": 2018
+  },
+  {
+    "source_id": "L11",
+    "doi": "10.1007/s10514-011-9267-7",
+    "http_ok": true,
+    "crossref_title": "Distributed reactive collision avoidance",
+    "journal": "Autonomous Robots",
+    "year": 2012
+  },
+  {
+    "source_id": "L12",
+    "doi": "10.1007/s10514-018-9726-5",
+    "http_ok": true,
+    "crossref_title": "Multi robot collision avoidance in a shared workspace",
+    "journal": "Autonomous Robots",
+    "year": 2018
+  },
+  {
+    "source_id": "L14",
+    "doi": "10.1007/s10514-021-10029-2",
+    "http_ok": true,
+    "crossref_title": "Decentralized probabilistic multi-robot collision avoidance using buffered uncertainty-aware Voronoi cells",
+    "journal": "Autonomous Robots",
+    "year": 2022
+  },
+  {
+    "source_id": "L15",
+    "doi": "10.1007/s10514-023-10127-3",
+    "http_ok": true,
+    "crossref_title": "Learning scalable and efficient communication policies for multi-robot collision avoidance",
+    "journal": "Autonomous Robots",
+    "year": 2023
+  },
+  {
+    "source_id": "L16",
+    "doi": "10.1016/j.robot.2012.07.006",
+    "http_ok": true,
+    "crossref_title": "Multi-robot collision-free navigation based on reciprocal orientation",
+    "journal": "Robotics and Autonomous Systems",
+    "year": 2012
+  },
+  {
+    "source_id": "L17",
+    "doi": "10.1016/j.robot.2015.10.010",
+    "http_ok": true,
+    "crossref_title": "An algorithm for multi-robot collision-free navigation based on shortest distance",
+    "journal": "Robotics and Autonomous Systems",
+    "year": 2016
+  },
+  {
+    "source_id": "L18",
+    "doi": "10.1109/LRA.2024.3358623",
+    "http_ok": true,
+    "crossref_title": "MCCA: A Decentralized Method for Collision and Deadlock Avoidance With Nonholonomic Robots",
+    "journal": "IEEE Robotics and Automation Letters",
+    "year": 2024
+  },
+  {
+    "source_id": "L19",
+    "doi": "10.1007/s10514-017-9620-6",
+    "http_ok": true,
+    "crossref_title": "Cooperative multi-robot belief space planning for autonomous navigation in unknown environments",
+    "journal": "Autonomous Robots",
+    "year": 2018
+  },
+  {
+    "source_id": "L20",
+    "doi": "10.1109/LRA.2023.3326656",
+    "http_ok": true,
+    "crossref_title": "RELINK: Real-Time Line-of-Sight-Based Deployment Framework of Multi-Robot for Maintaining a Communication Network",
+    "journal": "IEEE Robotics and Automation Letters",
+    "year": 2023
+  },
+  {
+    "source_id": "L26",
+    "doi": "10.1016/j.eswa.2021.114589",
+    "http_ok": true,
+    "crossref_title": "Connectivity-maintaining obstacle avoidance approach for leader-follower formation tracking of uncertain multiple nonholonomic mobile robots",
+    "journal": "Expert Systems with Applications",
+    "year": 2021
+  },
+  {
+    "source_id": "L28",
+    "doi": "10.1109/LCSYS.2021.3133802",
+    "http_ok": true,
+    "crossref_title": "Distributed Implementation of Control Barrier Functions for Multi-agent Systems",
+    "journal": "IEEE Control Systems Letters",
+    "year": 2022
+  },
+  {
+    "source_id": "L29",
+    "doi": "10.1109/LCSYS.2017.2710943",
+    "http_ok": true,
+    "crossref_title": "Nonsmooth Barrier Functions With Applications to Multi-Robot Systems",
+    "journal": "IEEE Control Systems Letters",
+    "year": 2017
+  },
+  {
+    "source_id": "L30",
+    "doi": "10.1109/LCSYS.2019.2917975",
+    "http_ok": true,
+    "crossref_title": "Control Barrier Functions for Multi-Agent Systems Under Conflicting Local Signal Temporal Logic Tasks",
+    "journal": "IEEE Control Systems Letters",
+    "year": 2019
+  },
+  {
+    "source_id": "L31",
+    "doi": "10.1016/j.robot.2023.104601",
+    "http_ok": true,
+    "crossref_title": "Safe multi-agent drone control using control barrier functions and acceleration fields",
+    "journal": "Robotics and Autonomous Systems",
+    "year": 2024
+  },
+  {
+    "source_id": "L32",
+    "doi": "10.1109/LRA.2022.3216996",
+    "http_ok": true,
+    "crossref_title": "Safe Reinforcement Learning Using Robust Control Barrier Functions",
+    "journal": "IEEE Robotics and Automation Letters",
+    "year": 2025
+  },
+  {
+    "source_id": "L33",
+    "doi": "10.1016/j.automatica.2022.110684",
+    "http_ok": true,
+    "crossref_title": "Safe exploration in model-based reinforcement learning using control barrier functions",
+    "journal": "Automatica",
+    "year": 2023
+  },
+  {
+    "source_id": "L34",
+    "doi": "10.1146/annurev-control-042920-020211",
+    "http_ok": true,
+    "crossref_title": "Safe Learning in Robotics: From Learning-Based Control to Safe Reinforcement Learning",
+    "journal": "Annual Review of Control, Robotics, and Autonomous Systems",
+    "year": 2022
+  },
+  {
+    "source_id": "L35",
+    "doi": "10.1016/j.ins.2024.121567",
+    "http_ok": true,
+    "crossref_title": "Safe robust multi-agent reinforcement learning with neural control barrier functions and safety attention mechanism",
+    "journal": "Information Sciences",
+    "year": 2025
+  },
+  {
+    "source_id": "L36",
+    "doi": "10.1109/LRA.2025.3596431",
+    "http_ok": true,
+    "crossref_title": "Designing Control Barrier Function via Probabilistic Enumeration for Safe Reinforcement Learning Navigation",
+    "journal": "IEEE Robotics and Automation Letters",
+    "year": 2025
+  },
+  {
+    "source_id": "L37",
+    "doi": "10.1109/TIV.2024.3463468",
+    "http_ok": true,
+    "crossref_title": "Safe Reinforcement Learning for Autonomous Driving by Using Disturbance-Observer-Based Control Barrier Functions",
+    "journal": "IEEE Transactions on Intelligent Vehicles",
+    "year": 2025
+  }
+]

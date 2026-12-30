@@ -1,0 +1,11 @@
+{
+  "n_seeds": 20,
+  "observer_kd1": 2.6,
+  "observer_kd2": 2.4,
+  "observer_mu": 0.15,
+  "observer_sign_eps": 0.022,
+  "complete_all_discovered": 20,
+  "complete_max_observer_position_rmse_mean": 0.041898202850813526,
+  "complete_max_observer_velocity_rmse_mean": 0.41759999999999997,
+  "complete_mean_observer_velocity_rmse_mean": 0.09874607885104043
+}

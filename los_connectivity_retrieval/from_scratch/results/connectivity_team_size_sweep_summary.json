@@ -1,0 +1,162 @@
+{
+  "2": {
+    "discovery_time_max": {
+      "mean": 2.8400000000000003,
+      "std": 0.05477225575051666,
+      "n": 5
+    },
+    "return_physical_connectivity_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_los_clearance": {
+      "mean": 0.5,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_robot_clearance": {
+      "mean": 0.08884833860104213,
+      "std": 0.008699170229847323,
+      "n": 5
+    },
+    "qp_feasible_pct": {
+      "mean": 99.97777777777777,
+      "std": 0.049690399499990386,
+      "n": 5
+    },
+    "max_network_diameter": {
+      "mean": 1.7610454531628674,
+      "std": 0.006595673793617033,
+      "n": 5
+    }
+  },
+  "3": {
+    "discovery_time_max": {
+      "mean": 9.660000000000002,
+      "std": 0.05477225575051642,
+      "n": 5
+    },
+    "return_physical_connectivity_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_los_clearance": {
+      "mean": 0.5,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_robot_clearance": {
+      "mean": 0.1754497957594666,
+      "std": 0.0035678458149631088,
+      "n": 5
+    },
+    "qp_feasible_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "max_network_diameter": {
+      "mean": 2.6422623373298877,
+      "std": 0.006608354431274699,
+      "n": 5
+    }
+  },
+  "4": {
+    "discovery_time_max": {
+      "mean": 15.160000000000002,
+      "std": 0.05477225575051642,
+      "n": 5
+    },
+    "return_physical_connectivity_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_los_clearance": {
+      "mean": 0.5,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_robot_clearance": {
+      "mean": 0.17433409312568487,
+      "std": 0.004111127496356377,
+      "n": 5
+    },
+    "qp_feasible_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "max_network_diameter": {
+      "mean": 3.439128086893493,
+      "std": 0.07005072840209968,
+      "n": 5
+    }
+  },
+  "5": {
+    "discovery_time_max": {
+      "mean": 32.34,
+      "std": 0.0547722557505135,
+      "n": 5
+    },
+    "return_physical_connectivity_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_los_clearance": {
+      "mean": 0.5,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_robot_clearance": {
+      "mean": 0.17254943769085204,
+      "std": 0.003303108229608079,
+      "n": 5
+    },
+    "qp_feasible_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "max_network_diameter": {
+      "mean": 3.735592470925464,
+      "std": 0.12129554050506923,
+      "n": 5
+    }
+  },
+  "6": {
+    "discovery_time_max": {
+      "mean": 42.22,
+      "std": 0.47644516998286285,
+      "n": 5
+    },
+    "return_physical_connectivity_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_los_clearance": {
+      "mean": 0.5,
+      "std": 0.0,
+      "n": 5
+    },
+    "min_robot_clearance": {
+      "mean": 0.17254943769085204,
+      "std": 0.003303108229608079,
+      "n": 5
+    },
+    "qp_feasible_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "max_network_diameter": {
+      "mean": 4.132658331881591,
+      "std": 0.04730771922857261,
+      "n": 5
+    }
+  }
+}

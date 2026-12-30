@@ -1,0 +1,643 @@
+{
+  "refined_by_scene": {
+    "office": {
+      "n_seeds": 3,
+      "n_robots": 8,
+      "n_followers": 7,
+      "full_discovery_rate": "3/3",
+      "total_steps": 16565,
+      "patrol_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_lgg_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "theorem1_mismatch_steps_total": 0,
+      "mean_leader_speed_mps": [
+        0.3705,
+        0.0113
+      ],
+      "creeping_below_0p10_pct": [
+        28.3406,
+        2.1556
+      ],
+      "longest_creep_bout_s": [
+        15.4983,
+        5.7515
+      ],
+      "follower_dw_mean_rad": [
+        0.274,
+        0.0033
+      ],
+      "follower_bang_bang_pct": [
+        12.3869,
+        0.7847
+      ],
+      "arrival_time_s": [
+        280.8083,
+        9.7616
+      ],
+      "min_wall_hull_m": 0.0882,
+      "min_robot_hull_m": -0.0008,
+      "qp_feasible_pct": [
+        80.4992,
+        0.9706
+      ]
+    },
+    "willowgarage_west": {
+      "n_seeds": 3,
+      "n_robots": 8,
+      "n_followers": 7,
+      "full_discovery_rate": "3/3",
+      "total_steps": 18677,
+      "patrol_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_lgg_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "theorem1_mismatch_steps_total": 0,
+      "mean_leader_speed_mps": [
+        0.3801,
+        0.0121
+      ],
+      "creeping_below_0p10_pct": [
+        27.2985,
+        1.9614
+      ],
+      "longest_creep_bout_s": [
+        27.6283,
+        0.6022
+      ],
+      "follower_dw_mean_rad": [
+        0.2921,
+        0.0146
+      ],
+      "follower_bang_bang_pct": [
+        14.9319,
+        0.853
+      ],
+      "arrival_time_s": [
+        353.02,
+        3.8951
+      ],
+      "min_wall_hull_m": 0.059,
+      "min_robot_hull_m": 0.0111,
+      "qp_feasible_pct": [
+        75.1238,
+        1.6758
+      ]
+    },
+    "willowgarage_east": {
+      "n_seeds": 3,
+      "n_robots": 8,
+      "n_followers": 7,
+      "full_discovery_rate": "3/3",
+      "total_steps": 19367,
+      "patrol_los_conn_pct": [
+        99.989,
+        0.0155
+      ],
+      "return_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_lgg_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "theorem1_mismatch_steps_total": 0,
+      "mean_leader_speed_mps": [
+        0.4189,
+        0.0175
+      ],
+      "creeping_below_0p10_pct": [
+        24.5012,
+        2.4415
+      ],
+      "longest_creep_bout_s": [
+        39.2867,
+        14.9983
+      ],
+      "follower_dw_mean_rad": [
+        0.2804,
+        0.0178
+      ],
+      "follower_bang_bang_pct": [
+        12.6193,
+        1.0095
+      ],
+      "arrival_time_s": [
+        383.28,
+        23.6174
+      ],
+      "min_wall_hull_m": 0.038,
+      "min_robot_hull_m": -0.0005,
+      "qp_feasible_pct": [
+        76.2833,
+        3.2452
+      ]
+    },
+    "ward_clinic": {
+      "n_seeds": 3,
+      "n_robots": 8,
+      "n_followers": 7,
+      "full_discovery_rate": "3/3",
+      "total_steps": 22116,
+      "patrol_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_lgg_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "theorem1_mismatch_steps_total": 0,
+      "mean_leader_speed_mps": [
+        0.5086,
+        0.0002
+      ],
+      "creeping_below_0p10_pct": [
+        12.5859,
+        0.2982
+      ],
+      "longest_creep_bout_s": [
+        1.6333,
+        0.4365
+      ],
+      "follower_dw_mean_rad": [
+        0.1528,
+        0.0012
+      ],
+      "follower_bang_bang_pct": [
+        9.1838,
+        0.216
+      ],
+      "arrival_time_s": [
+        366.7117,
+        1.2589
+      ],
+      "min_wall_hull_m": 0.1175,
+      "min_robot_hull_m": 0.0138,
+      "qp_feasible_pct": [
+        85.0192,
+        0.3183
+      ]
+    },
+    "turtlebot3_house": {
+      "n_seeds": 3,
+      "n_robots": 6,
+      "n_followers": 5,
+      "full_discovery_rate": "3/3",
+      "total_steps": 14184,
+      "patrol_los_conn_pct": [
+        99.9701,
+        0.0422
+      ],
+      "return_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_lgg_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "theorem1_mismatch_steps_total": 0,
+      "mean_leader_speed_mps": [
+        0.2631,
+        0.0261
+      ],
+      "creeping_below_0p10_pct": [
+        46.7082,
+        5.9324
+      ],
+      "longest_creep_bout_s": [
+        63.4133,
+        16.8934
+      ],
+      "follower_dw_mean_rad": [
+        0.4779,
+        0.0211
+      ],
+      "follower_bang_bang_pct": [
+        16.215,
+        2.128
+      ],
+      "arrival_time_s": [
+        232.4567,
+        17.6753
+      ],
+      "min_wall_hull_m": -0.0003,
+      "min_robot_hull_m": -0.0,
+      "qp_feasible_pct": [
+        70.6782,
+        3.1375
+      ]
+    },
+    "robocup_indoor": {
+      "n_seeds": 3,
+      "n_robots": 6,
+      "n_followers": 5,
+      "full_discovery_rate": "3/3",
+      "total_steps": 7347,
+      "patrol_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_lgg_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "theorem1_mismatch_steps_total": 0,
+      "mean_leader_speed_mps": [
+        0.4139,
+        0.0131
+      ],
+      "creeping_below_0p10_pct": [
+        7.9517,
+        3.2031
+      ],
+      "longest_creep_bout_s": [
+        1.6167,
+        0.5543
+      ],
+      "follower_dw_mean_rad": [
+        0.1864,
+        0.0025
+      ],
+      "follower_bang_bang_pct": [
+        14.2459,
+        1.1578
+      ],
+      "arrival_time_s": [
+        106.4883,
+        3.3095
+      ],
+      "min_wall_hull_m": 0.1026,
+      "min_robot_hull_m": 0.0558,
+      "qp_feasible_pct": [
+        84.0173,
+        3.7296
+      ]
+    },
+    "obstacles": {
+      "n_seeds": 3,
+      "n_robots": 7,
+      "n_followers": 6,
+      "full_discovery_rate": "3/3",
+      "total_steps": 5851,
+      "patrol_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_lgg_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "theorem1_mismatch_steps_total": 0,
+      "mean_leader_speed_mps": [
+        0.3828,
+        0.001
+      ],
+      "creeping_below_0p10_pct": [
+        2.6811,
+        0.2409
+      ],
+      "longest_creep_bout_s": [
+        1.4033,
+        0.0818
+      ],
+      "follower_dw_mean_rad": [
+        0.1186,
+        0.0045
+      ],
+      "follower_bang_bang_pct": [
+        8.714,
+        0.3353
+      ],
+      "arrival_time_s": [
+        104.9717,
+        0.0165
+      ],
+      "min_wall_hull_m": 0.1046,
+      "min_robot_hull_m": 0.0006,
+      "qp_feasible_pct": [
+        96.7715,
+        0.3611
+      ]
+    }
+  },
+  "legacy_by_scene": {
+    "office": {
+      "n_seeds": 3,
+      "n_robots": 8,
+      "n_followers": 7,
+      "full_discovery_rate": "3/3",
+      "total_steps": 20687,
+      "patrol_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_los_conn_pct": [
+        87.8264,
+        17.2161
+      ],
+      "return_lgg_conn_pct": [
+        87.8264,
+        17.2161
+      ],
+      "theorem1_mismatch_steps_total": 0,
+      "mean_leader_speed_mps": [
+        0.2721,
+        0.018
+      ],
+      "creeping_below_0p10_pct": [
+        42.8864,
+        2.7513
+      ],
+      "longest_creep_bout_s": [
+        20.3933,
+        4.1977
+      ],
+      "follower_dw_mean_rad": [
+        0.4129,
+        0.0367
+      ],
+      "follower_bang_bang_pct": [
+        15.0382,
+        2.098
+      ],
+      "arrival_time_s": [
+        358.3667,
+        22.5776
+      ],
+      "min_wall_hull_m": 0.1047,
+      "min_robot_hull_m": 0.0405,
+      "qp_feasible_pct": [
+        90.4549,
+        2.601
+      ]
+    },
+    "ward_clinic": {
+      "n_seeds": 3,
+      "n_robots": 8,
+      "n_followers": 7,
+      "full_discovery_rate": "3/3",
+      "total_steps": 24299,
+      "patrol_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_lgg_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "theorem1_mismatch_steps_total": 0,
+      "mean_leader_speed_mps": [
+        0.4319,
+        0.0008
+      ],
+      "creeping_below_0p10_pct": [
+        10.5954,
+        0.8579
+      ],
+      "longest_creep_bout_s": [
+        8.3817,
+        2.8784
+      ],
+      "follower_dw_mean_rad": [
+        0.268,
+        0.0082
+      ],
+      "follower_bang_bang_pct": [
+        10.3769,
+        0.5024
+      ],
+      "arrival_time_s": [
+        414.9683,
+        0.0118
+      ],
+      "min_wall_hull_m": 0.1115,
+      "min_robot_hull_m": 0.1146,
+      "qp_feasible_pct": [
+        89.9245,
+        0.7715
+      ]
+    },
+    "turtlebot3_house": {
+      "n_seeds": 3,
+      "n_robots": 6,
+      "n_followers": 5,
+      "full_discovery_rate": "3/3",
+      "total_steps": 14650,
+      "patrol_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_lgg_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "theorem1_mismatch_steps_total": 0,
+      "mean_leader_speed_mps": [
+        0.2197,
+        0.0032
+      ],
+      "creeping_below_0p10_pct": [
+        48.1363,
+        1.3282
+      ],
+      "longest_creep_bout_s": [
+        46.37,
+        9.8046
+      ],
+      "follower_dw_mean_rad": [
+        0.4739,
+        0.0155
+      ],
+      "follower_bang_bang_pct": [
+        19.3191,
+        2.289
+      ],
+      "arrival_time_s": [
+        244.97,
+        0.0082
+      ],
+      "min_wall_hull_m": 0.0969,
+      "min_robot_hull_m": 0.1176,
+      "qp_feasible_pct": [
+        85.5025,
+        2.6768
+      ]
+    },
+    "robocup_indoor": {
+      "n_seeds": 3,
+      "n_robots": 6,
+      "n_followers": 5,
+      "full_discovery_rate": "3/3",
+      "total_steps": 8486,
+      "patrol_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_lgg_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "theorem1_mismatch_steps_total": 0,
+      "mean_leader_speed_mps": [
+        0.3174,
+        0.0095
+      ],
+      "creeping_below_0p10_pct": [
+        19.288,
+        1.712
+      ],
+      "longest_creep_bout_s": [
+        7.8933,
+        1.1915
+      ],
+      "follower_dw_mean_rad": [
+        0.282,
+        0.0074
+      ],
+      "follower_bang_bang_pct": [
+        16.9277,
+        0.588
+      ],
+      "arrival_time_s": [
+        134.735,
+        3.7318
+      ],
+      "min_wall_hull_m": 0.1077,
+      "min_robot_hull_m": 0.1105,
+      "qp_feasible_pct": [
+        92.8907,
+        0.2664
+      ]
+    },
+    "obstacles": {
+      "n_seeds": 3,
+      "n_robots": 7,
+      "n_followers": 6,
+      "full_discovery_rate": "3/3",
+      "total_steps": 5900,
+      "patrol_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_los_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "return_lgg_conn_pct": [
+        100.0,
+        0.0
+      ],
+      "theorem1_mismatch_steps_total": 0,
+      "mean_leader_speed_mps": [
+        0.3316,
+        0.0057
+      ],
+      "creeping_below_0p10_pct": [
+        4.835,
+        2.2694
+      ],
+      "longest_creep_bout_s": [
+        3.48,
+        1.5309
+      ],
+      "follower_dw_mean_rad": [
+        0.3356,
+        0.0032
+      ],
+      "follower_bang_bang_pct": [
+        17.4921,
+        0.9406
+      ],
+      "arrival_time_s": [
+        104.9633,
+        0.0131
+      ],
+      "min_wall_hull_m": 0.1019,
+      "min_robot_hull_m": 0.1268,
+      "qp_feasible_pct": [
+        99.136,
+        0.1473
+      ]
+    }
+  },
+  "ab_comparisons": {
+    "office": {
+      "speed_gain_pct": 36.2,
+      "creep_reduction_rel_pct": 33.9,
+      "max_bout_reduction_rel_pct": 24.0,
+      "angular_dw_reduction_rel_pct": 33.6,
+      "arrival_time_saved_s": 77.6
+    },
+    "ward_clinic": {
+      "speed_gain_pct": 17.8,
+      "creep_reduction_rel_pct": -18.8,
+      "max_bout_reduction_rel_pct": 80.5,
+      "angular_dw_reduction_rel_pct": 43.0,
+      "arrival_time_saved_s": 48.3
+    },
+    "turtlebot3_house": {
+      "speed_gain_pct": 19.8,
+      "creep_reduction_rel_pct": 3.0,
+      "max_bout_reduction_rel_pct": -36.8,
+      "angular_dw_reduction_rel_pct": -0.8,
+      "arrival_time_saved_s": 12.5
+    },
+    "robocup_indoor": {
+      "speed_gain_pct": 30.4,
+      "creep_reduction_rel_pct": 58.8,
+      "max_bout_reduction_rel_pct": 79.5,
+      "angular_dw_reduction_rel_pct": 33.9,
+      "arrival_time_saved_s": 28.2
+    },
+    "obstacles": {
+      "speed_gain_pct": 15.4,
+      "creep_reduction_rel_pct": 44.5,
+      "max_bout_reduction_rel_pct": 59.7,
+      "angular_dw_reduction_rel_pct": 64.7,
+      "arrival_time_saved_s": -0.0
+    }
+  }
+}

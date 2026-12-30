@@ -1,0 +1,56 @@
+{
+  "accountability": {
+    "all_authors_approved": false,
+    "guarantor_author_ids": []
+  },
+  "ai_use": {
+    "disclosed_in": [
+      "other"
+    ],
+    "human_verification_complete": false,
+    "journal_policy_checked": false,
+    "tools": [
+      {
+        "explicit_authorization": false,
+        "external_service": false,
+        "materials_sent": "none",
+        "name": "Antigravity Scientific Writing and Plotting Workflow",
+        "policy_reviewed": false,
+        "provider": "Google DeepMind / K-Dense Scientific Agent Skills",
+        "purpose": "Controller code refactoring, deterministic simulation benchmarking, vector figure generation, and evidence-bound manuscript drafting pending human author verification",
+        "version": "2026.12"
+      }
+    ],
+    "used": true
+  },
+  "authors": [],
+  "contributors": [],
+  "corresponding_author_id": "",
+  "declarations": {
+    "ai_use": {
+      "content_sha256": "",
+      "status": "missing",
+      "verified_by": "",
+      "verified_on": ""
+    },
+    "author_contributions": {
+      "content_sha256": "",
+      "status": "missing",
+      "verified_by": "",
+      "verified_on": ""
+    },
+    "conflicts": {
+      "content_sha256": "",
+      "status": "missing",
+      "verified_by": "",
+      "verified_on": ""
+    },
+    "funding": {
+      "content_sha256": "",
+      "status": "missing",
+      "verified_by": "",
+      "verified_on": ""
+    }
+  },
+  "schema_version": "1.0"
+}

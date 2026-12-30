@@ -22,3 +22,19 @@ paper3/paper/*.fdb_latexmk
 paper3/paper/*.fls
 paper3/paper/*.log
 paper3/paper/*.xdv
+
+# LOS connectivity retrieval & Gazebo build/runtime caches
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+los_connectivity_retrieval/gazebo_sim/catkin_ws/build/
+los_connectivity_retrieval/gazebo_sim/catkin_ws/devel/
+los_connectivity_retrieval/gazebo_sim/catkin_ws/.catkin_workspace
+los_connectivity_retrieval/gazebo_sim/catkin_ws/src/CMakeLists.txt
+los_connectivity_retrieval/gazebo_sim/world_cache/
+los_connectivity_retrieval/gazebo_sim/results/*.npz
+los_connectivity_retrieval/gazebo_sim/results/*_timeseries.csv
+los_connectivity_retrieval/gazebo_sim/results/*.png
